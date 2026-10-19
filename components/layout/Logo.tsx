@@ -12,9 +12,9 @@ export function Logo({ className }: { className?: string }) {
     <Image
       src={images.logo}
       alt={siteConfig.brandName}
-      width={40}
-      height={40}
-      className={cn("h-10 w-10 rounded-lg object-cover", className)}
+      width={48}
+      height={48}
+      className={cn("h-10 w-auto object-contain", className)}
       priority
     />
   );

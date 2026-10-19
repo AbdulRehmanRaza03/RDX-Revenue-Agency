@@ -34,25 +34,25 @@ export const images = {
  * Each entry includes an HD source (and SD fallback where available).
  */
 export const heroVideo = {
-  // Abstract/business motion for the main hero.
+  // Business/growth motion for the main hero.
   sources: [
     {
-      src: "https://videos.pexels.com/video-files/3130284/3130284-hd_1920_1080_30fps.mp4",
+      src: "https://videos.pexels.com/video-files/3255275/3255275-hd_1920_1080_25fps.mp4",
       type: "video/mp4",
     },
     {
-      src: "https://videos.pexels.com/video-files/3130284/3130284-sd_640_360_30fps.mp4",
+      src: "https://videos.pexels.com/video-files/3130284/3130284-hd_1920_1080_30fps.mp4",
       type: "video/mp4",
     },
   ],
   poster: images.heroBackground,
 } as const;
 
-/** Data/network visualization video for the sample-outcome panel. */
+/** Data/network connections video for the sample-outcome panel. */
 export const dataVideo = {
   sources: [
     {
-      src: "https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4",
+      src: "https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4",
       type: "video/mp4",
     },
   ],

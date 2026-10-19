@@ -13,7 +13,7 @@ export function Footer() {
         {/* Brand bio */}
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5 font-display font-bold tracking-tight text-foreground">
-            <Logo className="h-9 w-9" />
+            <Logo className="h-9" />
             {siteConfig.brandName}
           </div>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-foreground/70">

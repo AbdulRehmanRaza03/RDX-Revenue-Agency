@@ -1,6 +1,17 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
+ * Dark mode is CLASS-BASED (opt-in via `.dark` on <html>).
+ * This prevents `dark:` variants from activating via the user's OS
+ * `prefers-color-scheme`, which was causing navy backgrounds + dark text
+ * (invisible text) on light-mode marketing sections. The site ships as a
+ * clean light-mode experience; explicit dark sections (Hero, Diagnostic) use
+ * their own dark styling with light text directly.
+ * ------------------------------------------------------------------------- */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
  * RDX Revenue Agency — Design Tokens
  * Single source of truth for color/typography/radius tokens.
  * Tailwind v4 uses CSS-first configuration via @theme.
