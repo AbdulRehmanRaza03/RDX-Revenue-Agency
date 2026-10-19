@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { Hero } from "@/components/home/Hero";
+import { ServicesOverview } from "@/components/home/ServicesOverview";
+import { Process } from "@/components/home/Process";
+import { Pipeline } from "@/components/home/Pipeline";
+import { Differentiation } from "@/components/home/Differentiation";
+import { DiagnosticSection } from "@/components/home/DiagnosticSection";
+import { EngagementModel } from "@/components/home/EngagementModel";
+import { Faq } from "@/components/home/Faq";
+import { FinalCta } from "@/components/home/FinalCta";
+
+export const metadata: Metadata = {
+  title: "RDX Revenue Agency — Turn Data Into Revenue",
+  description:
+    "B2B cold email lead generation and outbound agency. ICP research, verified contact data, personalized outreach, and honest reporting.",
+  alternates: { canonical: "/" },
+};
+
+/**
+ * Homepage (Section 8.1).
+ * Sections in order: Hero → Services → Process → Pipeline → Differentiation →
+ * Diagnostic → Engagement model → FAQ → Final CTA.
+ */
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <ServicesOverview />
+      <Process />
+      <Pipeline />
+      <Differentiation />
+      <DiagnosticSection />
+      <EngagementModel />
+      <Faq />
+      <FinalCta />
+    </>
+  );
+}

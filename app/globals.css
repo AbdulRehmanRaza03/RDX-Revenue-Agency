@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * RDX Revenue Agency — Design Tokens
+ * Single source of truth for color/typography/radius tokens.
+ * Tailwind v4 uses CSS-first configuration via @theme.
+ *
+ * IMPORTANT: every color utility (bg-*, text-*, border-*) is generated from
+ * a `--color-*` token defined inside @theme. Tokens defined only in :root or
+ * :root-level vars are NOT turned into Tailwind utilities.
+ * ------------------------------------------------------------------------- */
+
+@theme {
+  /* Brand palette (Section 9.2) */
+  --color-primary-dark: #0b0f19;
+  --color-surface-dark: #111827;
+  --color-surface-light: #f8fafc;
+
+  /* Semantic surface tokens (map to brand colors so utilities resolve) */
+  --color-background: #ffffff;
+  --color-foreground: #0b0f19;
+
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-success: #10b981;
+  --color-warning: #f43f5e;
+
+  /* Borders (Section 9.2) */
+  --color-border-dark: #1e293b;
+  --color-border-light: #e2e8f0;
+
+  /* Typography (Section 9.3) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Radius scale (Section 9.6) */
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Focus ring (Section 9.9 / A11Y) */
+  --color-ring: #2563eb;
+}
+
+/* ---------------------------------------------------------------------------
+ * Dark mode (driven by the `.dark` class on <html>)
+ * ------------------------------------------------------------------------- */
+
+.dark {
+  --color-background: #0b0f19;
+  --color-foreground: #f8fafc;
+  --color-surface-light: #111827;
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------------------------------------------------------------------------
+ * Accessibility — reduced motion (Section 9.7 / A11Y-004)
+ * ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Visible focus (Section 9.9 / A11Y-001)
+ * ------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Hero aurora animation (premium, subtle; respects reduced-motion)
+ * ------------------------------------------------------------------------- */
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(30px, -20px) scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+.animate-aurora {
+  animation: aurora 12s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+ * Pipeline flow animation (data moving through pipeline stages)
+ * ------------------------------------------------------------------------- */
+
+@keyframes flow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.animate-flow {
+  animation: flow 3s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
