@@ -117,3 +117,47 @@ export const engagementModel = [
       "We expand what works and report honestly on what does not.",
   },
 ] as const;
+
+/**
+ * "What we measure" — honest process metrics framework.
+ * These are the KPIs we track and report on. No fabricated numbers —
+ * real values are populated from actual campaign data once available.
+ * Set `value` to null when a real metric is not yet available, so the
+ * component can render an honest placeholder.
+ */
+export const metrics = [
+  {
+    key: "deliverability",
+    label: "Email deliverability",
+    description:
+      "The share of emails that reach the inbox, not spam — tracked at the campaign level.",
+    value: null as string | null,
+    suffix: "%",
+  },
+  {
+    key: "reply-rate",
+    label: "Reply rate",
+    description:
+      "The share of recipients who reply — the core signal of outreach relevance.",
+    value: null as string | null,
+    suffix: "%",
+  },
+  {
+    key: "meetings",
+    label: "Qualified meetings",
+    description:
+      "Meetings booked with accounts that match your ideal customer profile.",
+    value: null as string | null,
+    suffix: "",
+  },
+  {
+    key: "verified",
+    label: "Contacts verified",
+    description:
+      "Business emails checked and deduplicated before any outreach.",
+    value: null as string | null,
+    suffix: "+",
+  },
+] as const;
+
+export type Metric = (typeof metrics)[number];

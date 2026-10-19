@@ -3,6 +3,7 @@ import { Hero } from "@/components/home/Hero";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { Process } from "@/components/home/Process";
 import { Pipeline } from "@/components/home/Pipeline";
+import { Metrics } from "@/components/home/Metrics";
 import { Differentiation } from "@/components/home/Differentiation";
 import { DiagnosticSection } from "@/components/home/DiagnosticSection";
 import { EngagementModel } from "@/components/home/EngagementModel";
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
 
 /**
  * Homepage (Section 8.1).
- * Sections in order: Hero → Services → Process → Pipeline → Differentiation →
- * Diagnostic → Engagement model → FAQ → Final CTA.
+ * Sections in order: Hero → Services → Process → Pipeline → Metrics →
+ * Differentiation → Diagnostic → Engagement model → FAQ → Final CTA.
  */
 export default function Home() {
   return (
@@ -28,6 +29,7 @@ export default function Home() {
       <ServicesOverview />
       <Process />
       <Pipeline />
+      <Metrics />
       <Differentiation />
       <DiagnosticSection />
       <EngagementModel />
