@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
     "ICP research, verified contact data, personalized cold email campaigns, and honest reporting for B2B outbound teams.",
+  keywords: [
+    "B2B lead generation services",
+    "cold email agency",
+    "outbound sales process",
+    "ICP research service",
+    "email verification service",
+    "lead generation reporting",
+  ],
   alternates: { canonical: "/services" },
 };
 
@@ -14,16 +24,27 @@ export default function ServicesPage() {
   return (
     <div className="bg-background">
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="max-w-3xl">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Services
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-foreground/70">
-            We turn data into revenue through a disciplined, verifiable
-            outbound process — research first, then personalized, monitored
-            outreach with honest reporting. We do not claim capabilities we
-            have not demonstrated.
-          </p>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Services
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-foreground/70">
+              We turn data into revenue through a disciplined, verifiable
+              outbound process — research first, then personalized, monitored
+              outreach with honest reporting. We do not claim capabilities we
+              have not demonstrated.
+            </p>
+          </div>
+          <div className="relative overflow-hidden rounded-xl border border-border-light shadow-sm dark:border-border-dark">
+            <Image
+              src={images.analytics}
+              alt="Analytics dashboard showing outbound performance data"
+              width={1600}
+              height={1067}
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">

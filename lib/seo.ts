@@ -10,11 +10,14 @@ const siteUrl = siteConfig.siteUrl;
 
 export const baseUrl = siteUrl;
 
-/** Standard Open Graph / Twitter image (uses a real brand-appropriate image). */
+/** Standard Open Graph / Twitter image.
+ * Uses the brand logo as a safe fallback. Replace with a dedicated
+ * 1200x630 `public/og-image.png` for optimal social sharing.
+ */
 export const defaultOgImage = {
-  url: `${siteUrl}/og-image.png`,
-  width: 1200,
-  height: 630,
+  url: `${siteUrl}/logo.jpeg`,
+  width: 1284,
+  height: 849,
   alt: siteConfig.tagline,
 };
 
@@ -84,4 +87,18 @@ export const organizationJsonLd = {
   description:
     "B2B cold email lead generation and outbound agency offering ICP research, verified contact data, personalized outreach, and honest reporting.",
   email: siteConfig.contactEmail,
+};
+
+/** ProfessionalService structured data for service-rich snippets. */
+export const professionalServiceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: siteConfig.brandName,
+  url: siteUrl,
+  description:
+    "B2B lead generation and cold email outreach agency. ICP research, verified contact data, personalized campaigns, and honest reporting.",
+  areaServed: "Worldwide",
+  priceRange: "$$",
+  email: siteConfig.contactEmail,
+  sameAs: [],
 };
