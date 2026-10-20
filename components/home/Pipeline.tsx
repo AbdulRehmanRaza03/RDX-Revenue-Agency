@@ -1,57 +1,95 @@
 import { processSteps } from "@/lib/content";
-import { ArrowRight, Database, MailCheck, Send, BarChart3 } from "lucide-react";
+import {
+  Search,
+  ShieldCheck,
+  Mail,
+  BarChart3,
+  CheckCircle2,
+  type LucideIcon,
+} from "lucide-react";
+import { Reveal } from "@/components/ui/reveal";
 
-const pipelineIcons = [Database, MailCheck, Send, BarChart3];
+const iconMap: Record<string, LucideIcon> = {
+  search: Search,
+  check: ShieldCheck,
+  mail: Mail,
+  chart: BarChart3,
+};
 
 /**
- * Outreach pipeline visualization.
- * Animated horizontal pipeline showing data flowing through the 4 stages
- * (Research → Verify → Personalize → Monitor/Report).
- * Uses CSS animation (no heavy video) for a fast, premium, "live" feel.
+ * "How we work" — vertical timeline (Phase 3).
+ * A single cohesive process visualization with a connecting line, numbered
+ * step markers, icons, and a scannable deliverable checklist.
  */
 export function Pipeline() {
   return (
     <section className="bg-surface-light py-20 dark:bg-surface-dark">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-foreground">
-            Your outbound pipeline, visualized
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-foreground/70">
-            Data flows from research to verified outreach and honest reporting
-            — a single, disciplined motion.
-          </p>
-        </div>
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="max-w-2xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              How we work
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-foreground/70">
+              A clear four-step process that replaces guesswork with a
+              verifiable outbound motion.
+            </p>
+          </div>
+        </Reveal>
 
-        {/* Pipeline track */}
-        <div className="mt-12 relative overflow-hidden rounded-2xl border border-border-light bg-background p-6 dark:border-border-dark sm:p-8">
-          {/* Flowing data line */}
+        {/* Vertical timeline */}
+        <div className="relative mt-12">
+          {/* Connecting line */}
           <div
             aria-hidden="true"
-            className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 bg-linear-to-r from-transparent via-accent/40 to-transparent"
-          >
-            <span className="animate-flow absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_12px_2px_rgba(37,99,235,0.6)]" />
-          </div>
+            className="absolute left-6 top-2 bottom-2 w-px bg-border-light dark:bg-border-dark sm:left-7"
+          />
 
-          <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="flex flex-col gap-8">
             {processSteps.map((step, i) => {
-              const Icon = pipelineIcons[i] ?? ArrowRight;
+              const Icon = iconMap[step.icon] ?? Search;
               return (
-                <div key={step.title} className="relative text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-border-light bg-surface-light dark:border-border-dark dark:bg-surface-dark">
-                    <Icon className="h-6 w-6 text-accent" aria-hidden="true" />
-                  </div>
-                  <div className="animate-pulse-dot mx-auto mt-3 h-1.5 w-1.5 rounded-full bg-accent" />
-                  <h3 className="mt-3 font-display text-base font-semibold text-foreground">
-                    {String(i + 1).padStart(2, "0")}. {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-                    {step.description}
-                  </p>
-                </div>
+                <Reveal key={step.title} delay={i * 0.06}>
+                  <li className="relative flex gap-5 sm:gap-6">
+                    {/* Numbered marker */}
+                    <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-surface-light font-display text-sm font-bold text-accent dark:bg-surface-dark sm:h-14 sm:w-14">
+                      {String(i + 1).padStart(2, "0")}
+                    </div>
+
+                    {/* Content card */}
+                    <div className="flex-1 rounded-xl border border-border-light bg-background p-5 transition-all duration-200 hover:border-accent/40 hover:shadow-md dark:border-border-dark sm:p-6">
+                      <div className="flex items-center gap-3">
+                        <Icon
+                          className="h-5 w-5 shrink-0 text-accent"
+                          aria-hidden="true"
+                        />
+                        <h3 className="font-display text-lg font-semibold text-foreground">
+                          {step.title}
+                        </h3>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-foreground/70">
+                        {step.description}
+                      </p>
+                      <ul className="mt-4 flex flex-col gap-2 sm:grid sm:grid-cols-3 sm:gap-3">
+                        {step.deliverables.map((d) => (
+                          <li
+                            key={d}
+                            className="flex items-start gap-2 text-sm text-foreground/80"
+                          >
+                            <CheckCircle2
+                              className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                              aria-hidden="true"
+                            />
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                </Reveal>
               );
             })}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

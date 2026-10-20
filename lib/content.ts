@@ -7,12 +7,14 @@
 export const processSteps = [
   {
     title: "Research",
+    icon: "search",
     description:
       "Define your ideal customer profile and map the accounts and decision-makers most likely to buy.",
     deliverables: ["ICP & messaging", "Target account list", "Buyer mapping"],
   },
   {
     title: "Verify",
+    icon: "check",
     description:
       "Build a clean, verified contact list so outreach is not wasted on bad data.",
     deliverables: [
@@ -23,12 +25,14 @@ export const processSteps = [
   },
   {
     title: "Personalize",
+    icon: "mail",
     description:
       "Prepare compliant, personalized cold email campaigns grounded in real research.",
     deliverables: ["Personalized copy", "Sequences", "Compliance-aware"],
   },
   {
     title: "Monitor & Report",
+    icon: "chart",
     description:
       "Track performance and report honestly, so next actions are always clear.",
     deliverables: ["Delivery tracking", "Reply tracking", "Clear reporting"],
