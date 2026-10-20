@@ -165,3 +165,62 @@ export const metrics = [
 ] as const;
 
 export type Metric = (typeof metrics)[number];
+
+/**
+ * Trust & credibility content (Phase 4).
+ * Honest operating principles + capabilities — no fake logos, testimonials,
+ * or fabricated endorsements.
+ */
+export const principles = [
+  {
+    icon: "shield",
+    title: "Compliance-aware",
+    description:
+      "We build outreach around deliverability and lawful contact-data use, with opt-out handling and honest messaging.",
+  },
+  {
+    icon: "data",
+    title: "Data-driven",
+    description:
+      "Every campaign starts with research and verified data — never spray-and-pray guesswork.",
+  },
+  {
+    icon: "lock",
+    title: "No lock-in",
+    description:
+      "Start with a focused pilot. Scale only when you see the process work — no long contracts up front.",
+  },
+  {
+    icon: "transparency",
+    title: "Honest reporting",
+    description:
+      "You see real numbers and clear next steps. We never inflate metrics or hide behind vague dashboards.",
+  },
+] as const;
+
+/**
+ * What you can expect — deliverable clarity with timeframe context.
+ * Honest: describes what is delivered and when, without fake guarantees.
+ */
+export const commitments = [
+  {
+    title: "Defined plan, first week",
+    description:
+      "Within the first engagement week you receive a defined ICP, target account list, and outreach plan.",
+  },
+  {
+    title: "Verified data before outreach",
+    description:
+      "No campaign sends before contact data is verified and deduplicated.",
+  },
+  {
+    title: "Weekly reporting",
+    description:
+      "Clear, honest updates on delivery, replies, and next actions — every week.",
+  },
+  {
+    title: "Clear scope",
+    description:
+      "You always know what is in scope and what is not — no surprise offerings.",
+  },
+] as const;
