@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { images } from "@/lib/images";
+import { founder } from "@/lib/founder";
 
 export const metadata: Metadata = {
   title: "About",
@@ -94,6 +96,24 @@ export default function AboutPage() {
             className="rounded-lg border border-border-light px-6 py-3 text-base font-semibold text-foreground transition-colors hover:bg-surface-light dark:border-border-dark dark:hover:bg-surface-dark"
           >
             {siteConfig.secondaryCta.label}
+          </Link>
+        </div>
+
+        {/* Founder / E-E-A-T */}
+        <div className="mt-16 rounded-2xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark">
+          <h2 className="font-display text-xl font-semibold text-foreground">
+            Meet the founder
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-foreground/80">
+            {founder.name}, {founder.role} of {siteConfig.brandName}.{" "}
+            {founder.bio[0]}
+          </p>
+          <Link
+            href="/founder"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-hover"
+          >
+            Read the founder profile
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </section>

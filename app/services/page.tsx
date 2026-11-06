@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { images } from "@/lib/images";
 
@@ -49,9 +48,10 @@ export default function ServicesPage() {
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {siteConfig.services.map((service) => (
-            <div
+            <Link
               key={service.title}
-              className="rounded-xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark"
+              href={`/services/${service.slug}`}
+              className="rounded-xl border border-border-light bg-surface-light p-6 transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md dark:border-border-dark dark:bg-surface-dark"
             >
               <h2 className="font-display text-lg font-semibold text-foreground">
                 {service.title}
@@ -59,26 +59,10 @@ export default function ServicesPage() {
               <p className="mt-2 text-sm leading-relaxed text-foreground/70">
                 {service.description}
               </p>
-              <ul className="mt-4 flex flex-col gap-2">
-                {service.deliverables.map((d) => (
-                  <li
-                    key={d}
-                    className="flex items-start gap-2 text-sm text-foreground/80"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                      aria-hidden="true"
-                    />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-              {service.note && (
-                <p className="mt-4 rounded-lg border border-border-light bg-background px-3 py-2 text-xs font-medium text-foreground/70 dark:border-border-dark">
-                  {service.note}
-                </p>
-              )}
-            </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                Learn more →
+              </span>
+            </Link>
           ))}
         </div>
 

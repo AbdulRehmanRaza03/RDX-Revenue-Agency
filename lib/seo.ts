@@ -85,8 +85,13 @@ export const organizationJsonLd = {
   url: siteUrl,
   slogan: siteConfig.tagline,
   description:
-    "B2B cold email lead generation and outbound agency offering ICP research, verified contact data, personalized outreach, and honest reporting.",
+    "B2B lead generation and prospect research agency offering ICP research, decision-maker identification, verified contact data, personalized cold email outreach, and honest reporting.",
   email: siteConfig.contactEmail,
+  sameAs: [
+    siteConfig.social.linkedin,
+    siteConfig.social.twitter,
+    siteConfig.social.instagram,
+  ],
 };
 
 /** ProfessionalService structured data for service-rich snippets. */
@@ -96,9 +101,13 @@ export const professionalServiceJsonLd = {
   name: siteConfig.brandName,
   url: siteUrl,
   description:
-    "B2B lead generation and cold email outreach agency. ICP research, verified contact data, personalized campaigns, and honest reporting.",
-  areaServed: "Worldwide",
+    "B2B lead generation and cold email outreach agency. ICP research, decision-maker identification, verified contact data, personalized campaigns, and honest reporting.",
+  areaServed: siteConfig.targetMarkets,
   priceRange: "$$",
   email: siteConfig.contactEmail,
-  sameAs: [],
+  sameAs: [
+    siteConfig.social.linkedin,
+    siteConfig.social.twitter,
+    siteConfig.social.instagram,
+  ],
 };

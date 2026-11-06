@@ -1,24 +1,44 @@
 import type { MetadataRoute } from "next";
 import { baseUrl } from "@/lib/seo";
+import { blogPosts } from "@/lib/blog";
 
 /**
- * Sitemap (PROMPT-P7).
- * Lists all public, indexable routes. Legal pages are intentionally excluded
- * because they are marked noindex (draft templates).
+ * Sitemap — lists all public, indexable routes.
+ * Legal pages (privacy, terms, cookie) are noindex and excluded.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    { path: "", priority: 1.0 },
-    { path: "/services", priority: 0.8 },
-    { path: "/about", priority: 0.7 },
+  const staticRoutes = [
+    { path: "", priority: 1.0, lastModified: "2026-01-01" },
+    { path: "/services", priority: 0.9 },
+    { path: "/services/b2b-lead-generation", priority: 0.8 },
+    { path: "/services/b2b-prospect-research", priority: 0.8 },
+    { path: "/services/decision-maker-research", priority: 0.8 },
+    { path: "/services/lead-database-building", priority: 0.8 },
+    { path: "/services/cold-email-outreach", priority: 0.8 },
+    { path: "/industries", priority: 0.7 },
+    { path: "/industries/saas-lead-generation", priority: 0.7 },
+    { path: "/industries/it-lead-generation", priority: 0.7 },
+    { path: "/process", priority: 0.6 },
+    { path: "/about", priority: 0.6 },
+    { path: "/founder", priority: 0.6 },
+    { path: "/blog", priority: 0.8 },
     { path: "/contact", priority: 0.8 },
     { path: "/growth-audit", priority: 0.9 },
   ];
 
-  return routes.map((route) => ({
+  const staticEntries = staticRoutes.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified: new Date("2026-01-01"),
-    changeFrequency: "monthly",
+    lastModified: new Date(route.lastModified ?? "2026-01-01"),
+    changeFrequency: "monthly" as const,
     priority: route.priority,
   }));
+
+  const blogEntries = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.publishedAt),
+    changeFrequency: "yearly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...blogEntries];
 }

@@ -30,7 +30,7 @@ export function Footer() {
             {siteConfig.services.slice(0, 5).map((s) => (
               <li key={s.title}>
                 <Link
-                  href="/services"
+                  href={`/services/${s.slug}`}
                   className="text-sm text-foreground/70 hover:text-foreground"
                 >
                   {s.title}
@@ -72,6 +72,14 @@ export function Footer() {
                   className="text-sm text-foreground/70 hover:text-foreground"
                 >
                   Terms
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/cookie-policy"
+                  className="text-sm text-foreground/70 hover:text-foreground"
+                >
+                  Cookie Policy
                 </Link>
               </li>
             </ul>

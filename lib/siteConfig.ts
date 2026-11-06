@@ -1,28 +1,29 @@
 /**
- * Centralized site configuration (SYS-001 → SYS-010).
+ * Centralized site configuration — single source of truth for all business
+ * facts, contact, social profiles, founders, services, and navigation.
  *
- * This is the single source of truth for all business facts: brand, tagline,
- * contact email, calendar URL, services, and diagnostic data. No business
- * fact should be hardcoded inside components.
+ * IMPORTANT: No fabricated facts. Only real, verified information.
  */
 
 export const siteConfig = {
-  // Brand (Section 9.1)
+  // Brand
   brandName: "RDX Revenue Agency",
   brandFullForm: "Revenue Data eXecution",
   tagline: "Turn Data Into Revenue.",
+  positioning: "B2B Lead Generation & Prospect Research Agency",
 
-  // Contact / integrations (Section 14)
-  // OWN-003: safe placeholder — replace with a real value at launch.
-  contactEmail: "hello@rdxrevenue.example",
+  // Contact (real)
+  contactEmail: "rdxrevenueagency@gmail.com",
 
-  // Calendar booking (Section 14.3).
-  // CALENDAR_URL is public (safe to embed). Empty = calendar not configured,
-  // so the contact form is the honest fallback (never show a fake calendar).
+  // Social profiles (verified)
+  social: {
+    instagram: "https://instagram.com/rdxrevenueagency",
+    linkedin: "https://www.linkedin.com/in/rdx-revenue-agency-b4a27a444/",
+    twitter: "https://x.com/RDXAgency",
+  },
+
+  // Calendar booking (Section 14.3). Empty = contact form fallback.
   calendarUrl: process.env.CALENDAR_URL ?? "",
-
-  // Calendar provider: "cal.com", "calendly", or "none".
-  // Auto-detected from the URL, but can be overridden here.
   calendarProvider: (() => {
     const url = process.env.CALENDAR_URL ?? "";
     if (url.includes("calendly.com")) return "calendly";
@@ -31,23 +32,35 @@ export const siteConfig = {
     return "none";
   })(),
 
-  // Marketing / SEO
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rdxrevenue.example",
+  // Marketing / SEO — real production domain is set via env var.
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rdxrevenueagency.com",
 
-  // Copyright year (kept deterministic for static prerendering).
   copyrightYear: "2026",
 
-  // Navigation (Section 7.1)
+  // Target markets & industries
+  targetMarkets: ["United States", "United Kingdom", "International B2B"],
+  industries: [
+    "SaaS Companies",
+    "IT & Software Companies",
+    "Software Development Agencies",
+    "Technology Companies",
+    "B2B Service Providers",
+    "Business Consulting Firms",
+  ],
+
+  // Navigation
   nav: [
     { label: "Services", href: "/services" },
-    { label: "Growth Diagnostic", href: "/growth-audit" },
+    { label: "Industries", href: "/industries" },
+    { label: "Process", href: "/process" },
+    { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
 
-  // Primary CTA (Section 3.7)
+  // CTAs
   primaryCta: {
-    label: "Book a Discovery Call",
+    label: "Book a Meeting",
     href: "/contact",
   },
   secondaryCta: {
@@ -55,10 +68,11 @@ export const siteConfig = {
     href: "/growth-audit",
   },
 
-  // In-scope services (Section 3.6 / 8.2) — honest, no guarantees or pricing.
+  // Services (in-scope, honest — no guarantees or pricing)
   services: [
     {
       title: "ICP & Market Research",
+      slug: "b2b-lead-generation",
       description:
         "Define your ideal customer profile and the accounts most likely to buy, so outreach targets the right people.",
       deliverables: [
@@ -68,7 +82,8 @@ export const siteConfig = {
       ],
     },
     {
-      title: "Account & Decision-Maker Research",
+      title: "B2B Prospect Research",
+      slug: "b2b-prospect-research",
       description:
         "Find the right accounts and the specific decision-makers who can act on your offer.",
       deliverables: [
@@ -79,16 +94,18 @@ export const siteConfig = {
     },
     {
       title: "Contact Discovery & Email Verification",
+      slug: "lead-database-building",
       description:
-        "Build a clean list of verified business contacts so outreach is not wasted on bad data.",
+        "Build a clean, verified database of business contacts so outreach is not wasted on bad data.",
       deliverables: [
         "Business email discovery",
         "Email verification & deliverability checks",
-        "Deduplicated contact list",
+        "Deduplicated contact database",
       ],
     },
     {
-      title: "Personalized Cold Email Campaigns",
+      title: "Personalized Cold Email Outreach",
+      slug: "cold-email-outreach",
       description:
         "Prepare and manage a compliant, personalized cold email campaign built on research, not guesswork.",
       deliverables: [
@@ -98,7 +115,19 @@ export const siteConfig = {
       ],
     },
     {
+      title: "Decision-Maker Research",
+      slug: "decision-maker-research",
+      description:
+        "Identify the specific decision-makers within each account who can act on your offer.",
+      deliverables: [
+        "Decision-maker identification",
+        "Buying-role mapping",
+        "Contact profile enrichment",
+      ],
+    },
+    {
       title: "Monitoring & Reporting",
+      slug: "monitoring-reporting",
       description:
         "Track campaign performance and report results honestly, so next actions are clear.",
       deliverables: [
@@ -107,33 +136,21 @@ export const siteConfig = {
         "Next-step recommendations",
       ],
     },
-    {
-      title: "Reply Classification & Meeting Coordination",
-      description:
-        "Turn replies into organized follow-up and qualified meetings that reach sales.",
-      deliverables: [
-        "Reply classification & routing",
-        "Qualified meeting coordination",
-        "Handoff notes for your team",
-      ],
-    },
-    {
-      title: "Outreach Workflow Automation",
-      description:
-        "Automate parts of the research and outreach workflow — offered only where the capability genuinely exists.",
-      deliverables: [
-        "Workflow automation where available",
-        "Process documentation handoff",
-        "Scalability review",
-      ],
-      note: "Available where the capability genuinely exists.",
-    },
   ] as {
     title: string;
+    slug: string;
     description: string;
     deliverables: string[];
     note?: string;
   }[],
+
+  // Process steps
+  processSteps: [
+    { num: "01", title: "Research", description: "Define your ICP and map target accounts and decision-makers." },
+    { num: "02", title: "Verify", description: "Build a clean, verified contact database before outreach." },
+    { num: "03", title: "Personalize", description: "Prepare compliant, personalized cold email campaigns." },
+    { num: "04", title: "Monitor & Report", description: "Track performance and report honestly with clear next steps." },
+  ],
 } as const;
 
 export type SiteConfig = typeof siteConfig;
