@@ -39,6 +39,55 @@ export const processSteps = [
   },
 ] as const;
 
+/**
+ * Operational pipeline — the end-to-end B2B lead generation workflow
+ * (8 stages from client onboarding to reporting). Used in the "How We
+ * Operate" animated pipeline. This is a workflow demonstration, not a live
+ * client-campaign feed.
+ */
+export const operationalPipeline = [
+  {
+    title: "Client Onboarding",
+    icon: "handshake",
+    description: "Client shares business goals and requirements.",
+  },
+  {
+    title: "ICP & Market Research",
+    icon: "target",
+    description: "Identify the ideal customer profile and target markets.",
+  },
+  {
+    title: "Company Discovery",
+    icon: "building",
+    description: "Discover relevant companies matching the client's ICP.",
+  },
+  {
+    title: "Decision-Maker Identification",
+    icon: "users",
+    description: "Identify founders, CEOs, directors and decision-makers.",
+  },
+  {
+    title: "Lead Research & Verification",
+    icon: "database",
+    description: "Validate and organize available contact data.",
+  },
+  {
+    title: "Personalized Outreach",
+    icon: "mail",
+    description: "Prepare targeted, personalized cold email campaigns.",
+  },
+  {
+    title: "Campaign Monitoring",
+    icon: "activity",
+    description: "Track campaign activity and performance metrics.",
+  },
+  {
+    title: "Lead Qualification & Reporting",
+    icon: "report",
+    description: "Organize interested prospects and report results.",
+  },
+] as const;
+
 export const differentiationPoints = [
   {
     title: "Research before outreach",

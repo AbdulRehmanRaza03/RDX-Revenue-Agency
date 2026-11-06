@@ -1,72 +1,73 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/lib/siteConfig";
+import { ArrowRight } from "lucide-react";
+import { industries } from "@/lib/industries";
 import { Reveal } from "@/components/ui/reveal";
 import { CtaButtons } from "@/components/ui/cta-buttons";
 
 export const metadata: Metadata = {
   title: "Industries We Serve",
   description:
-    "B2B lead generation for SaaS, IT, software development, technology, and B2B service providers. Structured prospect research and personalized outreach.",
+    "B2B lead generation for SaaS, IT services, software development, technology, and B2B service providers. Tailored prospect research and personalized outreach.",
   alternates: { canonical: "/industries" },
 };
 
 export default function IndustriesPage() {
   return (
     <div className="bg-background">
-      <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <Reveal>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Industries We Serve
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-foreground/70">
-            We work with B2B companies — most often technology and service
-            businesses with a deal size large enough to justify an outbound
-            motion.
-          </p>
+          <div className="max-w-3xl">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Industries We Serve
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-foreground/70">
+              We work with B2B technology and service businesses — tailoring
+              prospect research, decision-maker identification, and outreach to
+              each industry&apos;s business model.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {siteConfig.industries.map((industry) => (
-            <div
-              key={industry}
-              className="rounded-xl border border-border-light bg-surface-light p-5 dark:border-border-dark dark:bg-surface-dark"
-            >
-              <p className="font-display text-base font-semibold text-foreground">
-                {industry}
-              </p>
-            </div>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {industries.map((industry, i) => (
+            <Reveal key={industry.slug} delay={i * 0.05}>
+              <Link
+                href={`/industries/${industry.slug}`}
+                className="group block h-full overflow-hidden rounded-xl border border-border-light bg-surface-light transition-all hover:-translate-y-1 hover:border-accent/40 hover:shadow-md dark:border-border-dark dark:bg-surface-dark"
+              >
+                <div className="relative h-40 overflow-hidden">
+                  <Image
+                    src={industry.image}
+                    alt={industry.name}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </div>
+                <div className="p-5">
+                  <h2 className="font-display text-lg font-semibold text-foreground">
+                    {industry.name}
+                  </h2>
+                  <p className="mt-1 text-sm text-foreground/60">
+                    {industry.tagline}
+                  </p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                    View approach
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          <Link
-            href="/industries/saas-lead-generation"
-            className="rounded-xl border border-accent/40 bg-accent/5 p-5 transition-colors hover:border-accent"
-          >
-            <p className="font-display font-semibold text-foreground">
-              SaaS Lead Generation →
-            </p>
-            <p className="mt-1 text-sm text-foreground/70">
-              Structured outbound for SaaS companies.
-            </p>
-          </Link>
-          <Link
-            href="/industries/it-lead-generation"
-            className="rounded-xl border border-accent/40 bg-accent/5 p-5 transition-colors hover:border-accent"
-          >
-            <p className="font-display font-semibold text-foreground">
-              IT & Software Lead Generation →
-            </p>
-            <p className="mt-1 text-sm text-foreground/70">
-              Prospect research for IT and software companies.
-            </p>
-          </Link>
-        </div>
-
-        <div className="mt-10">
-          <CtaButtons align="left" />
-        </div>
+        <Reveal delay={0.1}>
+          <div className="mt-12">
+            <CtaButtons align="left" />
+          </div>
+        </Reveal>
       </section>
     </div>
   );

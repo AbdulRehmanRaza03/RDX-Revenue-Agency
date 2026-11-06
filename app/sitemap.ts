@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { baseUrl } from "@/lib/seo";
 import { blogPosts } from "@/lib/blog";
+import { industries } from "@/lib/industries";
 
 /**
  * Sitemap — lists all public, indexable routes.
@@ -16,8 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/lead-database-building", priority: 0.8 },
     { path: "/services/cold-email-outreach", priority: 0.8 },
     { path: "/industries", priority: 0.7 },
-    { path: "/industries/saas-lead-generation", priority: 0.7 },
-    { path: "/industries/it-lead-generation", priority: 0.7 },
     { path: "/process", priority: 0.6 },
     { path: "/about", priority: 0.6 },
     { path: "/founder", priority: 0.6 },
@@ -40,5 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...blogEntries];
+  const industryEntries = industries.map((industry) => ({
+    url: `${baseUrl}/industries/${industry.slug}`,
+    lastModified: new Date("2026-01-01"),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...industryEntries, ...blogEntries];
 }

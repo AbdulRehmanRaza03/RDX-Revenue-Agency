@@ -1,32 +1,24 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
-import { techVideo } from "@/lib/images";
 
 /**
- * Interactive diagnostic (Section 8.1.5).
- * Prominent call-to-action linking to /growth-audit, with a real background
- * video and dark overlay for readable, premium presentation.
+ * Interactive diagnostic CTA (Section 8.1.5).
+ * Clean dark navy background with subtle blue aurora (no green, no distracting
+ * video). Sufficient text contrast maintained.
  */
 export function DiagnosticSection() {
   return (
     <section className="relative overflow-hidden bg-primary-dark py-20 text-white">
-      {/* Data/tech background video */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        poster={techVideo.poster}
-        className="absolute inset-0 h-full w-full object-cover opacity-30"
+      {/* Subtle blue accent glow — no green */}
+      <div
         aria-hidden="true"
-      >
-        {techVideo.sources.map((source) => (
-          <source key={source.src} src={source.src} type={source.type} />
-        ))}
-      </video>
-      <div className="absolute inset-0 bg-linear-to-b from-primary-dark/90 via-primary-dark/70 to-surface-dark/70" />
+        className="animate-aurora pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
+      />
 
       <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
         <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">

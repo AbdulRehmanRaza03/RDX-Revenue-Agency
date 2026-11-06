@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, Linkedin } from "lucide-react";
+import { Instagram, Linkedin, Twitter } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Logo } from "./Logo";
 
@@ -78,6 +78,16 @@ export function Footer() {
           <ul className="mt-3 flex flex-col gap-2">
             <li>
               <a
+                href={siteConfig.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-foreground"
+              >
+                <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
                 href={siteConfig.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -88,12 +98,12 @@ export function Footer() {
             </li>
             <li>
               <a
-                href={siteConfig.social.linkedin}
+                href={siteConfig.social.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-foreground"
               >
-                <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
+                <Twitter className="h-4 w-4" aria-hidden="true" /> X (Twitter)
               </a>
             </li>
           </ul>

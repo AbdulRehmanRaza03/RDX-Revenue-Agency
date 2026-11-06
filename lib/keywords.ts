@@ -34,12 +34,12 @@ export const keywordMap: KeywordTarget[] = [
   { keyword: "B2B Database Building", intent: "commercial", page: "/services/lead-database-building", primary: false },
   { keyword: "Cold Email Outreach Services", intent: "commercial", page: "/services/cold-email-outreach", primary: true },
   { keyword: "B2B Sales Prospecting", intent: "commercial", page: "/services/b2b-prospect-research", primary: false },
-  { keyword: "SaaS Lead Generation", intent: "commercial", page: "/industries/saas-lead-generation", primary: true },
-  { keyword: "IT Lead Generation", intent: "commercial", page: "/industries/it-lead-generation", primary: true },
+  { keyword: "SaaS Lead Generation", intent: "commercial", page: "/industries/saas-companies", primary: true },
+  { keyword: "IT Lead Generation", intent: "commercial", page: "/industries/it-services", primary: true },
 
   // Long-tail — informational/commercial
   { keyword: "How to Find B2B Clients for SaaS Companies", intent: "informational", page: "/blog", primary: false },
-  { keyword: "B2B Lead Generation Services for IT Companies", intent: "commercial", page: "/industries/it-lead-generation", primary: false },
+  { keyword: "B2B Lead Generation Services for IT Companies", intent: "commercial", page: "/industries/it-services", primary: false },
   { keyword: "How to Identify B2B Decision Makers", intent: "informational", page: "/blog", primary: false },
   { keyword: "How to Build a Qualified B2B Prospect List", intent: "informational", page: "/blog", primary: false },
   { keyword: "Personalized Cold Email Outreach for Businesses", intent: "commercial", page: "/services/cold-email-outreach", primary: false },

@@ -4,9 +4,10 @@ import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { Pipeline } from "@/components/home/Pipeline";
 import { Metrics } from "@/components/home/Metrics";
 import { Differentiation } from "@/components/home/Differentiation";
-import { Trust } from "@/components/home/Trust";
+import { OperationalPipeline } from "@/components/home/OperationalPipeline";
 import { DiagnosticSection } from "@/components/home/DiagnosticSection";
 import { EngagementModel } from "@/components/home/EngagementModel";
+import { IndustryTicker } from "@/components/home/IndustryTicker";
 import { Faq } from "@/components/home/Faq";
 import { FinalCta } from "@/components/home/FinalCta";
 
@@ -18,19 +19,21 @@ export const metadata: Metadata = {
 };
 
 /**
- * Homepage (Section 8.1).
- * Sections in order: Hero → Services → Pipeline (How we work) → Metrics →
- * Differentiation → Trust → Diagnostic → Engagement model → FAQ → Final CTA.
+ * Homepage sections in order:
+ * Hero → Industry ticker → Services → Pipeline (How we work) → Metrics →
+ * Differentiation → Operational pipeline (How we operate) → Diagnostic →
+ * Engagement model → FAQ → Final CTA.
  */
 export default function Home() {
   return (
     <>
       <Hero />
+      <IndustryTicker />
       <ServicesOverview />
       <Pipeline />
       <Metrics />
       <Differentiation />
-      <Trust />
+      <OperationalPipeline />
       <DiagnosticSection />
       <EngagementModel />
       <Faq />
