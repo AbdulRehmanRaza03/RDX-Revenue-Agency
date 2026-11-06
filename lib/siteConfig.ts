@@ -17,8 +17,8 @@ export const siteConfig = {
 
   // Social profiles (verified)
   social: {
-    instagram: "https://instagram.com/rdxrevenueagency",
-    linkedin: "https://www.linkedin.com/in/rdx-revenue-agency-b4a27a444/",
+    instagram: "https://www.instagram.com/rdxrevenueagency/",
+    linkedin: "https://linkedin.com/in/rdx-revenue-agency-b4a27a444/",
     twitter: "https://x.com/RDXAgency",
   },
 
