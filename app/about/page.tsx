@@ -105,7 +105,7 @@ export default function AboutPage() {
             Meet the founder
           </h2>
           <p className="mt-3 text-base leading-relaxed text-foreground/80">
-            {founder.name}, {founder.role} of {siteConfig.brandName}.{" "}
+            {founder.name}, {founder.title} of {siteConfig.brandName}.{" "}
             {founder.bio[0]}
           </p>
           <Link

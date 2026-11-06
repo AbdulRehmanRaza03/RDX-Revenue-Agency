@@ -80,6 +80,7 @@ export const defaultMetadata: Metadata = {
 export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
   name: siteConfig.brandName,
   alternateName: siteConfig.brandFullForm,
   url: siteUrl,
@@ -87,6 +88,11 @@ export const organizationJsonLd = {
   description:
     "B2B lead generation and prospect research agency offering ICP research, decision-maker identification, verified contact data, personalized cold email outreach, and honest reporting.",
   email: siteConfig.contactEmail,
+  founder: {
+    "@type": "Person",
+    name: "Abdul Rehman Raza",
+    url: `${siteUrl}/founder`,
+  },
   sameAs: [
     siteConfig.social.linkedin,
     siteConfig.social.twitter,

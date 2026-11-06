@@ -116,7 +116,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             About the author
           </p>
           <p className="mt-2 text-sm text-foreground/70">
-            {founder.name}, {founder.role} of {siteConfig.brandName}.{" "}
+            {founder.name}, {founder.title} of {siteConfig.brandName}.{" "}
             {founder.bio[0]}
           </p>
           <Link

@@ -54,6 +54,14 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/founder"
+                className="text-sm text-foreground/70 hover:text-foreground"
+              >
+                Our Founder
+              </Link>
+            </li>
           </ul>
           <div className="mt-6">
             <h3 className="text-sm font-semibold text-foreground">Legal</h3>
