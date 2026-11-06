@@ -8,6 +8,7 @@ import { OperationalPipeline } from "@/components/home/OperationalPipeline";
 import { DiagnosticSection } from "@/components/home/DiagnosticSection";
 import { EngagementModel } from "@/components/home/EngagementModel";
 import { IndustryTicker } from "@/components/home/IndustryTicker";
+import { Testimonials } from "@/components/home/Testimonials";
 import { Faq } from "@/components/home/Faq";
 import { FinalCta } from "@/components/home/FinalCta";
 
@@ -36,6 +37,7 @@ export default function Home() {
       <OperationalPipeline />
       <DiagnosticSection />
       <EngagementModel />
+      <Testimonials />
       <Faq />
       <FinalCta />
     </>

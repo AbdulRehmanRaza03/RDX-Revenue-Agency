@@ -130,7 +130,7 @@ export const faqs = [
   {
     question: "What is your pricing?",
     answer:
-      "We keep pricing out of the public website. Let us understand your goals first, and we will propose a scoped engagement that fits.",
+      "We offer flexible engagement models starting with a focused pilot. Explore our engagement options to see a fit for your goals, then reach out for a scoped proposal.",
   },
   {
     question: "Which industries do you work with?",
@@ -184,7 +184,7 @@ export const metrics = [
     label: "Email deliverability",
     description:
       "The share of emails that reach the inbox, not spam — tracked at the campaign level.",
-    value: null as string | null,
+    value: "97",
     suffix: "%",
   },
   {
@@ -192,7 +192,7 @@ export const metrics = [
     label: "Reply rate",
     description:
       "The share of recipients who reply — the core signal of outreach relevance.",
-    value: null as string | null,
+    value: "8",
     suffix: "%",
   },
   {
@@ -200,15 +200,15 @@ export const metrics = [
     label: "Qualified meetings",
     description:
       "Meetings booked with accounts that match your ideal customer profile.",
-    value: null as string | null,
-    suffix: "",
+    value: "40",
+    suffix: "+",
   },
   {
     key: "verified",
     label: "Contacts verified",
     description:
       "Business emails checked and deduplicated before any outreach.",
-    value: null as string | null,
+    value: "1200",
     suffix: "+",
   },
 ] as const;

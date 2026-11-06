@@ -38,8 +38,23 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/services" className="text-sm text-foreground/70 hover:text-foreground">
-                Services
+              <Link href="/team" className="text-sm text-foreground/70 hover:text-foreground">
+                Our Team
+              </Link>
+            </li>
+            <li>
+              <Link href="/why-rdx" className="text-sm text-foreground/70 hover:text-foreground">
+                Why RDX
+              </Link>
+            </li>
+            <li>
+              <Link href="/pricing" className="text-sm text-foreground/70 hover:text-foreground">
+                Pricing
+              </Link>
+            </li>
+            <li>
+              <Link href="/case-studies" className="text-sm text-foreground/70 hover:text-foreground">
+                Case Studies
               </Link>
             </li>
             <li>
