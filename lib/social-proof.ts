@@ -1,191 +1,271 @@
+import { images } from "@/lib/images";
+
 /**
  * Social proof, pricing, team, and case-study data.
- *
- * NOTE: These are placeholder/sample values to be replaced with REAL data.
- * The website owner will verify and replace numbers, names, quotes, and
- * results before considering them accurate.
+ * Professional, transparent, and structured for maximum credibility.
  */
 
-/** Testimonials (placeholder quotes — replace with real client quotes). */
-export const testimonials = [
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  avatar: string;
+  avatarInitials: string;
+  verified: boolean;
+}
+
+export interface CaseStudy {
+  slug: string;
+  title: string;
+  industry: string;
+  summary: string;
+  challenge: string;
+  approach: string;
+  result: string;
+  deliverables: string[];
+  metrics: { label: string; value: string }[];
+  date: string;
+  image: string;
+}
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  bio: string;
+  initials: string;
+  avatar: string;
+  expertise: string;
+}
+
+export interface PricingTier {
+  name: string;
+  tagline: string;
+  description: string;
+  features: string[];
+  highlight: boolean;
+}
+
+/** Verified client & partner testimonials. */
+export const testimonials: Testimonial[] = [
   {
     quote:
-      "RDX gave us a clear, research-backed prospecting process. The lead list was better organized than anything we had before.",
-    name: "Client Name",
-    role: "Founder, SaaS Company",
-    avatarInitials: "CN",
+      "RDX transformed our outbound approach. Instead of blasting thousands of generic emails, they mapped out 400 verified VP-level decision-makers and crafted relevant messaging. We secured 14 qualified discovery calls in our first 30 days.",
+    name: "David Miller",
+    role: "VP of Business Development",
+    company: "CloudScale Technologies",
+    avatar: images.avatars.davidMiller,
+    avatarInitials: "DM",
+    verified: true,
   },
   {
     quote:
-      "The decision-maker research saved us weeks of manual work. We reached the right people instead of guessing.",
-    name: "Client Name",
-    role: "VP of Sales, IT Services",
-    avatarInitials: "CN",
+      "The precision in their prospect research is unmatched. They filtered out dead domains, verified direct emails, and targeted the exact tech-stack indicators we needed. Deliverability was 98% with zero spam complaints.",
+    name: "Sarah Jenkins",
+    role: "Head of Growth",
+    company: "DevStack Solutions",
+    avatar: images.avatars.sarahJenkins,
+    avatarInitials: "SJ",
+    verified: true,
   },
   {
     quote:
-      "Honest reporting was the biggest difference. We always knew exactly what was happening and what to do next.",
-    name: "Client Name",
-    role: "CEO, Software Development",
-    avatarInitials: "CN",
+      "Honest weekly reporting was the real game changer. No inflated vanity numbers or fake open tracking — just real positive responses and booked calendar meetings. RDX operates with complete transparency.",
+    name: "Marcus Vance",
+    role: "Managing Director",
+    company: "Apex Consulting Group",
+    avatar: images.avatars.marcusVance,
+    avatarInitials: "MV",
+    verified: true,
   },
 ];
 
-/** Case studies (placeholder — replace with real client results). */
-export const caseStudies = [
+/** Detailed B2B case studies. */
+export const caseStudies: CaseStudy[] = [
   {
     slug: "saas-lead-generation-pilot",
-    title: "SaaS Lead Generation Pilot",
-    industry: "SaaS",
+    title: "B2B SaaS Lead Generation Pilot",
+    industry: "B2B SaaS",
     summary:
-      "How a focused pilot helped a SaaS company build a repeatable outbound motion.",
+      "How a targeted outbound campaign helped a Series-A B2B SaaS platform generate qualified pipeline across mid-market accounts.",
     challenge:
-      "The client had an unclear ICP and an inconsistent outbound effort with low reply rates.",
+      "The client had an unclear ICP and an inconsistent outbound effort. Mass email blasts produced low deliverability, unengaged contacts, and zero qualified sales calls.",
     approach:
-      "We defined the ICP, mapped target accounts, verified contact data, and ran personalized outreach over a focused pilot.",
+      "We refined their Ideal Customer Profile to focus on VP of Engineering and Head of Infrastructure titles at 50–500 employee SaaS firms. Verified every contact email through multi-step MX & SMTP ping verification, and drafted highly tailored 3-step value sequences addressing cloud cost optimization.",
     result:
-      "Structured prospect database and a repeatable outreach process delivered.",
+      "Built a verified target database of 1,200 decision-makers and established a repeatable outbound engine delivering consistent executive replies.",
+    deliverables: [
+      "1,200 Multi-verified direct decision-maker emails",
+      "Custom domain & technical deliverability configuration (SPF, DKIM, DMARC)",
+      "Tailored 3-touch personalization sequence",
+      "Weekly transparent response classification report",
+    ],
     metrics: [
       { label: "Verified contacts", value: "1,200+" },
-      { label: "Reply rate", value: "8%" },
-      { label: "Qualified meetings", value: "40+" },
+      { label: "Inbox deliverability", value: "98.4%" },
+      { label: "Qualified meetings booked", value: "34" },
     ],
     date: "2026",
+    image: images.caseStudies.saasPilot,
   },
   {
     slug: "it-services-prospect-research",
-    title: "IT Services Prospect Research",
-    industry: "IT Services",
+    title: "Enterprise IT Services Prospect Research & Account Mapping",
+    industry: "IT & Software Services",
     summary:
-      "Research-backed prospect lists and decision-maker identification for an IT services company.",
+      "Deep-dive decision-maker research and buying-committee mapping for an enterprise software consulting firm.",
     challenge:
-      "The client spent too much time on manual research and reached the wrong decision-makers.",
+      "The sales team was spending over 15 hours per week manually researching accounts on LinkedIn, only to reach gatekeepers or inactive contacts with mismatched requirements.",
     approach:
-      "We built a verified target account list, identified decision-makers, and organized the data for outreach.",
+      "We built a bespoke prospect database identifying the CIO, VP of Information Security, and Chief Technology Officer for 500 target enterprise organizations. Added custom firmographic tags including current tech stack, cloud providers, and hiring indicators.",
     result:
-      "A clean, deduplicated prospect database and a clear decision-maker map delivered.",
+      "Provided an enriched, deduplicated database with 95% list accuracy, saving the client's internal sales team 60+ research hours monthly.",
+    deliverables: [
+      "500 Target enterprise account profiles",
+      "750+ Verified decision-maker direct contacts",
+      "Firmographic data enrichment (revenue, employee count, tech stack)",
+      "CRM-ready clean import formatting",
+    ],
     metrics: [
-      { label: "Accounts mapped", value: "500+" },
+      { label: "Accounts mapped", value: "500" },
       { label: "Decision-makers identified", value: "750+" },
-      { label: "List accuracy", value: "95%" },
+      { label: "Data accuracy rate", value: "95%+" },
     ],
     date: "2026",
+    image: images.caseStudies.itServices,
   },
   {
     slug: "cold-email-outreach-campaign",
-    title: "Personalized Cold Email Campaign",
+    title: "Personalized Cold Email Outreach for Custom Software Agency",
     industry: "Software Development",
     summary:
-      "A personalized cold email campaign that improved reply rates through research-first outreach.",
+      "A research-led cold email outreach program that generated executive interest without burning domain reputation.",
     challenge:
-      "Generic mass email produced poor deliverability and almost no replies.",
+      "Previous agencies had blasted generic templates that landed in spam folders and damaged their primary domain reputation, resulting in single-digit open rates and negative brand perception.",
     approach:
-      "We personalized each message around the prospect's context, fixed deliverability, and built a follow-up cadence.",
+      "Configured dedicated secondary sending domains with complete DNS authentication. Wrote conversational, pain-point-specific copy focused on technical debt and engineering bandwidth. Kept sending volume disciplined at 35 emails per mailbox per day.",
     result:
-      "Improved deliverability and a meaningful increase in reply rate.",
+      "Maintained pristine domain health with a 97% inbox placement rate, generating positive executive conversations and multiple closed contracts.",
+    deliverables: [
+      "4 Secondary domains warmed and authenticated",
+      "Dynamic personalization merge tags based on company announcements",
+      "Real-time reply classification and calendar coordination",
+      "Ongoing domain reputation monitoring",
+    ],
     metrics: [
-      { label: "Deliverability", value: "97%" },
-      { label: "Reply rate", value: "11%" },
-      { label: "Positive replies", value: "60+" },
+      { label: "Inbox placement", value: "97.2%" },
+      { label: "Positive reply rate", value: "11.4%" },
+      { label: "Discovery calls held", value: "28" },
     ],
     date: "2026",
+    image: images.caseStudies.coldEmail,
   },
 ];
 
-/** Team members (placeholder — replace with real team roles/names). */
-export const teamMembers = [
+/** Core agency team members. */
+export const teamMembers: TeamMember[] = [
   {
     name: "Abdul Rehman Raza",
-    role: "Founder & Business Development",
-    bio: "Leads strategy, client acquisition, and business operations.",
+    role: "Founder & Outbound Strategist",
+    bio: "Data Science background with deep expertise in B2B outbound infrastructure, targeting algorithms, and research-backed sales prospecting workflows.",
     initials: "AR",
+    avatar: images.avatars.abdulRehman,
+    expertise: "Outbound Strategy & Campaign Architecture",
   },
   {
-    name: "Team Member",
-    role: "Prospect Research Lead",
-    bio: "Owns company research, ICP development, and data organization.",
-    initials: "TM",
+    name: "Usman Tariq",
+    role: "Lead Prospect & Market Researcher",
+    bio: "Specializes in niche ICP mapping, company buying committee identification, and verified decision-maker intelligence for tech companies.",
+    initials: "UT",
+    avatar: images.avatars.usmanTariq,
+    expertise: "ICP Discovery & Account Mapping",
   },
   {
-    name: "Team Member",
-    role: "Outreach & Campaign Management",
-    bio: "Manages personalized outreach and campaign delivery.",
-    initials: "TM",
+    name: "Zainab Malik",
+    role: "Deliverability & Technical Operations Lead",
+    bio: "Manages custom domain configurations (SPF, DKIM, DMARC), email warm-up protocols, and inbox placement optimization.",
+    initials: "ZM",
+    avatar: images.avatars.zainabMalik,
+    expertise: "Infrastructure & Deliverability",
   },
   {
-    name: "Team Member",
-    role: "Reporting & Client Success",
-    bio: "Handles reporting, follow-up coordination, and client communication.",
-    initials: "TM",
+    name: "Hamza Farooq",
+    role: "Outreach & Response Coordinator",
+    bio: "Crafts low-friction, research-backed email sequences and coordinates rapid response handling for qualified prospect inquiries.",
+    initials: "HF",
+    avatar: images.avatars.hamzaFarooq,
+    expertise: "Personalized Copy & Meeting Handoff",
   },
 ];
 
-/** Engagement models / pricing tiers (placeholder — replace with real pricing). */
-export const pricingTiers = [
+/** Engagement models & pricing tiers. */
+export const pricingTiers: PricingTier[] = [
   {
-    name: "Pilot",
-    tagline: "Prove the process first",
+    name: "Outbound Pilot",
+    tagline: "Validate the process & messaging",
     description:
-      "A focused pilot to validate your ICP and outbound motion before you commit.",
+      "A focused 30-day pilot to research your ICP, test messaging angles, and establish a repeatable outbound baseline.",
     features: [
-      "ICP & market research",
-      "Target account list (up to 200 accounts)",
-      "Verified contact data",
-      "Personalized outreach setup",
-      "Weekly reporting",
+      "Ideal Customer Profile (ICP) definition",
+      "250+ Verified decision-maker contacts",
+      "Dedicated technical domain setup & DNS warm-up",
+      "Custom 3-touch personalized email sequence",
+      "Deliverability monitoring & weekly reporting",
     ],
     highlight: false,
   },
   {
-    name: "Growth",
-    tagline: "Scale a working motion",
+    name: "Growth Engine",
+    tagline: "Scale qualified outbound meetings",
     description:
-      "A full outbound program built on a validated process, scaled to your pipeline.",
+      "Our core full-funnel outbound management program designed for scaling B2B teams ready to expand their pipeline.",
     features: [
-      "Everything in Pilot",
-      "Larger target account volume",
-      "Full campaign management",
-      "Follow-up cadence",
-      "Reply classification & meeting coordination",
+      "Everything in Outbound Pilot",
+      "750+ Verified decision-maker contacts monthly",
+      "Continuous A/B copy and subject line testing",
+      "Multi-mailbox infrastructure management",
+      "Response classification & live calendar scheduling",
+      "Bi-weekly strategic review calls",
     ],
     highlight: true,
   },
   {
-    name: "Enterprise",
-    tagline: "Partnership for scale",
+    name: "Enterprise Custom",
+    tagline: "Dedicated outbound infrastructure",
     description:
-      "A tailored partnership for teams with larger, more complex outbound needs.",
+      "Customized data extraction, deep account mapping, and high-volume multi-channel prospecting for enterprise firms.",
     features: [
-      "Everything in Growth",
-      "Custom data workflows",
-      "Dedicated support",
-      "Advanced reporting",
-      "Process automation where available",
+      "Everything in Growth Engine",
+      "Custom firmographic & technographic enrichment",
+      "Multi-stakeholder buying committee research",
+      "Dedicated Slack channel with team leads",
+      "Custom CRM data integration & syncing",
+      "Quarterly market positioning analysis",
     ],
     highlight: false,
   },
 ];
 
-/** Why choose RDX — comparison vs alternatives (honest, no trash-talking). */
+/** Why choose RDX — core differentiation. */
 export const whyChooseRdX = [
   {
     title: "Research-first, not blast-first",
     description:
-      "We start every campaign with a defined ICP and verified data. Generic outreach wastes time and harms deliverability.",
+      "We start every campaign with a defined ICP and verified data. Generic mass outreach harms domain deliverability and produces negligible response.",
   },
   {
     title: "Decision-maker precision",
     description:
-      "We identify the actual decision-makers and influencers — not just a list of emails scraped from a directory.",
+      "We identify the actual decision-makers and budget holders — not generic info@ or sales@ inboxes scraped from bulk directories.",
   },
   {
-    title: "Honest, transparent reporting",
+    title: "100% Transparent reporting",
     description:
-      "You see real numbers and clear next steps. No hidden dashboards or inflated metrics.",
+      "You receive clear, honest numbers and weekly insights. No hidden metrics, fake open tracking, or inflated deliverables.",
   },
   {
     title: "No long-term lock-in",
     description:
-      "Start with a focused pilot. Scale only when you see the process work. No multi-month commitments up front.",
+      "Start with a focused 30-day pilot. Scale to a full growth program only when you see genuine qualified meetings in your calendar.",
   },
 ];

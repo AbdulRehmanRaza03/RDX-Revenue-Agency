@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CheckCircle2, ChevronRight } from "lucide-react";
 import { CtaButtons } from "@/components/ui/cta-buttons";
 import { Reveal } from "@/components/ui/reveal";
+import { baseUrl } from "@/lib/seo";
 
 interface ServicePageProps {
   title: string;
@@ -12,8 +13,8 @@ interface ServicePageProps {
 
 /**
  * Reusable service page layout — consistent, SEO-friendly service pages.
- * Each service page has: H1, intro, deliverables, CTA, and optional FAQs +
- * Service structured data.
+ * Each service page has: H1, intro, deliverables, CTA, FAQs +
+ * Service, BreadcrumbList, and FAQPage structured data (JSON-LD).
  */
 export function ServicePage({ title, intro, deliverables, faqs = [] }: ServicePageProps) {
   const serviceJsonLd = {
@@ -23,13 +24,70 @@ export function ServicePage({ title, intro, deliverables, faqs = [] }: ServicePa
     provider: {
       "@type": "Organization",
       name: "RDX Revenue Agency",
+      url: baseUrl,
     },
     description: intro,
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: baseUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: `${baseUrl}/services`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: title,
+      },
+    ],
+  };
+
+  const faqJsonLd =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.a,
+            },
+          })),
+        }
+      : null;
+
   return (
     <div className="bg-background">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+        {/* Structured Data: Service, Breadcrumbs, FAQs */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        {faqJsonLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          />
+        )}
+
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex items-center gap-1 text-sm text-foreground/60">
@@ -50,12 +108,6 @@ export function ServicePage({ title, intro, deliverables, faqs = [] }: ServicePa
             </li>
           </ol>
         </nav>
-
-        {/* Service JSON-LD */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-        />
 
         <Reveal>
           <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">

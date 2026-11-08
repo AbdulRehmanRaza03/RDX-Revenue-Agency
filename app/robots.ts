@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import { baseUrl } from "@/lib/seo";
 
 /**
- * Robots.txt (PROMPT-P7).
- * Allows crawling of public routes, disallows the API endpoint and the
- * noindex legal pages.
+ * Robots.txt
+ * Allows crawling of public routes, protects API endpoints.
+ * Legal pages handle noindex via meta tags so crawlers can read canonicals
+ * without triggering Search Console "blocked by robots.txt" warnings.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -12,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/privacy-policy", "/terms", "/cookie-policy"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

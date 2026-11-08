@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Mobile navigation menu (Section 7.1 / TEST-002).
- * Real <button>, keyboard operable, focus visible.
+ * Touch-friendly, fully accessible, keyboard operable, focus visible.
  */
 export function MobileMenu() {
   const [open, setOpen] = React.useState(false);
@@ -37,29 +37,37 @@ export function MobileMenu() {
       {open && (
         <nav
           aria-label="Mobile navigation"
-          className="absolute inset-x-0 top-16 border-b border-border-light bg-background p-4 dark:border-border-dark"
+          className="absolute inset-x-0 top-16 z-50 border-b border-border-light bg-background/95 p-5 shadow-2xl backdrop-blur dark:border-border-dark"
         >
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-1.5">
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "block rounded-lg px-3 py-2 text-base font-medium text-foreground/80 hover:bg-surface-light hover:text-foreground dark:hover:bg-surface-dark"
+                    "block rounded-lg px-3.5 py-2.5 text-base font-medium text-foreground/85 transition-colors hover:bg-surface-light hover:text-accent dark:hover:bg-surface-dark"
                   )}
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li className="mt-2">
+
+            <li className="mt-4 flex flex-col gap-2 border-t border-border-light pt-4 dark:border-border-dark">
               <Link
                 href={siteConfig.primaryCta.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg bg-accent px-3 py-2 text-center text-base font-semibold text-white hover:bg-accent-hover"
+                className="block rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover"
               >
                 {siteConfig.primaryCta.label}
+              </Link>
+              <Link
+                href={siteConfig.secondaryCta.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-lg border border-border-light bg-surface-light px-4 py-3 text-center text-sm font-semibold text-foreground transition-colors hover:border-accent dark:border-border-dark dark:bg-surface-dark"
+              >
+                {siteConfig.secondaryCta.label}
               </Link>
             </li>
           </ul>

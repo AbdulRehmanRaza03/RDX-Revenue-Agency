@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { pricingTiers } from "@/lib/social-proof";
 import { Reveal } from "@/components/ui/reveal";
@@ -58,12 +59,12 @@ export default function PricingPage() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-6">
-                  <a
+                  <Link
                     href="/contact"
                     className="block rounded-lg bg-accent px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
                   >
                     Get started
-                  </a>
+                  </Link>
                 </div>
               </div>
             </Reveal>
