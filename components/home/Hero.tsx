@@ -20,7 +20,7 @@ export function Hero() {
         playsInline
         preload="metadata"
         poster={heroVideo.poster}
-        className="absolute inset-0 h-full w-full object-cover opacity-60"
+        className="absolute inset-0 h-full w-full object-cover opacity-85"
         aria-hidden="true"
       >
         {heroVideo.sources.map((source) => (
@@ -28,8 +28,8 @@ export function Hero() {
         ))}
       </video>
 
-      {/* Lighter overlay so the video stays clearly visible while text stays readable */}
-      <div className="absolute inset-0 bg-linear-to-br from-primary-dark/95 via-primary-dark/75 to-surface-dark/50" />
+      {/* Balanced, transparent overlay so the video stays vibrant & clearly visible */}
+      <div className="absolute inset-0 bg-linear-to-r from-primary-dark/85 via-primary-dark/55 to-primary-dark/35" />
 
       {/* Subtle animated accent glow */}
       <div

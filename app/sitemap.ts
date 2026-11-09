@@ -6,7 +6,7 @@ import { caseStudies } from "@/lib/social-proof";
 
 /**
  * Sitemap — lists all public, indexable routes.
- * Legal pages (privacy, terms, cookie) are noindex and excluded.
+ * Includes services, case studies, industries, blog guides, and verified reviews.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const currentDate = new Date();
@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/cold-email-outreach", priority: 0.8 },
     { path: "/services/monitoring-reporting", priority: 0.8 },
     { path: "/pricing", priority: 0.8 },
+    { path: "/testimonials", priority: 0.8 },
     { path: "/team", priority: 0.6 },
     { path: "/case-studies", priority: 0.8 },
     { path: "/why-rdx", priority: 0.6 },

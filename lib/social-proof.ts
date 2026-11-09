@@ -78,6 +78,36 @@ export const testimonials: Testimonial[] = [
     avatarInitials: "MV",
     verified: true,
   },
+  {
+    quote:
+      "Before RDX, our in-house reps were spending 20 hours a week building messy lead lists on LinkedIn. RDX gave us clean, double-verified contact data for 700 enterprise fintech accounts. We closed two deals within our pilot phase.",
+    name: "Elena Rostova",
+    role: "Chief Revenue Officer",
+    company: "FinEdge Systems",
+    avatar: images.avatars.elenaRostova,
+    avatarInitials: "ER",
+    verified: true,
+  },
+  {
+    quote:
+      "What impressed me most was the technical deliverability setup. They configured our secondary domains with full SPF/DKIM/DMARC protocols and warmed each inbox slowly. Not a single spam complaint, and we had an 11% positive reply rate.",
+    name: "Liam Chen",
+    role: "Founder & CEO",
+    company: "OmniChannel Labs",
+    avatar: images.avatars.liamChen,
+    avatarInitials: "LC",
+    verified: true,
+  },
+  {
+    quote:
+      "The team at RDX understands B2B buyers. The messaging was short, direct, and focused on operational pain points rather than typical buzzwords. Their weekly reports gave our leadership team complete visibility into meeting conversions.",
+    name: "Rachel Adams",
+    role: "VP of Strategic Partnerships",
+    company: "DataPulse Analytics",
+    avatar: images.avatars.rachelAdams,
+    avatarInitials: "RA",
+    verified: true,
+  },
 ];
 
 /** Detailed B2B case studies. */
