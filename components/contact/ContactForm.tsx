@@ -1,24 +1,53 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { planContextMap, type PlanId } from "@/lib/pricing";
+
+const validPlanIds: PlanId[] = ["pilot", "growth", "scale", "commission", "agency"];
+
+function isPlanId(value: string | null): value is PlanId {
+  return value !== null && validPlanIds.includes(value as PlanId);
+}
 
 /**
  * Contact form (Section 8.4).
- * Fields: name, work email, company (optional), message (optional).
- * Privacy disclosure + consent at the point of collection.
- *
- * Submits to POST /api/leads (lead_source = "contact_form") with
- * loading / error / success states (Section 10.8 / DIAG-008).
+ * Fields: name, work email, company (optional), selected plan/partnership, message (optional).
+ * Reads `?plan=pilot|growth|scale|commission|agency` from URL to preselect context.
  */
 export function ContactForm() {
+  const searchParams = useSearchParams();
+  const planParam = searchParams.get("plan");
+  const initialPlan = isPlanId(planParam) ? planParam : "";
+
+  const [selectedPlan, setSelectedPlan] = React.useState<string>(initialPlan);
+  const [message, setMessage] = React.useState<string>(
+    initialPlan ? planContextMap[initialPlan].prefillMessage : ""
+  );
   const [status, setStatus] = React.useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [errorMessage, setErrorMessage] = React.useState("");
+
+  function handlePlanChange(value: string) {
+    setSelectedPlan(value);
+    if (isPlanId(value)) {
+      setMessage((prev) => {
+        const isExistingPrefill = Object.values(planContextMap).some(
+          (item) => item.prefillMessage === prev
+        );
+        if (prev.trim() === "" || isExistingPrefill) {
+          return planContextMap[value].prefillMessage;
+        }
+        return prev;
+      });
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -28,6 +57,10 @@ export function ContactForm() {
     const form = e.currentTarget;
     const data = new FormData(form);
 
+    const planLabel = isPlanId(selectedPlan)
+      ? planContextMap[selectedPlan].label
+      : "General Inquiry";
+
     const payload = {
       full_name: data.get("full_name"),
       work_email: data.get("work_email"),
@@ -36,9 +69,12 @@ export function ContactForm() {
       revenue_stage: undefined,
       industry_sales_motion: undefined,
       selected_challenges: [],
-      recommended_roadmap: ["Contact form inquiry"],
+      recommended_roadmap: [
+        "Contact form inquiry",
+        `Selected Plan: ${planLabel}`,
+      ],
       lead_source: "contact_form",
-      project_notes: data.get("project_notes") || "",
+      project_notes: message || data.get("project_notes") || "",
       consent_given: data.get("consent_given") === "on",
     };
 
@@ -70,8 +106,11 @@ export function ContactForm() {
           Message received
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-          Thank you for reaching out. We will review your message and respond
-          soon.
+          Thank you for reaching out. We will review your inquiry
+          {isPlanId(selectedPlan)
+            ? ` regarding the ${planContextMap[selectedPlan].label}`
+            : ""}{" "}
+          and respond soon.
         </p>
       </div>
     );
@@ -87,6 +126,29 @@ export function ContactForm() {
       </h2>
 
       <div className="mt-4 flex flex-col gap-4">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="contact-plan">
+            Package or Partnership Interest{" "}
+            <span className="text-foreground/50">(optional)</span>
+          </Label>
+          <select
+            id="contact-plan"
+            name="selected_plan"
+            value={selectedPlan}
+            onChange={(e) => handlePlanChange(e.target.value)}
+            className="h-10 w-full rounded-lg border border-border-light bg-background px-3 text-sm text-foreground transition-colors focus:border-accent focus:outline-hidden dark:border-border-dark dark:bg-surface-dark"
+          >
+            <option value="">General Inquiry / Not sure yet</option>
+            <option value="pilot">30-Day Pilot — $500 (one-time)</option>
+            <option value="growth">Growth Package — $900/month</option>
+            <option value="scale">Scale Package — $1,500/month</option>
+            <option value="commission">Commission-Based Partnership</option>
+            <option value="agency">
+              Agency Partnership / White-Label Partnership
+            </option>
+          </select>
+        </div>
+
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="contact-name">Full name</Label>
           <Input
@@ -129,6 +191,8 @@ export function ContactForm() {
           <Textarea
             id="contact-message"
             name="project_notes"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
             placeholder="Tell us about your outbound goals"
             rows={4}
           />
@@ -146,12 +210,12 @@ export function ContactForm() {
         <span>
           I agree to be contacted about my inquiry and understand my details
           are handled as described in the{" "}
-          <a
+          <Link
             href="/privacy-policy"
             className="underline hover:text-foreground"
           >
             Privacy Policy
-          </a>
+          </Link>
           .
         </span>
       </label>

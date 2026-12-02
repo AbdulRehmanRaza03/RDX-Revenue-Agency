@@ -32,18 +32,12 @@ export interface CaseStudy {
 export interface TeamMember {
   name: string;
   role: string;
+  department: string;
   bio: string;
   initials: string;
-  avatar: string;
   expertise: string;
-}
-
-export interface PricingTier {
-  name: string;
-  tagline: string;
-  description: string;
-  features: string[];
-  highlight: boolean;
+  responsibilities: string[];
+  isFounder?: boolean;
 }
 
 /** Verified client & partner testimonials. */
@@ -192,87 +186,99 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-/** Core agency team members. */
+/** Core agency team members managing end-to-end outbound execution. */
 export const teamMembers: TeamMember[] = [
   {
     name: "Abdul Rehman Raza",
-    role: "Founder & Outbound Strategist",
-    bio: "Data Science background with deep expertise in B2B outbound infrastructure, targeting algorithms, and research-backed sales prospecting workflows.",
+    role: "Founder & Lead Outbound Strategist",
+    department: "Executive Leadership",
+    bio: "Leads overall agency strategy, outbound system architecture, ICP positioning, and client growth roadmaps across B2B SaaS and technology accounts.",
     initials: "AR",
-    avatar: images.avatars.abdulRehman,
-    expertise: "Outbound Strategy & Campaign Architecture",
-  },
-  {
-    name: "Usman Tariq",
-    role: "Lead Prospect & Market Researcher",
-    bio: "Specializes in niche ICP mapping, company buying committee identification, and verified decision-maker intelligence for tech companies.",
-    initials: "UT",
-    avatar: images.avatars.usmanTariq,
-    expertise: "ICP Discovery & Account Mapping",
-  },
-  {
-    name: "Zainab Malik",
-    role: "Deliverability & Technical Operations Lead",
-    bio: "Manages custom domain configurations (SPF, DKIM, DMARC), email warm-up protocols, and inbox placement optimization.",
-    initials: "ZM",
-    avatar: images.avatars.zainabMalik,
-    expertise: "Infrastructure & Deliverability",
-  },
-  {
-    name: "Hamza Farooq",
-    role: "Outreach & Response Coordinator",
-    bio: "Crafts low-friction, research-backed email sequences and coordinates rapid response handling for qualified prospect inquiries.",
-    initials: "HF",
-    avatar: images.avatars.hamzaFarooq,
-    expertise: "Personalized Copy & Meeting Handoff",
-  },
-];
-
-/** Engagement models & pricing tiers. */
-export const pricingTiers: PricingTier[] = [
-  {
-    name: "Outbound Pilot",
-    tagline: "Validate the process & messaging",
-    description:
-      "A focused 30-day pilot to research your ICP, test messaging angles, and establish a repeatable outbound baseline.",
-    features: [
-      "Ideal Customer Profile (ICP) definition",
-      "250+ Verified decision-maker contacts",
-      "Dedicated technical domain setup & DNS warm-up",
-      "Custom 3-touch personalized email sequence",
-      "Deliverability monitoring & weekly reporting",
+    expertise: "Outbound Architecture & Growth Strategy",
+    responsibilities: [
+      "Client ICP strategy & commercial positioning",
+      "End-to-end outbound system design",
+      "Executive onboarding & campaign oversight",
     ],
-    highlight: false,
+    isFounder: true,
   },
   {
-    name: "Growth Engine",
-    tagline: "Scale qualified outbound meetings",
-    description:
-      "Our core full-funnel outbound management program designed for scaling B2B teams ready to expand their pipeline.",
-    features: [
-      "Everything in Outbound Pilot",
-      "750+ Verified decision-maker contacts monthly",
-      "Continuous A/B copy and subject line testing",
-      "Multi-mailbox infrastructure management",
-      "Response classification & live calendar scheduling",
-      "Bi-weekly strategic review calls",
+    name: "Danish Akram",
+    role: "Head of Outbound Infrastructure & Deliverability",
+    department: "Technical Operations",
+    bio: "Engineers isolated sending infrastructure, DNS authentication (SPF, DKIM, DMARC), and domain warm-up systems to protect client sender reputation.",
+    initials: "DA",
+    expertise: "DNS Security & Inbox Deliverability",
+    responsibilities: [
+      "Secondary domain & mailbox provisioning",
+      "SPF, DKIM & DMARC technical alignment",
+      "21-day warm-up & inbox placement monitoring",
     ],
-    highlight: true,
   },
   {
-    name: "Enterprise Custom",
-    tagline: "Dedicated outbound infrastructure",
-    description:
-      "Customized data extraction, deep account mapping, and high-volume multi-channel prospecting for enterprise firms.",
-    features: [
-      "Everything in Growth Engine",
-      "Custom firmographic & technographic enrichment",
-      "Multi-stakeholder buying committee research",
-      "Dedicated Slack channel with team leads",
-      "Custom CRM data integration & syncing",
-      "Quarterly market positioning analysis",
+    name: "Faizan Ali",
+    role: "Lead B2B Prospect & Market Researcher",
+    department: "Market Intelligence",
+    bio: "Maps target industries, buying committees, and high-intent accounts using firmographic, technographic, and hiring trigger signals.",
+    initials: "FA",
+    expertise: "ICP Mapping & Account Intelligence",
+    responsibilities: [
+      "TAM/SAM target account discovery",
+      "Decision-maker & buying committee mapping",
+      "Intent triggers & company signal research",
     ],
-    highlight: false,
+  },
+  {
+    name: "Farhan Ali",
+    role: "Data Enrichment & Verification Specialist",
+    department: "Data Quality & QA",
+    bio: "Executes multi-pass email verification, SMTP handshakes, and CRM deduplication to keep bounce rates strictly below 2%.",
+    initials: "FA",
+    expertise: "Triple-Pass SMTP Verification",
+    responsibilities: [
+      "Multi-source contact data enrichment",
+      "SMTP handshake & catch-all filtering",
+      "CRM-ready list hygiene & deduplication",
+    ],
+  },
+  {
+    name: "Alia Amir",
+    role: "Cold Email Copywriting & Messaging Strategist",
+    department: "Messaging & Conversion",
+    bio: "Crafts concise, research-backed cold email sequences and spintax variations tailored to executive pain points without robotic AI clichés.",
+    initials: "AA",
+    expertise: "B2B Copywriting & Sequence Design",
+    responsibilities: [
+      "Personalized first-line hooks & messaging angles",
+      "Multi-touch follow-up sequence writing",
+      "A/B subject line & CTA optimization",
+    ],
+  },
+  {
+    name: "Ayesha Sikandar",
+    role: "Campaign Operations & Sequence Manager",
+    department: "Campaign Execution",
+    bio: "Manages daily campaign scheduling, sending volume caps, inbox rotation, and rapid positive-reply triage across active client accounts.",
+    initials: "AS",
+    expertise: "Daily Sequencing & Inbox Management",
+    responsibilities: [
+      "Daily sending cadence & volume control",
+      "Real-time reply sentiment classification",
+      "15-minute hot-lead routing & calendar handoff",
+    ],
+  },
+  {
+    name: "Bisma Asif",
+    role: "Client Success & Pipeline Reporting Lead",
+    department: "Client Success & Analytics",
+    bio: "Delivers transparent weekly performance dossiers, tracks meeting conversion KPIs, and coordinates bi-weekly strategy iterations with clients.",
+    initials: "BA",
+    expertise: "KPI Analytics & Client Reporting",
+    responsibilities: [
+      "Weekly verified pipeline & reply reporting",
+      "Client communication & strategy syncs",
+      "Campaign iteration & conversion analysis",
+    ],
   },
 ];
 

@@ -130,7 +130,7 @@ export const faqs = [
   {
     question: "What is your pricing?",
     answer:
-      "We offer flexible engagement models starting with a focused pilot. Explore our engagement options to see a fit for your goals, then reach out for a scoped proposal.",
+      "We offer transparent USD packages: a $500 one-time 30-Day Pilot (paid engagement, not a free trial), a $900/month Growth Package, and a $1,500/month Scale Package, as well as custom Commission-Based and Agency/White-Label partnerships.",
   },
   {
     question: "Which industries do you work with?",

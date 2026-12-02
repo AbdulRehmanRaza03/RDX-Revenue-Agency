@@ -171,8 +171,29 @@ body {
   animation: ticker 30s linear infinite;
 }
 
+/* ---------------------------------------------------------------------------
+ * Pipeline simulator summary pulse glow animation
+ * ------------------------------------------------------------------------- */
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 16px rgba(37, 99, 235, 0.25), inset 0 0 12px rgba(37, 99, 235, 0.1);
+    border-color: rgba(37, 99, 235, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(37, 99, 235, 0.55), inset 0 0 18px rgba(37, 99, 235, 0.2);
+    border-color: rgba(59, 130, 246, 0.95);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-ticker {
+  .animate-ticker,
+  .animate-pulse-glow {
     animation: none;
   }
 }
