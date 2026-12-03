@@ -1,30 +1,33 @@
 /**
- * POST /api/leads — lead capture (Phase 5, Section 10.8 / 12.6).
+ * POST /api/leads — lead capture (reliability-first rewrite).
+ *
+ * PRIMARY channel: forward the submission to the Google Apps Script web app,
+ * which sends an email to the official RDX inbox and appends a row to a Google
+ * Sheet. The shared secret token is added server-side here so it is NEVER
+ * exposed to the browser.
+ *
+ * SECONDARY channel: Supabase is kept as a non-blocking best-effort store. Its
+ * failure must never block or fail the user's submission.
  *
  * Flow:
- *   1. Parse + Zod-validate the request (never trust the client — SEC-001).
- *   2. Enforce request-size + field-length limits (implicit via Zod — SEC-002).
- *   3. Apply rate limiting (SEC-006).
- *   4. Check for duplicate submissions (same email within window — 12.5).
- *   5. Insert the row via the service-role client (SSL/RLS blocks public — SEC-004).
- *   6. Attempt email notification (optional, degrades gracefully — 12.8).
- *   7. Return honest success/failure without leaking internals (SEC-005/007).
+ *   1. Validate payload shape (light) + reject honeypot.
+ *   2. Add token and POST to Apps Script (Content-Type text/plain, JSON body).
+ *   3. Attempt Supabase insert as a non-blocking secondary (catch-all).
+ *   4. Return honest success/error based on the Apps Script result.
  */
 import { NextResponse } from "next/server";
-import { leadSchema } from "@/lib/validations";
-import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase-server";
+import { getAppsScriptConfig, isAppsScriptConfigured } from "@/lib/apps-script";
+import { isSupabaseConfigured, getSupabaseAdmin } from "@/lib/supabase-server";
 import { checkRateLimit, hashIp } from "@/lib/rate-limit";
-import { notifyLead } from "@/lib/email";
 
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();
-  return "local";
+  return "unknown";
 }
 
 export async function POST(request: Request) {
-  // 1. Parse JSON body with a size guard (SEC-002).
-  let body: unknown;
+  let body: Record<string, unknown> = {};
   try {
     body = await request.json();
   } catch {
@@ -34,122 +37,157 @@ export async function POST(request: Request) {
     );
   }
 
-  // 2. Server-side validation (SEC-001).
-  const parsed = leadSchema.safeParse(body);
-  if (!parsed.success) {
+  // Honeypot — silently accept (bots) but do nothing.
+  if (body.website && String(body.website).length > 0) {
+    return NextResponse.json({ ok: true });
+  }
+
+  // Light server-side validation of required fields.
+  const fullName = typeof body.full_name === "string" ? body.full_name.trim() : "";
+  const workEmail = typeof body.work_email === "string" ? body.work_email.trim() : "";
+  if (!fullName || !workEmail) {
     return NextResponse.json(
-      {
-        ok: false,
-        error: "validation_failed",
-        message: "Please check your inputs and try again.",
-      },
+      { ok: false, error: "validation_failed", message: "Name and email are required." },
+      { status: 400 }
+    );
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail)) {
+    return NextResponse.json(
+      { ok: false, error: "validation_failed", message: "Enter a valid email." },
+      { status: 400 }
+    );
+  }
+  if (body.consent_given !== true) {
+    return NextResponse.json(
+      { ok: false, error: "validation_failed", message: "Consent is required." },
       { status: 400 }
     );
   }
 
-  const lead = parsed.data;
-
-  // 3. Rate limiting (SEC-006).
+  // Rate limiting (light in-memory).
   const ip = getClientIp(request);
   const ipHash = await hashIp(ip);
   if (!checkRateLimit(ipHash)) {
     return NextResponse.json(
-      {
-        ok: false,
-        error: "rate_limited",
-        message: "Too many submissions. Please try again later.",
-      },
+      { ok: false, error: "rate_limited", message: "Too many submissions. Please try again later." },
       { status: 429 }
     );
   }
 
-  // Graceful degradation if Supabase is not configured (SEC-007: never fake success).
-  if (!isSupabaseConfigured()) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: "internal_error",
-        message:
-          "Lead capture is not configured yet. Please contact us directly.",
-      },
-      { status: 500 }
-    );
+  // Build the payload we forward to the script (add source context).
+  const userAgent = request.headers.get("user-agent") ?? "";
+  const sourcePage = request.headers.get("referer") ?? "";
+
+  const scriptPayload = {
+    token: "", // filled below from server config
+    full_name: fullName,
+    work_email: workEmail,
+    company_name: body.company_name ?? "",
+    role: body.role ?? "",
+    selected_offer: body.selected_offer ?? "",
+    message: body.message ?? "",
+    consent_given: body.consent_given === true,
+    website: body.website ?? "", // honeypot passed through for the script
+    source_page: sourcePage,
+    user_agent: userAgent,
+    ip: ip,
+  };
+
+  // PRIMARY: Apps Script.
+  let primaryOk = false;
+  let primaryMessage = "";
+  const primaryConfigured = isAppsScriptConfigured();
+
+  if (primaryConfigured) {
+    const { endpoint, token } = getAppsScriptConfig();
+    scriptPayload.token = token;
+
+    try {
+      // Send as text/plain (JSON string) to avoid a CORS preflight against the
+      // Apps Script endpoint.
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(scriptPayload),
+      });
+
+      // Apps Script typically answers with a redirect if it did not get
+      // text/plain; a 200/JSON body means a real response.
+      const text = await res.text();
+      let parsed: Record<string, unknown> | null = null;
+      try {
+        parsed = JSON.parse(text) as Record<string, unknown>;
+      } catch {
+        parsed = null;
+      }
+
+      if (res.ok && parsed && typeof parsed === "object") {
+        // Apps Script returns { ok: bool, status, email, sheet, message }.
+        if (parsed.ok === true) {
+          primaryOk = true;
+        } else if (parsed.status === "partial_error") {
+          // Email or sheet partially failed; still delivered to at least one.
+          primaryOk = true;
+        }
+        primaryMessage = typeof parsed.message === "string" ? parsed.message : "";
+      } else {
+        // Opaque/redirect/HTML response — uncertain. Treat as NOT ok and rely
+        // on fallback. Do not report a false success.
+        primaryOk = false;
+        primaryMessage = "Primary endpoint returned an unreadable response.";
+      }
+    } catch (err) {
+      primaryOk = false;
+      primaryMessage = "Primary endpoint unreachable.";
+    }
+  } else {
+    primaryMessage = "Primary channel not configured.";
   }
 
-  // 4. Duplicate check (12.5 / SEC-006): same email within the window.
-  try {
-    const supabase = getSupabaseAdmin();
-
-    const windowStart = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-    const { data: existing } = await supabase
-      .from("agency_leads")
-      .select("id")
-      .eq("work_email", lead.work_email)
-      .gte("created_at", windowStart)
-      .limit(1)
-      .maybeSingle();
-
-    if (existing) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "duplicate_submission",
-          message:
-            "We already received a submission from this email recently.",
-        },
-        { status: 409 }
-      );
+  // SECONDARY (non-blocking): Supabase best-effort store.
+  let secondaryOk = false;
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = getSupabaseAdmin();
+      const { error } = await supabase.from("agency_leads").insert({
+        full_name: fullName,
+        work_email: workEmail,
+        company_name: body.company_name || null,
+        company_website: null,
+        revenue_stage: null,
+        industry_sales_motion: null,
+        selected_challenges: [],
+        recommended_roadmap: [body.selected_offer || "Contact form inquiry"],
+        lead_source: "contact_form",
+        project_notes: body.message || null,
+        consent_given: true,
+        consent_timestamp: new Date().toISOString(),
+        ip_hash: ipHash,
+      });
+      secondaryOk = !error;
+    } catch {
+      secondaryOk = false;
     }
-
-    // 5. Insert the row (server-mediated, least privilege).
-    const { error } = await supabase.from("agency_leads").insert({
-      full_name: lead.full_name,
-      work_email: lead.work_email,
-      company_name: lead.company_name || null,
-      company_website: lead.company_website || null,
-      revenue_stage: lead.revenue_stage || null,
-      industry_sales_motion: lead.industry_sales_motion || null,
-      selected_challenges: lead.selected_challenges,
-      recommended_roadmap: lead.recommended_roadmap,
-      lead_source: lead.lead_source,
-      project_notes: lead.project_notes || null,
-      consent_given: lead.consent_given,
-      consent_timestamp: lead.consent_given ? new Date().toISOString() : null,
-      ip_hash: ipHash,
-    });
-
-    if (error) {
-      // Log without personal data (SEC-008).
-      console.error("[leads] Insert failed:", error.message);
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "internal_error",
-          message: "Something went wrong. Please try again.",
-        },
-        { status: 500 }
-      );
-    }
-
-    // 6. Email notification (optional, never affects success — 12.8 / SEC-007).
-    await notifyLead({
-      fullName: lead.full_name,
-      workEmail: lead.work_email,
-      companyName: lead.company_name || undefined,
-      leadSource: lead.lead_source,
-    });
-
-    // 7. Honest success (reflects real persistence).
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    console.error("[leads] Unexpected error:", err);
-    return NextResponse.json(
-      {
-        ok: false,
-        error: "internal_error",
-        message: "Something went wrong. Please try again.",
-      },
-      { status: 500 }
-    );
   }
+
+  // Decision: success reflects the PRIMARY channel only. Supabase is secondary.
+  if (primaryOk) {
+    return NextResponse.json({ ok: true, status: "ok" });
+  }
+
+  // Primary failed (or unconfigured). If the secondary store worked, we still
+  // captured the lead, but the owner gets no email, so surface as error so the
+  // client can show the mailto fallback.
+  return NextResponse.json(
+    {
+      ok: false,
+      error: primaryConfigured ? "delivery_failed" : "not_configured",
+      message:
+        primaryConfigured
+          ? primaryMessage || "We could not deliver your message. Please email us directly."
+          : "Lead capture is not configured yet. Please email us directly.",
+      stored_secondary: secondaryOk,
+    },
+    { status: primaryConfigured ? 502 : 500 }
+  );
 }

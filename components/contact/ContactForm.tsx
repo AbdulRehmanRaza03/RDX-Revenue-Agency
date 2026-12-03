@@ -8,6 +8,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { planContextMap, type PlanId } from "@/lib/pricing";
+import {
+  submitLead,
+  rememberFailedLead,
+  popFailedLead,
+  buildMailtoFallback,
+  type LeadSubmitPayload,
+} from "@/lib/lead-submit";
 
 const validPlanIds: PlanId[] = ["pilot", "growth", "scale", "commission", "agency"];
 
@@ -16,9 +23,10 @@ function isPlanId(value: string | null): value is PlanId {
 }
 
 /**
- * Contact form (Section 8.4).
- * Fields: name, work email, company (optional), selected plan/partnership, message (optional).
- * Reads `?plan=pilot|growth|scale|commission|agency` from URL to preselect context.
+ * Contact form — reliability-first.
+ * Posts to /api/leads (which forwards to Google Apps Script), with a timeout,
+ * mailto fallback on failure, and localStorage retry on the next load.
+ * Includes a hidden honeypot and a minimum time-to-submit check.
  */
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -29,10 +37,25 @@ export function ContactForm() {
   const [message, setMessage] = React.useState<string>(
     initialPlan ? planContextMap[initialPlan].prefillMessage : ""
   );
-  const [status, setStatus] = React.useState<
-    "idle" | "submitting" | "success" | "error"
-  >("idle");
+  const [status, setStatus] = React.useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = React.useState("");
+  const [mailtoHref, setMailtoHref] = React.useState("");
+  const statusRef = React.useRef<HTMLDivElement>(null);
+  const formRef = React.useRef<HTMLFormElement>(null);
+  // Lazy initializer (allowed to run once) for the mount timestamp, used by
+  // the minimum time-to-submit guard.
+  const [mountedAt] = React.useState<number>(() => Date.now());
+
+  // Retry a previously failed submission once on load.
+  React.useEffect(() => {
+    const failed = popFailedLead();
+    if (failed && formRef.current) {
+      // Prefill and attempt one retry.
+      submitLead(failed).then((r) => {
+        if (r.ok) setStatus("success");
+      });
+    }
+  }, []);
 
   function handlePlanChange(value: string) {
     setSelectedPlan(value);
@@ -49,68 +72,75 @@ export function ContactForm() {
     }
   }
 
+  function buildPayload(form: HTMLFormElement): LeadSubmitPayload {
+    const data = new FormData(form);
+    return {
+      full_name: String(data.get("full_name") ?? ""),
+      work_email: String(data.get("work_email") ?? ""),
+      company_name: String(data.get("company_name") ?? ""),
+      role: String(data.get("role") ?? ""),
+      selected_offer: selectedPlan || "",
+      message,
+      consent_given: data.get("consent_given") === "on",
+      website: String(data.get("website") ?? ""), // honeypot
+      source_page: typeof window !== "undefined" ? window.location.href : "",
+    };
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+
+    // Minimum time-to-submit (basic bot guard): 3 seconds.
+    if (Date.now() - mountedAt < 3000) {
+      setStatus("error");
+      setErrorMessage("Please wait a moment before submitting.");
+      statusRef.current?.focus();
+      return;
+    }
+
+    const payload = buildPayload(form);
+
     setStatus("submitting");
     setErrorMessage("");
+    setMailtoHref("");
 
-    const form = e.currentTarget;
-    const data = new FormData(form);
+    const result = await submitLead(payload);
 
-    const planLabel = isPlanId(selectedPlan)
-      ? planContextMap[selectedPlan].label
-      : "General Inquiry";
-
-    const payload = {
-      full_name: data.get("full_name"),
-      work_email: data.get("work_email"),
-      company_name: data.get("company_name") || "",
-      company_website: "",
-      revenue_stage: undefined,
-      industry_sales_motion: undefined,
-      selected_challenges: [],
-      recommended_roadmap: [
-        "Contact form inquiry",
-        `Selected Plan: ${planLabel}`,
-      ],
-      lead_source: "contact_form",
-      project_notes: message || data.get("project_notes") || "",
-      consent_given: data.get("consent_given") === "on",
-    };
-
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.message ?? "Something went wrong. Please try again.");
-      }
-
+    if (result.ok) {
       setStatus("success");
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
-      );
+      statusRef.current?.focus();
+      return;
     }
+
+    // Failure: keep entered data, prepare mailto fallback, remember for retry.
+    setStatus("error");
+    setErrorMessage(
+      (result.message ??
+        "Something went wrong. Please try again or email us directly.") +
+        " Your information is still in the form below."
+    );
+    setMailtoHref(buildMailtoFallback(payload));
+    rememberFailedLead(payload);
   }
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-success/40 bg-success/10 p-6">
+      <div
+        ref={statusRef}
+        tabIndex={-1}
+        role="status"
+        className="rounded-xl border border-success/40 bg-success/10 p-6 outline-none"
+      >
         <h2 className="font-display text-lg font-semibold text-foreground">
           Message received
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-          Thank you for reaching out. We will review your inquiry
+          Thank you for reaching out. Your inquiry has been received
           {isPlanId(selectedPlan)
             ? ` regarding the ${planContextMap[selectedPlan].label}`
             : ""}{" "}
-          and respond soon.
+          and we will get back to you by email.
         </p>
       </div>
     );
@@ -118,12 +148,19 @@ export function ContactForm() {
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       className="rounded-xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark"
     >
       <h2 className="font-display text-lg font-semibold text-foreground">
         Send us a message
       </h2>
+
+      {/* Honeypot field — hidden from users; bots may fill it. */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       <div className="mt-4 flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
@@ -143,45 +180,32 @@ export function ContactForm() {
             <option value="growth">Growth Package — $900/month</option>
             <option value="scale">Scale Package — $1,500/month</option>
             <option value="commission">Commission-Based Partnership</option>
-            <option value="agency">
-              Agency Partnership / White-Label Partnership
-            </option>
+            <option value="agency">Agency Partnership / White-Label Partnership</option>
           </select>
         </div>
 
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="contact-name">Full name</Label>
-          <Input
-            id="contact-name"
-            name="full_name"
-            placeholder="Your name"
-            required
-            autoComplete="name"
-          />
+          <Input id="contact-name" name="full_name" placeholder="Your name" required autoComplete="name" />
         </div>
 
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="contact-email">Work email</Label>
-          <Input
-            id="contact-email"
-            name="work_email"
-            type="email"
-            placeholder="you@company.com"
-            required
-            autoComplete="email"
-          />
+          <Input id="contact-email" name="work_email" type="email" placeholder="you@company.com" required autoComplete="email" />
         </div>
 
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="contact-company">
             Company <span className="text-foreground/50">(optional)</span>
           </Label>
-          <Input
-            id="contact-company"
-            name="company_name"
-            placeholder="Company name"
-            autoComplete="organization"
-          />
+          <Input id="contact-company" name="company_name" placeholder="Company name" autoComplete="organization" />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="contact-role">
+            Role <span className="text-foreground/50">(optional)</span>
+          </Label>
+          <Input id="contact-role" name="role" placeholder="e.g. Founder, Head of Sales" />
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -199,7 +223,6 @@ export function ContactForm() {
         </div>
       </div>
 
-      {/* Privacy disclosure + consent (SEC-010 / DIAG-009) */}
       <label className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-foreground/70">
         <input
           type="checkbox"
@@ -221,13 +244,23 @@ export function ContactForm() {
       </label>
 
       {status === "error" && (
-        <p className="mt-3 text-sm text-warning" role="alert">
-          {errorMessage}
-        </p>
+        <div
+          ref={statusRef}
+          tabIndex={-1}
+          role="alert"
+          className="mt-3 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm text-warning outline-none"
+        >
+          <p>{errorMessage}</p>
+          {mailtoHref && (
+            <a href={mailtoHref} className="mt-1 inline-block font-semibold underline">
+              Email us directly instead →
+            </a>
+          )}
+        </div>
       )}
 
       <Button type="submit" className="mt-4 w-full" loading={status === "submitting"}>
-        Send message
+        {status === "submitting" ? "Sending..." : "Send message"}
       </Button>
     </form>
   );
