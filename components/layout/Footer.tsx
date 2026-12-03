@@ -190,11 +190,17 @@ export function Footer() {
             <Link href="/privacy-policy" className="hover:text-foreground transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-foreground transition-colors">
-              Terms of Service
+            <Link href="/terms-and-conditions" className="hover:text-foreground transition-colors">
+              Terms &amp; Conditions
             </Link>
-            <Link href="/contact" className="font-semibold text-accent hover:underline">
-              Book a Strategy Call
+            <Link href="/cookie-policy" className="hover:text-foreground transition-colors">
+              Cookie Policy
+            </Link>
+            <Link href="/acceptable-use-and-anti-spam" className="hover:text-foreground transition-colors">
+              Anti-Spam Policy
+            </Link>
+            <Link href="/opt-out" className="hover:text-foreground transition-colors">
+              Opt-Out
             </Link>
           </div>
         </div>

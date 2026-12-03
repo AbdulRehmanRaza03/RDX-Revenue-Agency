@@ -330,7 +330,7 @@ export default function PricingPage() {
                   Privacy Policy →
                 </Link>
                 <Link
-                  href="/terms"
+                  href="/terms-and-conditions"
                   className="text-accent underline underline-offset-4 hover:text-accent-hover"
                 >
                   Terms &amp; Conditions →

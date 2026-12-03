@@ -32,6 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog", priority: 0.8 },
     { path: "/contact", priority: 0.8 },
     { path: "/growth-audit", priority: 0.9 },
+    { path: "/terms-and-conditions", priority: 0.3 },
+    { path: "/privacy-policy", priority: 0.3 },
+    { path: "/cookie-policy", priority: 0.2 },
+    { path: "/acceptable-use-and-anti-spam", priority: 0.2 },
+    { path: "/opt-out", priority: 0.3 },
   ];
 
   const staticEntries = staticRoutes.map((route) => ({

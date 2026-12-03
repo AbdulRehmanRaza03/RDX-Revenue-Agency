@@ -208,12 +208,12 @@ export function ContactForm() {
           className="mt-0.5 h-4 w-4 rounded border-border-light text-accent dark:border-border-dark"
         />
         <span>
-          I agree to be contacted about my inquiry and understand my details
-          are handled as described in the{" "}
-          <Link
-            href="/privacy-policy"
-            className="underline hover:text-foreground"
-          >
+          I agree to the{" "}
+          <Link href="/terms-and-conditions" className="underline hover:text-foreground">
+            Terms &amp; Conditions
+          </Link>{" "}
+          and have read the{" "}
+          <Link href="/privacy-policy" className="underline hover:text-foreground">
             Privacy Policy
           </Link>
           .
