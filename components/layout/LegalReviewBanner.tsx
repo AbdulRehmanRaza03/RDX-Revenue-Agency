@@ -1,8 +1,8 @@
 import { AlertTriangle } from "lucide-react";
 
 /**
- * Legal template disclaimer banner (Section 8.6/8.7 / SEC-013).
- * Shown on both Privacy Policy and Terms draft pages.
+ * Legal disclaimer banner — shown on all legal pages.
+ * Draft - to be reviewed by qualified legal counsel before publication.
  */
 export function LegalReviewBanner() {
   return (
@@ -12,9 +12,9 @@ export function LegalReviewBanner() {
         aria-hidden="true"
       />
       <p>
-        This is a draft template and does not guarantee legal compliance. It
-        requires review by a qualified professional for your actual business,
-        jurisdictions, and services.
+        Draft — to be reviewed by qualified legal counsel before publication.
+        This document does not constitute legal advice and does not guarantee
+        compliance in any jurisdiction.
       </p>
     </div>
   );
