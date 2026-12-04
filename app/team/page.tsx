@@ -38,9 +38,9 @@ export default function TeamPage() {
     {
       icon: MailCheck,
       title: "2. Infrastructure & Data QA",
-      owners: "Danish Akram & Farhan Ali",
+      owners: "Danish Akram",
       description:
-        "Isolated domain setup, SPF/DKIM/DMARC alignment, and multi-pass email verification.",
+        "Isolated domain setup, SPF/DKIM/DMARC alignment, and email verification.",
     },
     {
       icon: Layers,
@@ -66,7 +66,7 @@ export default function TeamPage() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent">
               <Users className="h-3.5 w-3.5" />
-              Dedicated 7-Member Execution Team
+              Dedicated {teamMembers.length}-Member Execution Team
             </span>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
               Meet Our Team
@@ -155,7 +155,7 @@ export default function TeamPage() {
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success">
               <ShieldCheck className="h-4 w-4" />
-              100% In-House Managed Execution
+              In-House Managed Execution
             </span>
           </div>
 
@@ -265,7 +265,7 @@ export default function TeamPage() {
           <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-border-light bg-surface-light p-8 dark:border-border-dark dark:bg-surface-dark sm:flex-row">
             <div>
               <h3 className="font-display text-xl font-bold text-foreground">
-                Ready to put our 7-person outbound team to work?
+                Ready to put our outbound team to work?
               </h3>
               <p className="mt-1 text-sm text-foreground/70">
                 Book a 20-minute strategy call to review your ICP, target

@@ -2,13 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { testimonials } from "@/lib/social-proof";
 import { Reveal } from "@/components/ui/reveal";
-import { Quote, CheckCircle, ArrowRight, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 /**
- * Testimonials section — verified client reviews with photos, roles, and company details.
- * Links to the dedicated /testimonials showcase page.
+ * Testimonials section.
+ * Renders only approved testimonials that carry written consent. Hidden entirely
+ * when no approved testimonials exist — no empty boxes or placeholder clutter.
  */
 export function Testimonials() {
+  const approved = testimonials.filter((t) => t.approved && t.writtenConsent);
+
+  if (approved.length === 0) {
+    return null;
+  }
+
   return (
     <section className="bg-background py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -41,38 +48,26 @@ export function Testimonials() {
 
         {/* Reviews Grid (Top 3 on homepage, with link to all) */}
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {testimonials.slice(0, 3).map((t, i) => (
+          {approved.slice(0, 3).map((t, i) => (
             <Reveal key={t.name + i} delay={i * 0.05}>
               <figure className="flex h-full flex-col justify-between rounded-2xl border border-border-light bg-surface-light p-6.5 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-xl dark:border-border-dark dark:bg-surface-dark">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-amber-400">
-                      {[...Array(5)].map((_, idx) => (
-                        <Star key={idx} className="h-4 w-4 fill-current" />
-                      ))}
-                    </div>
-                    {t.verified && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 text-[11px] font-semibold text-success">
-                        <CheckCircle className="h-3 w-3" aria-hidden="true" />
-                        Verified Pilot
-                      </span>
-                    )}
-                  </div>
-
-                  <blockquote className="mt-4 text-sm leading-relaxed text-foreground/80">
-                    &ldquo;{t.quote}&rdquo;
-                  </blockquote>
-                </div>
+                <blockquote className="mt-4 text-sm leading-relaxed text-foreground/80">
+                  &ldquo;{t.quote}&rdquo;
+                </blockquote>
 
                 <figcaption className="mt-6 flex items-center gap-3.5 border-t border-border-light/80 pt-4 dark:border-border-dark/80">
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-accent/30">
-                    <Image
-                      src={t.avatar}
-                      alt={t.name}
-                      fill
-                      className="object-cover"
-                      sizes="48px"
-                    />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-accent/30 bg-accent/10 font-display text-sm font-bold text-accent">
+                    {t.avatar ? (
+                      <Image
+                        src={t.avatar}
+                        alt={t.name}
+                        fill
+                        className="object-cover"
+                        sizes="48px"
+                      />
+                    ) : (
+                      t.avatarInitials
+                    )}
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-foreground">{t.name}</p>

@@ -120,7 +120,7 @@ export function Calendar() {
         {/* Trust & Zero Pressure Promise */}
         <div className="flex items-center gap-2 rounded-xl bg-accent/5 p-3 text-xs text-foreground/75">
           <ShieldCheck className="h-4 w-4 text-accent shrink-0" />
-          <span>Strict zero-pressure policy: 100% technical and strategic advice, zero aggressive sales closing.</span>
+          <span>Zero-pressure policy: practical technical and strategic advice, no aggressive sales closing.</span>
         </div>
       </div>
     );
@@ -162,7 +162,7 @@ export function CalendarNote() {
   return (
     <div className="mt-3 flex items-center gap-2 text-[11px] text-foreground/55">
       <Sparkles className="h-3 w-3 text-accent" />
-      <span>Responses guaranteed within 4 business hours with direct Google Calendar invite.</span>
+      <span>We respond by email to schedule a call at a time that works for you.</span>
     </div>
   );
 }

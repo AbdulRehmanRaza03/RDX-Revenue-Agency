@@ -60,12 +60,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const caseStudyEntries = caseStudies.map((cs) => ({
-    url: `${baseUrl}/case-studies/${cs.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
+  const caseStudyEntries = caseStudies
+    .filter((cs) => cs.approved && cs.nameUseConsent)
+    .map((cs) => ({
+      url: `${baseUrl}/case-studies/${cs.slug}`,
+      lastModified: currentDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }));
 
   return [...staticEntries, ...industryEntries, ...caseStudyEntries, ...blogEntries];
 }

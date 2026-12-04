@@ -143,8 +143,8 @@ export function Pipeline() {
                     <p className="text-[11px] text-foreground/60">Max Sends Per Mailbox</p>
                   </div>
                   <div>
-                    <p className="font-display text-xl font-bold text-accent">100%</p>
-                    <p className="text-[11px] text-foreground/60">Primary Domain Safety</p>
+                    <p className="font-display text-xl font-bold text-accent">Dedicated</p>
+                    <p className="text-[11px] text-foreground/60">Secondary Sending Domains</p>
                   </div>
                 </div>
               </div>

@@ -45,10 +45,10 @@ export function Metrics() {
 
             <div className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 backdrop-blur">
               <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                Zero Vanity Inflation
+                Honest Reporting Standard
               </p>
               <p className="mt-1 text-xs text-zinc-400">
-                100% human-verified positive replies &amp; direct meeting handoffs.
+                Real numbers tracked per campaign — no inflated or vanity metrics.
               </p>
             </div>
           </div>
@@ -78,7 +78,7 @@ export function Metrics() {
                         </span>
                       ) : (
                         <span className="text-lg font-bold text-accent">
-                          Tracked Live /mo
+                          Tracked per campaign
                         </span>
                       )}
                     </div>
@@ -93,7 +93,7 @@ export function Metrics() {
 
                   <div className="mt-6 border-t border-zinc-800 pt-3">
                     <span className="text-[10px] font-medium uppercase tracking-wider text-accent">
-                      Verified Client Delivery
+                      Reported weekly per campaign
                     </span>
                   </div>
                 </div>

@@ -74,15 +74,15 @@ export default function ServicesPage() {
             <div className="mt-6 flex flex-wrap gap-4 text-xs text-foreground/70">
               <span className="flex items-center gap-1.5 font-medium">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                98%+ Verified ICP Fit
+                Research-driven ICP definition
               </span>
               <span className="flex items-center gap-1.5 font-medium">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                Under 2% Bounce Rate SLA
+                Verified contact data
               </span>
               <span className="flex items-center gap-1.5 font-medium">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                Zero Primary Domain Burn
+                Dedicated sending domains
               </span>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function ServicesPage() {
               <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/15 bg-primary-dark/80 p-4 backdrop-blur-md text-white">
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <span>Engineered Delivery Standard</span>
-                  <span className="text-emerald-400">● 100% Operational</span>
+                  <span className="text-emerald-400">● Always-on monitoring</span>
                 </div>
                 <p className="mt-1 text-xs text-white/70">
                   Real-time SPF, DKIM, and DMARC monitoring across all secondary sending inboxes.

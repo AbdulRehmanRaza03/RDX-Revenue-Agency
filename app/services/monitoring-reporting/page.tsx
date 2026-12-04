@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <ServicePage
       title="Monitoring & Reporting"
-      intro="Outbound sales succeed on iterative data, not guesswork. We track deliverability, inbox health, response rates, and meeting opportunities with 100% transparency — giving you clear actionable insights on what's working and where to optimize next."
+      intro="Outbound sales succeed on iterative data, not guesswork. We track deliverability, inbox health, response rates, and meeting opportunities with transparent reporting — giving you clear actionable insights on what's working and where to optimize next."
       deliverables={[
         "Real-time inbox placement and domain health monitoring",
         "Open, click, reply, and positive sentiment tracking",
@@ -24,7 +24,7 @@ export default function Page() {
       faqs={[
         {
           q: "How often will we receive campaign performance reports?",
-          a: "You receive ongoing weekly performance summaries with full metrics transparency, alongside immediate real-time Slack/email notifications whenever a qualified prospect expresses interest or books a call.",
+          a: "You receive ongoing weekly performance summaries with full metrics transparency, alongside prompt notifications whenever a qualified prospect expresses interest or books a call.",
         },
         {
           q: "What metrics do you measure?",

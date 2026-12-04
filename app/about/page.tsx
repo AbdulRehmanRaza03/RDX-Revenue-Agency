@@ -34,15 +34,15 @@ export default function AboutPage() {
     },
     {
       icon: MailCheck,
-      title: "Zero Domain Risk Architecture",
+      title: "Dedicated Sending Infrastructure",
       description:
-        "We build isolated secondary sending domains with dedicated SPF, DKIM, and DMARC authentication so your primary corporate domain remains 100% pristine.",
+        "We build isolated secondary sending domains with dedicated SPF, DKIM, and DMARC authentication so your primary corporate domain is protected.",
     },
     {
       icon: FileCheck2,
-      title: "Triple-Layer Contact Verification",
+      title: "Contact Verification",
       description:
-        "Every contact undergoes multi-pass SMTP verification, Catch-All analysis, and LinkedIn profile cross-referencing to maintain bounce rates strictly under 2%.",
+        "Contacts are verified and deduplicated before outreach to protect deliverability and ensure campaigns target real, relevant readers.",
     },
     {
       icon: BarChart3,
@@ -207,7 +207,7 @@ export default function AboutPage() {
                 </div>
                 <div className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-emerald-500">
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>Verified Standard</span>
+                  <span>Part of the process</span>
                 </div>
               </div>
             ))}
@@ -237,7 +237,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>Frequency Capping:</strong> Maximum 30–40 emails per inbox per day to maintain 99%+ primary inbox placement.</span>
+                <span><strong>Disciplined Sending Volume:</strong> Sending volume is kept controlled per inbox to protect deliverability and placement.</span>
               </li>
             </ul>
           </div>

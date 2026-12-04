@@ -33,7 +33,8 @@ export function RoiCalculator() {
     { value: 5000, label: "5,000 Prospects / mo (Enterprise Scale)" },
   ];
 
-  // Industry multiplier heuristics (realistic B2B ranges based on verified data)
+  // Illustrative industry assumption rates. These are hypothetical planning
+  // figures only — not past RDX results and not a guarantee of future outcomes.
   const industryRate = {
     SaaS: { replyRate: 0.08, meetingConv: 0.28, closeRate: 0.20 },
     "IT Services": { replyRate: 0.07, meetingConv: 0.26, closeRate: 0.22 },
@@ -78,7 +79,7 @@ export function RoiCalculator() {
               Estimate Your Outbound Pipeline &amp; Potential Revenue
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-foreground/75">
-              Simulate realistic sales meeting volume and pipeline value tailored to your industry, average deal size, and outbound scale.
+              Illustrative planning estimate — explore hypothetical meeting volume and pipeline value based on your industry, average deal size, and outbound scale. Figures are not guaranteed outcomes.
             </p>
           </div>
         </Reveal>
@@ -249,7 +250,7 @@ export function RoiCalculator() {
                 <span>Why Outsource to RDX vs In-House SDR?</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-foreground/70">
-                A full-time in-house SDR averages $85k/year base + $15k in data tooling, email licenses, and 3-month ramp lag. RDX launches your verified infrastructure in 7 business days at a fraction of the cost.
+                Hiring a full-time internal SDR involves base salary, data tooling, email licenses, and ramp-up time. RDX provides a focused pilot so you can validate the process without that upfront commitment.
               </p>
             </div>
           </div>
@@ -397,15 +398,19 @@ export function RoiCalculator() {
                 </div>
               </div>
 
-              {/* Guarantees */}
+              {/* Assumptions note */}
               <ul className="mt-6 flex flex-col gap-2 text-xs text-zinc-300">
                 <li className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-success shrink-0" />
-                  <span>100% SMTP verified direct emails (zero primary domain risk)</span>
+                  <span>Verified contact data before outreach</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-success shrink-0" />
-                  <span>Dedicated calendar booking handoffs directly into your CRM</span>
+                  <span>Dedicated calendar booking handoffs for qualified replies</span>
+                </li>
+                <li className="flex items-center gap-2 text-zinc-400">
+                  <Check className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
+                  <span>Illustrative estimates — outcomes are not guaranteed</span>
                 </li>
               </ul>
             </div>
