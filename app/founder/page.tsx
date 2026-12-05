@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Github, Linkedin, ExternalLink, User } from "lucide-react";
+import Image from "next/image";
+import { Github, Linkedin, ExternalLink } from "lucide-react";
 import { founder, projects, journey, skills, rdxResponsibilities } from "@/lib/founder";
 import { siteConfig } from "@/lib/siteConfig";
 import { Reveal } from "@/components/ui/reveal";
@@ -55,9 +56,16 @@ export default function FounderPage() {
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
           <Reveal>
             <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-              {/* Photograph placeholder */}
-              <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-border-light bg-accent/10 dark:border-border-dark">
-                <User className="h-12 w-12 text-accent" aria-hidden="true" />
+              {/* Founder photograph */}
+              <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-accent/40 bg-accent/10 shadow-md ring-2 ring-accent/10">
+                <Image
+                  src={founder.photoUrl}
+                  alt={`${founder.name}, ${founder.title} at ${siteConfig.brandName}`}
+                  fill
+                  priority
+                  className="object-cover object-center"
+                  sizes="112px"
+                />
               </div>
               <div>
                 <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">

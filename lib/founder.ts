@@ -47,8 +47,8 @@ export const founder = {
     portfolio: "https://abdulrehmanraza03.github.io/My-Portfolio/",
   },
 
-  // Photograph placeholder — no real image provided yet.
-  photoUrl: null as string | null,
+  // Founder photograph.
+  photoUrl: "/images/founder-abdul-rehman-raza.jpg",
 
   // Expertise (for Person schema `knowsAbout` + visible content)
   expertise: [
