@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -85,9 +86,21 @@ export default function TeamPage() {
           <div className="mt-12 rounded-3xl border border-accent/30 bg-linear-to-br from-accent/10 via-surface-light to-surface-light p-6 shadow-md dark:via-surface-dark dark:bg-surface-dark sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                {/* Monogram Initials Badge */}
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-accent/40 bg-accent text-2xl font-display font-bold text-white shadow-lg shadow-accent/25">
-                  {founderMember.initials}
+                {/* Founder photograph (circular) */}
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-accent/40 bg-accent/10 shadow-lg shadow-accent/25 ring-2 ring-accent/10">
+                  {founderMember.photoUrl ? (
+                    <Image
+                      src={founderMember.photoUrl}
+                      alt={`${founderMember.name}, ${founderMember.role}`}
+                      fill
+                      className="object-cover object-center"
+                      sizes="80px"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-2xl font-display font-bold text-white">
+                      {founderMember.initials}
+                    </div>
+                  )}
                 </div>
 
                 <div className="max-w-2xl">

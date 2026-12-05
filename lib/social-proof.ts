@@ -98,7 +98,7 @@ export const teamMembers: TeamMember[] = [
       "Executive onboarding & campaign oversight",
     ],
     isFounder: true,
-    photoUrl: null,
+    photoUrl: "/images/founder-abdul-rehman-raza.jpg",
   },
   {
     name: "Danish Akram",
