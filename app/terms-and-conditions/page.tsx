@@ -1,190 +1,318 @@
 import type { Metadata } from "next";
 import { LegalPage, P } from "@/components/seo/LegalPage";
-import { legalConfig, legalTools } from "@/lib/legal";
+import { legalConfig } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms and conditions for RDX Revenue Agency's B2B lead generation and cold outreach services, including pilot, monthly packages, and partnership models.",
+    "Terms and conditions for RDX Revenue Agency's B2B lead generation, prospect research, email and LinkedIn outreach, and appointment-setting services.",
   alternates: { canonical: "/terms-and-conditions" },
 };
 
 export default function TermsAndConditionsPage() {
   const e = legalConfig;
-  const tools = legalTools;
 
   return (
     <LegalPage
       title="Terms & Conditions"
-      intro="These Terms & Conditions govern use of the RDX Revenue Agency website and act as the baseline for our B2B lead generation, prospect research, and cold email outreach services. A signed Order Form, Statement of Work (SOW), or Master Services Agreement prevails over these Terms where they conflict."
+      intro={`Welcome to ${e.entityName} (${e.entityFullForm}). These Terms & Conditions govern your access to and use of our website, services, and business engagements. By accessing our website, submitting an inquiry, or engaging our services, you acknowledge that you have read and understood these Terms.`}
       sections={[
         {
           id: "introduction",
-          title: "Introduction, parties, and definitions",
+          title: "Introduction",
           body: (
             <>
-              <P>These Terms are between <strong>{e.entityName}</strong> (&quot;RDX&quot;, &quot;we&quot;, &quot;us&quot;) and the business or individual using the website or engaging our services (&quot;Client&quot;, &quot;you&quot;).</P>
-              <P>The following defined terms apply throughout these Terms:</P>
-              <ul className="ml-5 list-disc flex flex-col gap-1">
-                <li><strong>Services</strong> — B2B prospect research, cold email outreach, LinkedIn lead generation, follow-ups, lead qualification, appointment setting, and reporting.</li>
-                <li><strong>Pilot</strong> — the 30-Day Pilot, a paid engagement.</li>
-                <li><strong>Monthly Package</strong> — the Growth or Scale monthly engagement.</li>
-                <li><strong>Commission Engagement</strong> — a performance-linked engagement under a separate written agreement.</li>
-                <li><strong>Agency Partnership</strong> — white-label or referral partnership under a separate written agreement.</li>
-                <li><strong>Prospect Data</strong> — business contact and company information processed as part of outreach.</li>
-                <li><strong>Client Data</strong> — information and content you provide to us.</li>
-                <li><strong>Campaign</strong> — a defined outreach engagement.</li>
-                <li><strong>Order Form / SOW</strong> — the written document describing the specific scope, fees, and deliverables for an engagement.</li>
+              <P>Welcome to {e.entityName} (“RDX”, “we”, “our”, or “us”).</P>
+              <P>These Terms &amp; Conditions govern your access to and use of our website, services, and business engagements.</P>
+              <P>{e.entityName} ({e.entityFullForm}) provides professional B2B lead generation, prospect research, targeted outreach, LinkedIn outreach, email campaign management, and appointment-setting services.</P>
+              <P>By accessing our website, submitting an inquiry, or engaging our services, you acknowledge that you have read and understood these Terms &amp; Conditions.</P>
+            </>
+          ),
+        },
+        {
+          id: "definitions",
+          title: "Definitions",
+          body: (
+            <>
+              <P>For the purposes of these Terms:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li><strong>Agency:</strong> Refers to {e.entityName}.</li>
+                <li><strong>Client:</strong> Any individual, company, or organization engaging RDX for business services.</li>
+                <li><strong>Services:</strong> Includes prospect research, lead generation, email outreach, LinkedIn outreach, appointment setting, and related business development activities.</li>
+                <li><strong>Prospect:</strong> A potential customer or business identified through research and outreach.</li>
+                <li><strong>Qualified Lead:</strong> A prospect that meets mutually agreed qualification criteria.</li>
+                <li><strong>Qualified Meeting:</strong> A scheduled business discussion with a prospect who meets agreed qualification requirements.</li>
+                <li><strong>Commission:</strong> A performance-based payment agreed upon for successfully generated business opportunities or closed deals.</li>
               </ul>
             </>
           ),
         },
         {
-          id: "scope-and-precedence",
-          title: "Scope and order of precedence",
+          id: "scope-of-services",
+          title: "Scope of Services",
           body: (
             <>
-              <P>These Terms apply to the website and act as a baseline for the Services. In the event of any conflict, the following order of precedence applies: (a) a signed Master Services Agreement, (b) a signed Order Form or SOW, (c) these Terms.</P>
-              <P>An engagement starts only after the applicable agreement, payment, and onboarding requirements are completed.</P>
-            </>
-          ),
-        },
-        {
-          id: "services",
-          title: "Services",
-          body: (
-            <>
-              <P>RDX provides B2B prospect research, cold email outreach, LinkedIn lead generation, follow-ups, lead qualification, appointment setting, and reporting.</P>
-              <P>Deliverables are research and outreach activity, not outcomes. Unless separately agreed in writing, RDX does not guarantee a number of replies, qualified leads, meetings, sales, customers, or revenue.</P>
-            </>
-          ),
-        },
-        {
-          id: "offerings",
-          title: "Offerings",
-          body: (
-            <>
-              <P><strong>30-Day Pilot</strong> — a paid engagement (not a free trial). It begins on the agreed campaign start date and is a one-time engagement.</P>
-              <P><strong>Growth and Scale</strong> — monthly packages whose scope and renewal are defined in the signed agreement.</P>
-              <P><strong>Commission-Based Partnership</strong> — a separate written agreement defining commission calculation, attribution, payment triggers, revenue calculations, and payment schedule. No fixed percentage is published.</P>
-              <P><strong>Agency / White-Label and referral partnerships</strong> — a written agreement covering responsibilities, client ownership, confidentiality, non-circumvention, revenue sharing, and payment terms.</P>
-            </>
-          ),
-        },
-        {
-          id: "fees-and-payment",
-          title: "Fees and payment",
-          body: (
-            <>
-              <P>Fees are in USD. Invoices are payable per the agreed schedule and due dates. Client is responsible for any taxes and for currency conversion or bank fees.</P>
-              <P>Late payments may incur reasonable charges as set out in the applicable agreement.</P>
-              <P>Third-party costs (for example, additional inboxes, software subscriptions, paid databases, or advertising) are excluded unless agreed in writing. Increases in volume or scope may require revised pricing.</P>
-            </>
-          ),
-        },
-        {
-          id: "renewals-cancellation-refunds",
-          title: "Renewals, cancellation, refunds",
-          body: (
-            <>
-              <P>Monthly packages require {e.cancellationNoticeDays} days&apos; written notice to cancel.</P>
-              <P>A refund request window of {e.refundRequestWindowDays} days applies. The 30-Day Pilot may be refundable, subject to the conditions defined in the signed agreement. {e.refundConditions}</P>
-              <P>Work already performed and third-party costs already incurred may be deducted only if the signed agreement says so. Payment schedules are governed by the signed agreement.</P>
-            </>
-          ),
-        },
-        {
-          id: "no-guarantees",
-          title: "No guarantees",
-          body: (
-            <>
-              <P>Prospect record limits are research deliverables, not guaranteed delivered emails, replies, qualified leads, meetings, sales, customers, or revenue.</P>
-              <P>Meeting targets, if agreed, require written qualification criteria and defined responsibilities.</P>
+              <P>RDX provides B2B business development and lead generation services, which may include:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Targeted market and industry research.</li>
+                <li>Ideal Customer Profile (ICP) identification.</li>
+                <li>Verified business prospect database development.</li>
+                <li>Decision-maker identification and contact research.</li>
+                <li>Personalized cold email outreach.</li>
+                <li>LinkedIn prospecting and professional outreach.</li>
+                <li>Follow-up communication and prospect engagement.</li>
+                <li>Qualified appointment scheduling.</li>
+                <li>Campaign monitoring and performance reporting.</li>
+              </ul>
+              <P>The exact scope of services will depend on the individual agreement between RDX and the client.</P>
             </>
           ),
         },
         {
           id: "client-responsibilities",
-          title: "Client responsibilities",
+          title: "Client Responsibilities",
           body: (
             <>
-              <P>You agree to: provide accurate business information, ICP and audience details, and timely approvals of messaging; provide authorized access to domains, mailboxes, and accounts; have the lawful right to provide data and authorize outreach; accurately represent your offering; and handle replies and meetings promptly.</P>
+              <P>Clients agree to provide accurate, complete, and relevant business information required for service delivery.</P>
+              <P>This may include:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Company information and service descriptions.</li>
+                <li>Target industries, geographic markets, and company sizes.</li>
+                <li>Ideal Customer Profile and decision-maker requirements.</li>
+                <li>Minimum project budgets and qualification criteria.</li>
+                <li>Relevant portfolio, case studies, and business credentials.</li>
+                <li>Timely responses to prospect inquiries and scheduled meetings.</li>
+              </ul>
+              <P>Clients are responsible for ensuring that their products, services, claims, and promotional materials are lawful and accurate.</P>
             </>
           ),
         },
         {
-          id: "authorized-infrastructure",
-          title: "Authorized infrastructure and third-party platforms",
+          id: "service-agreements",
+          title: "Service Agreements and Engagement Terms",
           body: (
             <>
-              <P>Campaigns run only on client-authorized or agreed inboxes, domains, and tools (including {tools.email}, {tools.storage}, and where relevant, customer relationship management tools).</P>
-              <P>Third-party platforms (email providers, LinkedIn, CRMs, data providers) have their own terms. RDX is not liable for platform suspension, restrictions, deliverability changes, domain reputation, or third-party outages, provided RDX acted in good faith and within the agreed scope.</P>
+              <P>Specific service arrangements may be established through written proposals, contracts, email confirmations, or other mutually accepted written agreements.</P>
+              <P>Individual agreements may define:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Deliverables and campaign scope.</li>
+                <li>Service duration and milestones.</li>
+                <li>Pricing and payment arrangements.</li>
+                <li>Commission percentages and calculation methods.</li>
+                <li>Client and agency responsibilities.</li>
+                <li>Reporting requirements.</li>
+                <li>Termination and renewal conditions.</li>
+              </ul>
+              <P>If an individual written agreement conflicts with these general website terms, the specific agreement will govern that engagement to the extent of the conflict.</P>
             </>
           ),
         },
         {
-          id: "compliance",
-          title: "Compliance and acceptable use",
+          id: "pilot-program",
+          title: "30-Day Pilot Program",
           body: (
             <>
-              <P>Both parties must follow applicable anti-spam, privacy, and data-protection laws (for example, CAN-SPAM, GDPR, UK GDPR, and PECR where applicable). Opt-outs and suppression requests must be honored promptly.</P>
-              <P>Prohibited: unauthorized scraping, fake accounts, deceptive sender identity or subject lines, purchased or illegally obtained lists, prohibited automation, harassment, and unlawful or deceptive offers. RDX may pause or refuse campaigns that appear unlawful or risk platform bans. See our <a href="/acceptable-use-and-anti-spam" className="text-accent underline">Acceptable Use &amp; Anti-Spam Policy</a>.</P>
+              <P>RDX may offer a 30-day pilot program to evaluate a potential business partnership or demonstrate its services.</P>
+              <P><strong>Note:</strong> RDX&apos;s published 30-Day Pilot is a <strong>paid engagement</strong> (as listed on our Pricing page), not a free trial, and begins on the agreed campaign start date.</P>
+              <P>Unless otherwise agreed in writing:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>The pilot duration will be 30 calendar days.</li>
+                <li>Deliverables and target markets will be mutually agreed upon.</li>
+                <li>Both parties will cooperate to support campaign execution.</li>
+                <li>Performance will be reviewed based on research, outreach activity, prospect engagement, and qualified opportunities.</li>
+                <li>Any commission or performance-based payment will follow the separately agreed written terms.</li>
+              </ul>
+              <P>A pilot does not automatically establish a permanent partnership or guarantee future business.</P>
             </>
           ),
         },
         {
-          id: "data-protection",
-          title: "Data protection roles",
+          id: "commission",
+          title: "Commission and Performance-Based Compensation",
           body: (
             <>
-              <P>RDX may act as controller or processor depending on the engagement, as defined in the applicable agreement. A Data Processing Agreement (DPA) can be provided where required.</P>
-              <P>RDX operates from Pakistan, so international transfers of EU/UK personal data are addressed through appropriate safeguards set out in the applicable agreement or DPA. Sub-processors and tools are described in the Privacy Policy.</P>
-              <P>On termination, retention, deletion, return, and access of data are handled per the applicable agreement, and the parties cooperate on breach notification as required by law.</P>
+              <P>Certain engagements may operate under a commission-based partnership model.</P>
+              <P>Commission arrangements must be agreed upon in writing before the relevant activities begin.</P>
+              <P>The agreement should clearly specify:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Applicable commission percentage.</li>
+                <li>Whether commission is calculated on collected project revenue or another agreed basis.</li>
+                <li>Which prospects and clients qualify for commission attribution.</li>
+                <li>Payment deadlines and settlement procedures.</li>
+                <li>Treatment of refunds, cancellations, taxes, and third-party expenses.</li>
+                <li>Commission eligibility for repeat business or additional projects.</li>
+              </ul>
+              <P>Unless explicitly agreed otherwise, commission is not automatically payable on prospects or transactions unrelated to RDX&apos;s documented introduction or contribution.</P>
+            </>
+          ),
+        },
+        {
+          id: "payments",
+          title: "Payments and Invoicing",
+          body: (
+            <>
+              <P>All service fees, commissions, and other applicable payments will follow the payment terms agreed upon between RDX and the client.</P>
+              <P>Clients agree to make payments within the specified contractual deadlines.</P>
+              <P>Any applicable taxes, bank charges, transaction fees, or currency conversion costs will be handled according to the relevant agreement and applicable law.</P>
+              <P>Disputed invoices should be communicated promptly with supporting details.</P>
+            </>
+          ),
+        },
+        {
+          id: "no-guarantee",
+          title: "No Guarantee of Business Results",
+          body: (
+            <>
+              <P>RDX uses research-driven strategies and professional outreach practices to generate business opportunities.</P>
+              <P>However, we do not guarantee:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>A specific number of sales or closed deals.</li>
+                <li>Guaranteed revenue or financial returns.</li>
+                <li>A fixed conversion or response rate.</li>
+                <li>Prospect acceptance or meeting attendance.</li>
+                <li>A specific number of qualified meetings.</li>
+                <li>The final purchasing decisions of prospects.</li>
+              </ul>
+              <P>Results may vary depending on market conditions, service competitiveness, pricing, client responsiveness, prospect demand, and other factors outside our reasonable control.</P>
+            </>
+          ),
+        },
+        {
+          id: "lead-quality",
+          title: "Lead Quality and Qualification",
+          body: (
+            <>
+              <P>RDX aims to identify prospects according to the target market, industry, company size, decision-maker role, and qualification criteria agreed upon with the client.</P>
+              <P>A researched contact or verified business record does not automatically represent an active buyer or confirmed purchasing opportunity.</P>
+              <P>Lead qualification standards should be established before campaign execution to maintain transparency and realistic expectations.</P>
+            </>
+          ),
+        },
+        {
+          id: "outreach-compliance",
+          title: "Outreach and Communication Compliance",
+          body: (
+            <>
+              <P>RDX aims to conduct professional and relevant B2B outreach.</P>
+              <P>Our activities may involve email, LinkedIn, and other authorized business communication channels.</P>
+              <P>All outreach activities must comply with applicable privacy, electronic marketing, anti-spam, and platform requirements. See our <a href="/acceptable-use-and-anti-spam" className="text-accent underline">Acceptable Use &amp; Anti-Spam Policy</a>.</P>
+              <P>Clients must not request or encourage unlawful, misleading, deceptive, or unauthorized communication practices.</P>
+              <P>RDX may suspend activities that present legal, reputational, or platform-compliance risks.</P>
+            </>
+          ),
+        },
+        {
+          id: "data-accuracy",
+          title: "Data Accuracy and Third-Party Information",
+          body: (
+            <>
+              <P>RDX makes reasonable efforts to research, verify, and maintain relevant business contact information.</P>
+              <P>However, business databases, public records, and third-party platforms may contain outdated, incomplete, or inaccurate information.</P>
+              <P>RDX does not guarantee the permanent accuracy or availability of information obtained from external sources.</P>
+              <P>Clients are responsible for independently assessing the suitability of prospects before entering into commercial arrangements.</P>
             </>
           ),
         },
         {
           id: "confidentiality",
-          title: "Confidentiality",
+          title: "Confidentiality and Non-Disclosure",
           body: (
             <>
-              <P>Each party keeps the other&apos;s confidential information — including client business information, campaign data, pricing, and methods — confidential, subject to standard exceptions (such as legally required disclosure). Confidentiality obligations survive termination for a reasonable period.</P>
+              <P>Both RDX and its clients agree to handle confidential business information responsibly.</P>
+              <P>Confidential information may include:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Business strategies and internal processes.</li>
+                <li>Prospect databases and contact information.</li>
+                <li>Pricing and commission arrangements.</li>
+                <li>Sales opportunities and client information.</li>
+                <li>Commercial proposals and partnership documents.</li>
+              </ul>
+              <P>Neither party should disclose confidential information to unauthorized third parties without permission, except where disclosure is legally required.</P>
+              <P>Where necessary, the parties may execute a separate Non-Disclosure Agreement (NDA).</P>
             </>
           ),
         },
         {
           id: "intellectual-property",
-          title: "Intellectual property",
+          title: "Intellectual Property Rights",
           body: (
             <>
-              <P>You own your Client Data and approved Client content. RDX retains its processes, templates, tooling, and know-how. You grant RDX a limited license to use your brand and messaging for the Services. Results and reports are licensed to you. RDX will not use your name as a reference without consent.</P>
+              <P>All original website content, branding, logos, designs, written materials, and proprietary business assets belonging to RDX remain the property of RDX or their respective rights holders.</P>
+              <P>Clients retain ownership of their pre-existing intellectual property and materials supplied to RDX.</P>
+              <P>Any ownership or usage rights relating to custom deliverables, prospect databases, campaign materials, or other work products will be governed by the applicable service agreement.</P>
+              <P>No party may use the other party&apos;s trademarks, logos, or proprietary materials without appropriate authorization.</P>
             </>
           ),
         },
         {
-          id: "agency-white-label",
-          title: "Agency / white-label specifics",
+          id: "third-party-platforms",
+          title: "Third-Party Platforms and Services",
           body: (
             <>
-              <P>For agency and white-label engagements, both parties keep each other&apos;s end-clients confidential, respect client ownership, and agree to reasonable non-circumvention and non-solicitation obligations. No public attribution unless agreed.</P>
+              <P>RDX may rely on external platforms and technologies to support its operations, including:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Business intelligence platforms.</li>
+                <li>LinkedIn and professional networking services.</li>
+                <li>Email delivery and communication providers.</li>
+                <li>AI-assisted research and productivity tools.</li>
+                <li>Cloud hosting, storage, and analytics providers.</li>
+              </ul>
+              <P>These platforms operate independently and are subject to their own terms, privacy policies, and technical limitations.</P>
+              <P>RDX is not responsible for third-party outages, account restrictions, service interruptions, policy changes, or technical failures beyond its reasonable control.</P>
             </>
           ),
         },
         {
-          id: "disclaimer",
-          title: "Disclaimer of warranties",
+          id: "liability",
+          title: "Limitation of Liability",
           body: (
             <>
-              <P>To the extent permitted by law, Services are provided &quot;as is&quot; without warranty of any kind, including any warranty of results.</P>
+              <P>To the maximum extent permitted by applicable law, RDX will not be liable for indirect, incidental, special, or consequential losses arising from the use of its website or services.</P>
+              <P>RDX is not responsible for:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Lost business opportunities resulting from prospect decisions.</li>
+                <li>Client sales performance or commercial negotiations.</li>
+                <li>Third-party platform restrictions or service failures.</li>
+                <li>Inaccurate information originating from external sources.</li>
+                <li>Business losses caused by inaccurate information or instructions supplied by the client.</li>
+              </ul>
+              <P>Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by applicable law.</P>
             </>
           ),
         },
         {
-          id: "limitation-of-liability",
-          title: "Limitation of liability",
+          id: "suspension-termination",
+          title: "Suspension and Termination",
           body: (
             <>
-              <P>To the maximum extent permitted by law, neither party is liable for indirect, consequential, or lost-profit damages. Each party&apos;s aggregate liability is capped at [SUGGESTED CAP: {e.liabilityCapSuggestion}] subject to carve-outs required by law and this cap being confirmed by legal counsel.</P>
+              <P>RDX reserves the right to suspend or terminate services where:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>A client breaches these Terms or an applicable agreement.</li>
+                <li>Services are requested for unlawful or deceptive purposes.</li>
+                <li>Required payments remain overdue.</li>
+                <li>A client engages in abusive, fraudulent, or harmful conduct.</li>
+                <li>Continuing the engagement creates significant legal or security risks.</li>
+              </ul>
+              <P>Either party may terminate an engagement according to the applicable written agreement.</P>
+              <P>Any outstanding payment obligations, accrued commissions, and confidentiality responsibilities will remain subject to the agreed contractual terms and applicable law.</P>
+            </>
+          ),
+        },
+        {
+          id: "website-use",
+          title: "Website Availability and Acceptable Use",
+          body: (
+            <>
+              <P>We aim to maintain a functional and accessible website but do not guarantee uninterrupted availability.</P>
+              <P>Visitors agree not to:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Attempt unauthorized access to our systems.</li>
+                <li>Introduce malicious software or harmful code.</li>
+                <li>Interfere with website functionality.</li>
+                <li>Copy or misuse website content without permission.</li>
+                <li>Use our website for unlawful or fraudulent activities.</li>
+              </ul>
+              <P>We may modify, suspend, or discontinue website features when reasonably necessary.</P>
             </>
           ),
         },
@@ -193,54 +321,71 @@ export default function TermsAndConditionsPage() {
           title: "Indemnification",
           body: (
             <>
-              <P>You indemnify RDX for claims arising from your content, data rights, or unlawful instructions. RDX indemnifies you for its own breach of law or confidentiality. This indemnification is intended to be reasonable and mutual-leaning.</P>
+              <P>To the extent permitted by applicable law, clients agree to take responsibility for claims, losses, or liabilities arising from their unlawful instructions, misleading business representations, misuse of services, or breach of their contractual obligations.</P>
+              <P>This provision does not remove any legal responsibility that cannot lawfully be excluded.</P>
             </>
           ),
         },
         {
-          id: "term-and-termination",
-          title: "Term and termination",
+          id: "force-majeure",
+          title: "Force Majeure",
           body: (
             <>
-              <P>Either party may terminate for convenience (subject to {e.cancellationNoticeDays} days&apos; written notice for monthly packages) or for cause (material breach). Provisions that by their nature should survive termination do so.</P>
+              <P>Neither party will be held responsible for delays or failures caused by circumstances reasonably beyond its control, including natural disasters, major network failures, government restrictions, cyber incidents, infrastructure disruptions, or other unforeseen events.</P>
+              <P>The affected party should notify the other party within a reasonable period and take reasonable steps to minimize the impact.</P>
             </>
           ),
         },
         {
-          id: "general",
-          title: "General provisions",
+          id: "privacy",
+          title: "Privacy and Data Protection",
           body: (
             <>
-              <P>RDX is an independent contractor. No partnership, agency, or employment relationship is created. Neither party may assign without consent. RDX may use subcontractors. These Terms, together with the applicable agreement, constitute the entire agreement. If a provision is unenforceable, it is severed. A waiver must be in writing. Notices may be provided by email. Electronic communications are valid.</P>
+              <P>Use of our website and services is also subject to our <a href="/privacy-policy" className="text-accent underline">Privacy Policy</a> and <a href="/cookie-policy" className="text-accent underline">Cookie Policy</a>.</P>
+              <P>Both parties are expected to comply with applicable data protection requirements when collecting, accessing, sharing, or processing personal information.</P>
+              <P>Additional data processing obligations may be established through a separate Data Processing Agreement where appropriate.</P>
             </>
           ),
         },
         {
           id: "governing-law",
-          title: "Governing law and dispute resolution",
+          title: "Governing Law and Dispute Resolution",
           body: (
             <>
-              <P>These Terms are governed by {e.governingLaw}.</P>
-              <P>Before formal proceedings, the parties will attempt to resolve disputes through good-faith negotiation. Disputes will then be resolved by: [CHOOSE ONE: mediation / arbitration / the courts of the selected jurisdiction].</P>
+              <P>These Terms and individual service arrangements will be interpreted according to {e.governingLaw}.</P>
+              <P>The parties should first attempt to resolve disputes through good-faith communication and mutual discussion.</P>
+              <P>Where a dispute cannot be resolved informally, the applicable agreement and relevant legal procedures will govern its resolution.</P>
             </>
           ),
         },
         {
-          id: "website-use",
-          title: "Website use terms",
+          id: "changes",
+          title: "Changes to These Terms",
           body: (
             <>
-              <P>You may not misuse the website, attempt unauthorized access, or use it for unlawful purposes. Website content is RDX&apos;s intellectual property. Links to third parties are provided for convenience only. Website content is not advice.</P>
+              <P>RDX may revise these Terms &amp; Conditions to reflect changes in services, operational practices, or legal requirements.</P>
+              <P>Updated terms will be published on this page with a revised effective date.</P>
+              <P>Continued website use after publication of updated terms will be subject to applicable notice and consent requirements.</P>
             </>
           ),
         },
         {
-          id: "changes-and-contact",
-          title: "Changes and contact",
+          id: "contact",
+          title: "Contact Information",
           body: (
             <>
-              <P>RDX may update these Terms from time to time, effective when posted with an updated &quot;Last updated&quot; date. Continued use of the website or Services after changes constitutes acceptance.</P>
-              <P>Contact: {e.entityName}, {e.contactEmail}, {e.registeredAddress}.</P>
+              <P>For questions, contractual inquiries, or clarification regarding these Terms &amp; Conditions, please contact:</P>
+              <P>
+                <strong>{e.entityName}</strong>
+                <br />
+                Business Name: {e.entityFullForm}
+                <br />
+                Email: <a href={`mailto:${e.contactEmail}`} className="text-accent underline">{e.contactEmail}</a>
+                <br />
+                Address: {e.registeredAddress}
+                <br />
+                Website: <a href={e.websiteUrl} className="text-accent underline">{e.websiteUrl}</a>
+              </P>
             </>
           ),
         },
