@@ -76,7 +76,7 @@ export const siteConfig = {
       title: "ICP & Market Research",
       slug: "b2b-lead-generation",
       tag: "Buying Committee & Account Mapping",
-      metric: "98% ICP Fit",
+      metric: "ICP-First",
       description:
         "Define your high-converting Ideal Customer Profile with technographic & firmographic filters. We prioritize accounts with active buying intent, budget, and urgent operational needs.",
       deliverables: [
@@ -89,7 +89,7 @@ export const siteConfig = {
       title: "B2B Prospect Research",
       slug: "b2b-prospect-research",
       tag: "Multi-Source Intelligence",
-      metric: "Zero Bad Data",
+      metric: "Verified Data",
       description:
         "Bespoke account intelligence identifying executive stakeholders, recent company triggers, tech stack changes, and hiring signals so your outreach lands with razor-sharp relevance.",
       deliverables: [
@@ -101,10 +101,10 @@ export const siteConfig = {
     {
       title: "Contact Discovery & Email Verification",
       slug: "lead-database-building",
-      tag: "98%+ Deliverability Guarantee",
-      metric: "<2% Bounce Rate",
+      tag: "Deliverability-Focused",
+      metric: "Clean Lists",
       description:
-        "Zero-bounce prospect database. Every direct B2B email is validated through multi-step SMTP handshakes, MX record checks, and spam-trap removal before any outreach initiates.",
+        "Clean prospect database. Every direct B2B email is validated through multi-step SMTP handshakes, MX record checks, and spam-trap removal before any outreach initiates.",
       deliverables: [
         "Direct verified work email & phone discovery",
         "Multi-step SMTP handshake deliverability validation",
@@ -114,8 +114,8 @@ export const siteConfig = {
     {
       title: "Personalized Cold Email Outreach",
       slug: "cold-email-outreach",
-      tag: "Custom 3-Touch Value Sequences",
-      metric: "8-14% Positive Reply",
+      tag: "Custom Value Sequences",
+      metric: "Personalized",
       description:
         "Hyper-relevant, compliance-ready outbound email copy crafted around real prospect triggers. Managed mailbox rotation with dedicated DNS authentication (SPF, DKIM, DMARC).",
       deliverables: [
@@ -128,7 +128,7 @@ export const siteConfig = {
       title: "Decision-Maker Research",
       slug: "decision-maker-research",
       tag: "C-Suite & VP Level Access",
-      metric: "100% Direct Stakeholders",
+      metric: "Decision-Makers",
       description:
         "Map the internal buying committee beyond generic gatekeepers. Direct access to economic buyers (CEOs, CTOs, VPs of Sales & Engineering) who actually hold purchasing authority.",
       deliverables: [
@@ -140,8 +140,8 @@ export const siteConfig = {
     {
       title: "Monitoring & Reporting",
       slug: "monitoring-reporting",
-      tag: "Real-Time Pipeline Analytics",
-      metric: "100% Transparency",
+      tag: "Pipeline Analytics",
+      metric: "Honest Reporting",
       description:
         "Honest, weekly campaign intelligence: inbox placement metrics, response sentiment classification, meeting handoffs, and actionable copy iteration to compound pipeline growth.",
       deliverables: [
@@ -163,7 +163,7 @@ export const siteConfig = {
   // Process steps
   processSteps: [
     { num: "01", title: "Target & Research", description: "Bespoke ICP definition, buying committee mapping, and intent triggers." },
-    { num: "02", title: "Verify & Clean", description: "Multi-step SMTP validation ensuring 98%+ deliverability and zero wasted sends." },
+    { num: "02", title: "Verify & Clean", description: "Multi-step SMTP validation to keep lists clean and reduce wasted sends." },
     { num: "03", title: "Personalize & Send", description: "High-relevance 3-touch outbound sequences via warmed, isolated secondary domains." },
     { num: "04", title: "Monitor & Handoff", description: "Live reply classification, meeting coordination, and transparent weekly reporting." },
   ],

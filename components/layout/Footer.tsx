@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, Linkedin, Twitter, ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
+import { Instagram, Linkedin, Twitter, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Logo } from "./Logo";
 
@@ -28,10 +28,10 @@ export function Footer() {
             {siteConfig.brandFullForm} — {siteConfig.tagline} Engineered B2B outbound pipeline, prospect research, and verified cold email systems for modern tech companies and service providers.
           </p>
 
-          {/* Operational Status Pill */}
+          {/* Trust note */}
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Outbound Engine Active · Q1 2026 Capacity</span>
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>Research-first B2B outbound &amp; cold email</span>
           </div>
 
           {/* Social Links */}
@@ -159,7 +159,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/case-studies" className="text-xs text-foreground/70 transition-colors hover:text-accent">
-                Verified Case Studies
+                Case Studies
               </Link>
             </li>
             <li>

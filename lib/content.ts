@@ -184,7 +184,7 @@ export const metrics = [
     label: "Email deliverability",
     description:
       "The share of emails that reach the inbox, not spam — tracked at the campaign level.",
-    value: "97",
+    value: null,
     suffix: "%",
   },
   {
@@ -192,7 +192,7 @@ export const metrics = [
     label: "Reply rate",
     description:
       "The share of recipients who reply — the core signal of outreach relevance.",
-    value: "8",
+    value: null,
     suffix: "%",
   },
   {
@@ -200,7 +200,7 @@ export const metrics = [
     label: "Qualified meetings",
     description:
       "Meetings booked with accounts that match your ideal customer profile.",
-    value: "40",
+    value: null,
     suffix: "+",
   },
   {
@@ -208,7 +208,7 @@ export const metrics = [
     label: "Contacts verified",
     description:
       "Business emails checked and deduplicated before any outreach.",
-    value: "1200",
+    value: null,
     suffix: "+",
   },
 ] as const;

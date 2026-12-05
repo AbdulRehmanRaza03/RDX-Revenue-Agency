@@ -72,7 +72,7 @@ export function FinalCta() {
             </Reveal>
           </div>
 
-          {/* Right Column: Visual Campaign Pipeline Proof Card */}
+          {/* Right Column: What a pilot includes (honest deliverables, no fake metrics) */}
           <div className="lg:col-span-5">
             <Reveal delay={0.1}>
               <div className="rounded-3xl border border-zinc-700/80 bg-zinc-900/85 p-7 shadow-2xl backdrop-blur">
@@ -80,39 +80,39 @@ export function FinalCta() {
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-success animate-pulse" />
                     <span className="text-xs font-bold uppercase tracking-wider text-white">
-                      Live Pilot Architecture
+                      What a Pilot Includes
                     </span>
                   </div>
                   <span className="text-[11px] font-semibold text-accent">
-                    Dedicated Infrastructure
+                    Deliverables
                   </span>
                 </div>
 
                 <div className="mt-5 flex flex-col gap-3">
                   <div className="flex items-center justify-between rounded-xl border border-zinc-800 bg-primary-dark/80 p-3.5">
-                    <span className="text-xs text-zinc-300">Verified Target Decision-Makers</span>
-                    <span className="font-display text-sm font-bold text-white">1,200+</span>
+                    <span className="text-xs text-zinc-300">Defined ICP & target accounts</span>
+                    <CheckCircle className="h-4 w-4 shrink-0 text-success" />
                   </div>
 
                   <div className="flex items-center justify-between rounded-xl border border-zinc-800 bg-primary-dark/80 p-3.5">
-                    <span className="text-xs text-zinc-300">Inbox Deliverability Rate</span>
-                    <span className="font-display text-sm font-bold text-success">98.4%</span>
+                    <span className="text-xs text-zinc-300">Verified decision-maker data</span>
+                    <CheckCircle className="h-4 w-4 shrink-0 text-success" />
                   </div>
 
                   <div className="flex items-center justify-between rounded-xl border border-zinc-800 bg-primary-dark/80 p-3.5">
-                    <span className="text-xs text-zinc-300">Average Discovery Meetings / Cohort</span>
-                    <span className="font-display text-sm font-bold text-accent">14 – 34 Calls</span>
+                    <span className="text-xs text-zinc-300">Personalized outreach sequences</span>
+                    <CheckCircle className="h-4 w-4 shrink-0 text-success" />
                   </div>
 
                   <div className="flex items-center justify-between rounded-xl border border-zinc-800 bg-primary-dark/80 p-3.5">
-                    <span className="text-xs text-zinc-300">Primary Domain Safety</span>
-                    <span className="font-display text-sm font-bold text-white">100% Guaranteed</span>
+                    <span className="text-xs text-zinc-300">Honest weekly reporting</span>
+                    <CheckCircle className="h-4 w-4 shrink-0 text-success" />
                   </div>
                 </div>
 
                 <div className="mt-5 rounded-xl border border-accent/20 bg-accent/10 p-4 text-xs text-zinc-300">
                   <p>
-                    <strong className="text-white">Founder Guarantee:</strong> We do not ask for 6-month retainers up front. We prove the targeting and reply rates in a focused pilot first.
+                    <strong className="text-white">No long-term lock-in:</strong> We do not ask for long retainers up front. A focused pilot lets you evaluate the process before scaling.
                   </p>
                 </div>
               </div>

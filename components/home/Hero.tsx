@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, LineChart, MailCheck, Star, Target } from "lucide-react";
+import { ArrowRight, Check, LineChart, MailCheck, ShieldCheck, Target } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
-import { heroVideo, dataVideo, images } from "@/lib/images";
+import { heroVideo, dataVideo } from "@/lib/images";
 
 /**
  * Hero (Section 8.1.1).
@@ -50,7 +49,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-200">
-            We help B2B SaaS and technology companies build a predictable outbound pipeline with research-backed prospect lists, personalized cold email outreach, and 100% transparent reporting.
+            We help B2B SaaS and technology companies build a predictable outbound pipeline with research-backed prospect lists, personalized cold email outreach, and transparent reporting.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -77,7 +76,7 @@ export function Hero() {
             </div>
             <div className="flex items-center gap-1.5">
               <Check className="h-3.5 w-3.5 text-success" />
-              <span>97%+ Inbox Deliverability</span>
+              <span>Deliverability-Focused Setup</span>
             </div>
             <div className="flex items-center gap-1.5">
               <Check className="h-3.5 w-3.5 text-success" />
@@ -85,29 +84,12 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Social Proof Badge */}
-          <div className="mt-6 flex items-center gap-3 pt-4 border-t border-zinc-800/80">
-            <div className="flex -space-x-2">
-              <div className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-primary-dark">
-                <Image src={images.avatars.davidMiller} alt="Executive" fill className="object-cover" sizes="32px" />
-              </div>
-              <div className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-primary-dark">
-                <Image src={images.avatars.sarahJenkins} alt="Executive" fill className="object-cover" sizes="32px" />
-              </div>
-              <div className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-primary-dark">
-                <Image src={images.avatars.marcusVance} alt="Executive" fill className="object-cover" sizes="32px" />
-              </div>
-            </div>
-            <div>
-              <div className="flex items-center gap-1 text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                ))}
-              </div>
-              <p className="text-[11px] text-zinc-400">
-                Trusted by founders &amp; commercial leaders
-              </p>
-            </div>
+          {/* Positioning note (no invented social proof) */}
+          <div className="mt-6 flex items-center gap-2 pt-4 border-t border-zinc-800/80">
+            <ShieldCheck className="h-4 w-4 text-accent" />
+            <p className="text-[11px] text-zinc-300">
+              Research-first B2B outbound for SaaS &amp; technology companies
+            </p>
           </div>
         </div>
 

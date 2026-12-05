@@ -9,7 +9,7 @@ import { Check, X } from "lucide-react";
 export const metadata: Metadata = {
   title: "Why RDX Revenue Agency — Transparent B2B Outbound",
   description:
-    "Why choose RDX Revenue Agency for B2B lead generation. Research-first outreach, decision-maker precision, and 100% honest reporting.",
+    "Why choose RDX Revenue Agency for B2B lead generation. Research-first outreach, decision-maker precision, and honest reporting.",
   alternates: { canonical: "/why-rdx" },
 };
 
@@ -31,13 +31,13 @@ export default function WhyRdxPage() {
               </p>
               <div className="mt-8 flex items-center gap-6 text-sm text-foreground/70">
                 <div>
-                  <p className="font-display text-2xl font-bold text-accent">100%</p>
-                  <p className="text-xs">Human-verified data</p>
+                  <p className="font-display text-2xl font-bold text-accent">Verified</p>
+                  <p className="text-xs">Contact data</p>
                 </div>
                 <div className="h-8 w-px bg-border-light dark:bg-border-dark" />
                 <div>
-                  <p className="font-display text-2xl font-bold text-accent">97%+</p>
-                  <p className="text-xs">Deliverability target</p>
+                  <p className="font-display text-2xl font-bold text-accent">Dedicated</p>
+                  <p className="text-xs">Sending domains</p>
                 </div>
                 <div className="h-8 w-px bg-border-light dark:bg-border-dark" />
                 <div>

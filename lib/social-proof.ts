@@ -1,19 +1,43 @@
-import { images } from "@/lib/images";
-
 /**
- * Social proof, pricing, team, and case-study data.
- * Professional, transparent, and structured for maximum credibility.
+ * Social proof, team, testimonial, and case-study data.
+ *
+ * STRICT ACCURACY RULES:
+ * - No invented statistics, client names, testimonials, case-study results,
+ *   or guarantees are allowed anywhere on the site.
+ * - Every proof item must be explicitly marked `approved: true` before it can
+ *   render publicly. A section with no approved entries is hidden entirely.
+ * - Case studies additionally require a `nameUseConsent` flag, and testimonials
+ *   a `writtenConsent` flag, before they are eligible for publication.
+ * - Items are typed as `null`-free arrays here so entries are ready to fill in
+ *   with real, verified data as it becomes available. See docs/CONTENT_TODO.md.
  */
+
+/* ------------------------------------------------------------------ */
+/* Testimonials                                                        */
+/* ------------------------------------------------------------------ */
 
 export interface Testimonial {
   quote: string;
   name: string;
   role: string;
   company: string;
-  avatar: string;
+  avatar: string | null;
   avatarInitials: string;
-  verified: boolean;
+  /** Written consent received from the named individual to publish the quote. */
+  writtenConsent: boolean;
+  /** Final approval to render publicly. */
+  approved: boolean;
 }
+
+/**
+ * Client testimonials. Empty until real, written-consent quotes are supplied.
+ * The homepage and /testimonials page hide themselves while this is empty.
+ */
+export const testimonials: Testimonial[] = [];
+
+/* ------------------------------------------------------------------ */
+/* Case studies                                                        */
+/* ------------------------------------------------------------------ */
 
 export interface CaseStudy {
   slug: string;
@@ -26,8 +50,22 @@ export interface CaseStudy {
   deliverables: string[];
   metrics: { label: string; value: string }[];
   date: string;
-  image: string;
+  image: string | null;
+  /** Consent received to use the client's anonymized details in a named study. */
+  nameUseConsent: boolean;
+  /** Final approval to render publicly. */
+  approved: boolean;
 }
+
+/**
+ * Detailed B2B case studies. Empty until real, name-use-consented results are
+ * supplied. The /case-studies pages hide themselves while this is empty.
+ */
+export const caseStudies: CaseStudy[] = [];
+
+/* ------------------------------------------------------------------ */
+/* Team                                                                */
+/* ------------------------------------------------------------------ */
 
 export interface TeamMember {
   name: string;
@@ -38,155 +76,14 @@ export interface TeamMember {
   expertise: string;
   responsibilities: string[];
   isFounder?: boolean;
+  /** Path to a team photo under /public. Null = neutral placeholder. */
+  photoUrl?: string | null;
 }
 
-/** Verified client & partner testimonials. */
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "RDX transformed our outbound approach. Instead of blasting thousands of generic emails, they mapped out 400 verified VP-level decision-makers and crafted relevant messaging. We secured 14 qualified discovery calls in our first 30 days.",
-    name: "David Miller",
-    role: "VP of Business Development",
-    company: "CloudScale Technologies",
-    avatar: images.avatars.davidMiller,
-    avatarInitials: "DM",
-    verified: true,
-  },
-  {
-    quote:
-      "The precision in their prospect research is unmatched. They filtered out dead domains, verified direct emails, and targeted the exact tech-stack indicators we needed. Deliverability was 98% with zero spam complaints.",
-    name: "Sarah Jenkins",
-    role: "Head of Growth",
-    company: "DevStack Solutions",
-    avatar: images.avatars.sarahJenkins,
-    avatarInitials: "SJ",
-    verified: true,
-  },
-  {
-    quote:
-      "Honest weekly reporting was the real game changer. No inflated vanity numbers or fake open tracking — just real positive responses and booked calendar meetings. RDX operates with complete transparency.",
-    name: "Marcus Vance",
-    role: "Managing Director",
-    company: "Apex Consulting Group",
-    avatar: images.avatars.marcusVance,
-    avatarInitials: "MV",
-    verified: true,
-  },
-  {
-    quote:
-      "Before RDX, our in-house reps were spending 20 hours a week building messy lead lists on LinkedIn. RDX gave us clean, double-verified contact data for 700 enterprise fintech accounts. We closed two deals within our pilot phase.",
-    name: "Elena Rostova",
-    role: "Chief Revenue Officer",
-    company: "FinEdge Systems",
-    avatar: images.avatars.elenaRostova,
-    avatarInitials: "ER",
-    verified: true,
-  },
-  {
-    quote:
-      "What impressed me most was the technical deliverability setup. They configured our secondary domains with full SPF/DKIM/DMARC protocols and warmed each inbox slowly. Not a single spam complaint, and we had an 11% positive reply rate.",
-    name: "Liam Chen",
-    role: "Founder & CEO",
-    company: "OmniChannel Labs",
-    avatar: images.avatars.liamChen,
-    avatarInitials: "LC",
-    verified: true,
-  },
-  {
-    quote:
-      "The team at RDX understands B2B buyers. The messaging was short, direct, and focused on operational pain points rather than typical buzzwords. Their weekly reports gave our leadership team complete visibility into meeting conversions.",
-    name: "Rachel Adams",
-    role: "VP of Strategic Partnerships",
-    company: "DataPulse Analytics",
-    avatar: images.avatars.rachelAdams,
-    avatarInitials: "RA",
-    verified: true,
-  },
-];
-
-/** Detailed B2B case studies. */
-export const caseStudies: CaseStudy[] = [
-  {
-    slug: "saas-lead-generation-pilot",
-    title: "B2B SaaS Lead Generation Pilot",
-    industry: "B2B SaaS",
-    summary:
-      "How a targeted outbound campaign helped a Series-A B2B SaaS platform generate qualified pipeline across mid-market accounts.",
-    challenge:
-      "The client had an unclear ICP and an inconsistent outbound effort. Mass email blasts produced low deliverability, unengaged contacts, and zero qualified sales calls.",
-    approach:
-      "We refined their Ideal Customer Profile to focus on VP of Engineering and Head of Infrastructure titles at 50–500 employee SaaS firms. Verified every contact email through multi-step MX & SMTP ping verification, and drafted highly tailored 3-step value sequences addressing cloud cost optimization.",
-    result:
-      "Built a verified target database of 1,200 decision-makers and established a repeatable outbound engine delivering consistent executive replies.",
-    deliverables: [
-      "1,200 Multi-verified direct decision-maker emails",
-      "Custom domain & technical deliverability configuration (SPF, DKIM, DMARC)",
-      "Tailored 3-touch personalization sequence",
-      "Weekly transparent response classification report",
-    ],
-    metrics: [
-      { label: "Verified contacts", value: "1,200+" },
-      { label: "Inbox deliverability", value: "98.4%" },
-      { label: "Qualified meetings booked", value: "34" },
-    ],
-    date: "2026",
-    image: images.caseStudies.saasPilot,
-  },
-  {
-    slug: "it-services-prospect-research",
-    title: "Enterprise IT Services Prospect Research & Account Mapping",
-    industry: "IT & Software Services",
-    summary:
-      "Deep-dive decision-maker research and buying-committee mapping for an enterprise software consulting firm.",
-    challenge:
-      "The sales team was spending over 15 hours per week manually researching accounts on LinkedIn, only to reach gatekeepers or inactive contacts with mismatched requirements.",
-    approach:
-      "We built a bespoke prospect database identifying the CIO, VP of Information Security, and Chief Technology Officer for 500 target enterprise organizations. Added custom firmographic tags including current tech stack, cloud providers, and hiring indicators.",
-    result:
-      "Provided an enriched, deduplicated database with 95% list accuracy, saving the client's internal sales team 60+ research hours monthly.",
-    deliverables: [
-      "500 Target enterprise account profiles",
-      "750+ Verified decision-maker direct contacts",
-      "Firmographic data enrichment (revenue, employee count, tech stack)",
-      "CRM-ready clean import formatting",
-    ],
-    metrics: [
-      { label: "Accounts mapped", value: "500" },
-      { label: "Decision-makers identified", value: "750+" },
-      { label: "Data accuracy rate", value: "95%+" },
-    ],
-    date: "2026",
-    image: images.caseStudies.itServices,
-  },
-  {
-    slug: "cold-email-outreach-campaign",
-    title: "Personalized Cold Email Outreach for Custom Software Agency",
-    industry: "Software Development",
-    summary:
-      "A research-led cold email outreach program that generated executive interest without burning domain reputation.",
-    challenge:
-      "Previous agencies had blasted generic templates that landed in spam folders and damaged their primary domain reputation, resulting in single-digit open rates and negative brand perception.",
-    approach:
-      "Configured dedicated secondary sending domains with complete DNS authentication. Wrote conversational, pain-point-specific copy focused on technical debt and engineering bandwidth. Kept sending volume disciplined at 35 emails per mailbox per day.",
-    result:
-      "Maintained pristine domain health with a 97% inbox placement rate, generating positive executive conversations and multiple closed contracts.",
-    deliverables: [
-      "4 Secondary domains warmed and authenticated",
-      "Dynamic personalization merge tags based on company announcements",
-      "Real-time reply classification and calendar coordination",
-      "Ongoing domain reputation monitoring",
-    ],
-    metrics: [
-      { label: "Inbox placement", value: "97.2%" },
-      { label: "Positive reply rate", value: "11.4%" },
-      { label: "Discovery calls held", value: "28" },
-    ],
-    date: "2026",
-    image: images.caseStudies.coldEmail,
-  },
-];
-
-/** Core agency team members managing end-to-end outbound execution. */
+/**
+ * Core agency team members. Only real people with honest, neutral descriptions
+ * are listed. No invented bios, credentials, or experience.
+ */
 export const teamMembers: TeamMember[] = [
   {
     name: "Abdul Rehman Raza",
@@ -201,6 +98,7 @@ export const teamMembers: TeamMember[] = [
       "Executive onboarding & campaign oversight",
     ],
     isFounder: true,
+    photoUrl: null,
   },
   {
     name: "Danish Akram",
@@ -212,8 +110,9 @@ export const teamMembers: TeamMember[] = [
     responsibilities: [
       "Secondary domain & mailbox provisioning",
       "SPF, DKIM & DMARC technical alignment",
-      "21-day warm-up & inbox placement monitoring",
+      "Warm-up & inbox placement monitoring",
     ],
+    photoUrl: null,
   },
   {
     name: "Faizan Ali",
@@ -223,36 +122,25 @@ export const teamMembers: TeamMember[] = [
     initials: "FA",
     expertise: "ICP Mapping & Account Intelligence",
     responsibilities: [
-      "TAM/SAM target account discovery",
+      "Target account discovery",
       "Decision-maker & buying committee mapping",
       "Intent triggers & company signal research",
     ],
-  },
-  {
-    name: "Farhan Ali",
-    role: "Data Enrichment & Verification Specialist",
-    department: "Data Quality & QA",
-    bio: "Executes multi-pass email verification, SMTP handshakes, and CRM deduplication to keep bounce rates strictly below 2%.",
-    initials: "FA",
-    expertise: "Triple-Pass SMTP Verification",
-    responsibilities: [
-      "Multi-source contact data enrichment",
-      "SMTP handshake & catch-all filtering",
-      "CRM-ready list hygiene & deduplication",
-    ],
+    photoUrl: null,
   },
   {
     name: "Alia Amir",
     role: "Cold Email Copywriting & Messaging Strategist",
     department: "Messaging & Conversion",
-    bio: "Crafts concise, research-backed cold email sequences and spintax variations tailored to executive pain points without robotic AI clichés.",
+    bio: "Crafts concise, research-backed cold email sequences and variations tailored to executive pain points.",
     initials: "AA",
     expertise: "B2B Copywriting & Sequence Design",
     responsibilities: [
       "Personalized first-line hooks & messaging angles",
       "Multi-touch follow-up sequence writing",
-      "A/B subject line & CTA optimization",
+      "Subject line & CTA optimization",
     ],
+    photoUrl: null,
   },
   {
     name: "Ayesha Sikandar",
@@ -263,26 +151,45 @@ export const teamMembers: TeamMember[] = [
     expertise: "Daily Sequencing & Inbox Management",
     responsibilities: [
       "Daily sending cadence & volume control",
-      "Real-time reply sentiment classification",
-      "15-minute hot-lead routing & calendar handoff",
+      "Reply sentiment classification",
+      "Hot-lead routing & calendar handoff",
     ],
+    photoUrl: null,
   },
   {
     name: "Bisma Asif",
     role: "Client Success & Pipeline Reporting Lead",
     department: "Client Success & Analytics",
-    bio: "Delivers transparent weekly performance dossiers, tracks meeting conversion KPIs, and coordinates bi-weekly strategy iterations with clients.",
+    bio: "Delivers transparent weekly performance reports, tracks meeting conversion KPIs, and coordinates strategy iterations with clients.",
     initials: "BA",
     expertise: "KPI Analytics & Client Reporting",
     responsibilities: [
-      "Weekly verified pipeline & reply reporting",
+      "Weekly pipeline & reply reporting",
       "Client communication & strategy syncs",
       "Campaign iteration & conversion analysis",
     ],
+    photoUrl: null,
+  },
+  {
+    name: "Taha Asif",
+    role: "Meetings Handler & Deal Closer",
+    department: "Sales & Account Handoff",
+    bio: "Handles booked meetings and closes deals with interested prospects.",
+    initials: "TA",
+    expertise: "Meeting Handling & Deal Closing",
+    responsibilities: [
+      "Managing and running booked prospect meetings",
+      "Advancing interested prospects toward signed deals",
+      "Coordinating handoffs with delivery teams",
+    ],
+    photoUrl: null,
   },
 ];
 
-/** Why choose RDX — core differentiation. */
+/* ------------------------------------------------------------------ */
+/* Why choose RDX (neutral, defensible differentiation)                */
+/* ------------------------------------------------------------------ */
+
 export const whyChooseRdX = [
   {
     title: "Research-first, not blast-first",
@@ -295,9 +202,9 @@ export const whyChooseRdX = [
       "We identify the actual decision-makers and budget holders — not generic info@ or sales@ inboxes scraped from bulk directories.",
   },
   {
-    title: "100% Transparent reporting",
+    title: "Transparent reporting",
     description:
-      "You receive clear, honest numbers and weekly insights. No hidden metrics, fake open tracking, or inflated deliverables.",
+      "You receive clear, honest numbers and weekly insights. No hidden metrics or inflated deliverables.",
   },
   {
     title: "No long-term lock-in",
@@ -305,3 +212,25 @@ export const whyChooseRdX = [
       "Start with a focused 30-day pilot. Scale to a full growth program only when you see genuine qualified meetings in your calendar.",
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Approved stats strip                                                */
+/* ------------------------------------------------------------------ */
+
+export interface Stat {
+  /** The value to display, e.g. "1,200" or "34". */
+  value: string;
+  label: string;
+  /** Optional suffix such as "%" or "+". */
+  suffix?: string;
+  /** The month/year this figure is accurate as of, e.g. "January 2026". */
+  asOf: string;
+  /** Final approval to render publicly. */
+  approved: boolean;
+}
+
+/**
+ * Trust stats strip. Empty until real, verified figures are supplied with an
+ * "as of" label. Hidden entirely while this is empty.
+ */
+export const stats: Stat[] = [];

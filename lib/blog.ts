@@ -52,7 +52,7 @@ export const blogPosts: BlogPost[] = [
     slug: "cold-email-deliverability-spf-dkim-dmarc-guide",
     title: "Cold Email Deliverability: The Complete SPF, DKIM, and DMARC Setup Guide",
     description:
-      "Step-by-step technical guide to configuring secondary sending domains, DNS records, and email authentication to maintain 99%+ inbox placement.",
+      "Step-by-step technical guide to configuring secondary sending domains, DNS records, and email authentication to protect inbox placement.",
     category: "Email Deliverability",
     publishedAt: "2026-01-10",
     readingTime: "9 min read",

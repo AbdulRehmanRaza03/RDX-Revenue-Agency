@@ -16,10 +16,8 @@ import {
   FileText,
   ChevronDown,
   Layers,
-  Clock,
   Sparkles,
   Lock,
-  ArrowRight,
   X,
   Play,
   Pause,
@@ -49,92 +47,92 @@ interface StageDetail {
 
 const detailedStages: StageDetail[] = [
   {
-    timing: "Day 1–2",
-    toolsUsed: ["Zoom Executive Discovery", "Notion ICP Workspace", "HubSpot / Salesforce API Sync", "Calendly Routing"],
+    timing: "First",
+    toolsUsed: ["Discovery call", "Onboarding notes"],
     qualityChecks: [
-      "Commercial TAM/SAM alignment and ACV economic qualification",
-      "Baseline domain reputation audit via Google Postmaster & MXToolbox",
-      "Buyer persona definitions cross-checked with historical client closed-won deals",
+      "Confirm business goals and target market",
+      "Clarify what a qualified prospect looks like",
+      "Agree on reporting cadence and scope",
     ],
-    deliverable: "Approved ICP Specification Blueprint & Client Onboarding Matrix",
-    sopSummary: "Establishes commercial baseline, target company criteria, value proposition messaging angles, and technical CRM integration endpoints.",
+    deliverable: "Defined goals and campaign scope",
+    sopSummary: "We align on objectives, target accounts, and what a successful outcome looks like before any outreach begins.",
   },
   {
-    timing: "Day 3–4",
-    toolsUsed: ["LinkedIn Sales Navigator", "Clay.com Waterfall Engine", "BuiltWith Enterprise", "Wappalyzer API", "ZoomInfo Intent"],
+    timing: "Second",
+    toolsUsed: ["Market research", "Firmographic filtering"],
     qualityChecks: [
-      "Firmographic screening (employee headcount, revenue tier, geography)",
-      "Technographic stack verification (confirming active modern CRM & software stack)",
-      "Automated cross-referencing against client's existing suppression & customer lists",
+      "Define the ideal customer profile",
+      "Narrow industry, company size, and geography",
+      "Document buying triggers and fit criteria",
     ],
-    deliverable: "Prioritized Target Account List (500–5,000 Mapped Corporate Accounts)",
-    sopSummary: "Deep market mapping isolates high-intent accounts currently investing in solutions adjacent to client offerings.",
+    deliverable: "Ideal customer profile and target market",
+    sopSummary: "We research the accounts and buyer criteria that best fit your offer, so outreach is relevant rather than spray-and-pray.",
   },
   {
-    timing: "Day 5–6",
-    toolsUsed: ["Crunchbase Enterprise", "Dealroom Intelligence", "Google Cloud Search", "GitHub / StackShare APIs"],
+    timing: "Third",
+    toolsUsed: ["Company research", "Account discovery"],
     qualityChecks: [
-      "Real-time funding and corporate expansion trigger verification",
-      "Operating status check (active corporate domain, zero liquidation signals)",
-      "Leadership changes within the target department within the past 90 days",
+      "Discover companies matching the profile",
+      "Verify the company is active and relevant",
+      "Prioritize accounts by fit and intent",
     ],
-    deliverable: "Enriched Account Intelligence Matrix with Buying Triggers",
-    sopSummary: "Uncovers contextual event triggers (funding rounds, key hires, tool migrations) that justify cold outreach outreach timing.",
+    deliverable: "Shortlist of relevant target companies",
+    sopSummary: "We identify companies that match your profile, so effort is focused on accounts most likely to engage.",
   },
   {
-    timing: "Day 7–8",
-    toolsUsed: ["LinkedIn Talent & Sales Insights", "Org Chart Hierarchy Mappers", "Apollo.io Enterprise API", "Prospeo Scanners"],
+    timing: "Fourth",
+    toolsUsed: ["LinkedIn research", "Decision-maker mapping"],
     qualityChecks: [
-      "Job responsibility verification (P&L budget holder vs operational practitioner)",
-      "Minimum 90-day role tenure confirmation to ensure decision authority",
-      "Multi-threading alignment (Champion, Economic Buyer, Technical Evaluator)",
+      "Identify founders, CEOs, directors and decision-makers",
+      "Confirm role relevance and authority",
+      "Map the buying committee where relevant",
     ],
-    deliverable: "Direct Decision-Maker Roster (C-Suite, VPs, Directors with LinkedIn Profiles)",
-    sopSummary: "Maps multiple stakeholders within each target account to enable coordinated, role-tailored multi-threaded outreach.",
+    deliverable: "Decision-maker list per account",
+    sopSummary: "We identify the specific people who can act on your offer, not generic inboxes.",
   },
   {
-    timing: "Day 9–10",
-    toolsUsed: ["NeverBounce API", "ZeroBounce Multi-Pass", "MillionVerifier", "Direct SMTP Handshake Ping", "DNS MX Verifier"],
+    timing: "Fifth",
+    toolsUsed: ["Contact discovery", "Email verification"],
     qualityChecks: [
-      "Direct SMTP handshake verification with zero email delivery simulation",
-      "Strict 100% removal of Catch-All, risky domains, and spam-trap honeypots",
-      "Deduplication across past 12-month internal campaign histories",
+      "Collect relevant business information",
+      "Validate contact data before use",
+      "Deduplicate and organize records",
     ],
-    deliverable: "100% Scrubbed Prospect Database (<2% Hard Bounce Guarantee)",
-    sopSummary: "Triple-layer email hygiene protocol guarantees domain sender reputation protection and maximum primary inbox deliverability.",
+    deliverable: "Verified, organized contact data",
+    sopSummary: "We validate and organize contact data so outreach reaches real, relevant people and protects deliverability.",
   },
   {
-    timing: "Day 11–13",
-    toolsUsed: ["Instantly.ai / Smartlead Sequencer", "Google Workspace & M365 Isolated Tenants", "Custom Spintax Generator"],
+    timing: "Sixth",
+    toolsUsed: ["Copywriting", "Sequencing"],
     qualityChecks: [
-      "100% DNS authentication alignment (SPF, 2048-bit DKIM, DMARC p=quarantine)",
-      "Automated 21-day inbox warmup with 75%+ peer engagement score",
-      "Copy compliance verification (CAN-SPAM physical address, one-click opt-out)",
+      "Write personalized, relevant outreach",
+      "Keep messaging truthful and non-deceptive",
+      "Include clear opt-out handling",
     ],
-    deliverable: "3-Touch Value Sequence with Spintax Variations & Sending Schedule",
-    sopSummary: "Human-crafted, research-grounded email sequences deployed across isolated secondary domains to keep primary corporate domains pristine.",
+    deliverable: "Personalized outreach campaigns",
+    sopSummary: "We prepare targeted, personalized cold email campaigns grounded in the research we have already done.",
   },
   {
-    timing: "Active Daily",
-    toolsUsed: ["Webhook Event Listeners", "Slack Real-Time Notifications", "Zapier / Make Orchestration", "CRM Calendar Handoff"],
+    timing: "Ongoing",
+    toolsUsed: ["Campaign monitoring", "Reply tracking"],
     qualityChecks: [
-      "Hourly bounce rate and spam complaint telemetry (<0.1% strict threshold)",
-      "Automated sentiment parsing (Interested, Information Request, OOO, Not Interested)",
-      "Rapid 15-minute response SLA for qualified positive replies",
+      "Track delivery, replies, and engagement",
+      "Classify responses (interested, not interested, etc.)",
+      "Route relevant replies to the right owner",
     ],
-    deliverable: "Live Positive Reply Alerts & Direct CRM Discovery Call Bookings",
-    sopSummary: "Monitors daily inbox health, sentiment classification, and hot-lead handoffs directly into client account executives' calendars.",
+    deliverable: "Campaign activity and performance tracking",
+    sopSummary: "We monitor campaign activity and report honestly on what is working and what is not.",
   },
   {
-    timing: "Weekly / Monthly",
-    toolsUsed: ["Looker Studio KPI Dashboard", "Google Sheets Bidirectional Sync", "Executive Dossier Generator", "Notion Portal"],
+    timing: "Recurring",
+    toolsUsed: ["Reporting", "Qualification"],
     qualityChecks: [
-      "Full funnel reconciliation (Sent → Delivered → Positive Replies → Booked Calls)",
-      "Disqualification analysis to continuously refine subsequent ICP iterations",
-      "Attribution reporting comparing CAC to in-house SDR benchmarks",
+      "Organize interested prospects",
+      "Prepare clear campaign reports",
+      "Agree next actions with the client",
     ],
-    deliverable: "Weekly Executive Outbound Performance Dossier & Bi-Weekly Strategy Sync",
-    sopSummary: "Provides transparent reporting on pipeline generated, positive reply rates, and actionable iteration recommendations.",
+    deliverable: "Qualified leads and campaign reports",
+    sopSummary: "We organize interested prospects and provide clear reports so you can act on what the campaign produces.",
   },
 ];
 
@@ -340,7 +338,7 @@ export function OperationalPipeline() {
 
             <span className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-success/10 px-3.5 py-1 text-xs font-semibold text-success">
               <ShieldCheck className="h-4 w-4" />
-              SOP Verified Protocol
+              Standard Operating Procedure
             </span>
           </div>
 
@@ -368,7 +366,7 @@ export function OperationalPipeline() {
                 </ul>
               </div>
               <div className="mt-4 pt-3 border-t border-border-light/60 dark:border-border-dark/60 text-[11px] text-foreground/50">
-                Enterprise API Integration
+                Workflow Demonstration
               </div>
             </div>
 
@@ -394,7 +392,7 @@ export function OperationalPipeline() {
                 </ul>
               </div>
               <div className="mt-4 pt-3 border-t border-border-light/60 dark:border-border-dark/60 text-[11px] text-foreground/50">
-                Triple-Layer Verification Gate
+                Internal Quality Standard
               </div>
             </div>
 
@@ -415,8 +413,8 @@ export function OperationalPipeline() {
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-accent/20 text-[11px] font-semibold text-accent flex items-center justify-between">
-                <span>Production Output</span>
-                <span>Verified Standard</span>
+                <span>Campaign Output</span>
+                <span>Delivered to client</span>
               </div>
             </div>
           </div>
@@ -425,7 +423,7 @@ export function OperationalPipeline() {
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-border-light pt-6 dark:border-border-dark">
             <div className="flex items-center gap-2 text-xs text-foreground/70">
               <Lock className="h-4 w-4 text-accent" />
-              <span>SOC2, GDPR, &amp; CAN-SPAM compliant engineering architecture.</span>
+              <span>Compliance-aware outreach practices. See our legal pages for details.</span>
             </div>
 
             <button
@@ -452,10 +450,10 @@ export function OperationalPipeline() {
                   <FileText className="h-5 w-5 text-accent" />
                   <div>
                     <h4 className="font-display text-base font-bold text-foreground">
-                      RDX Outbound Engineering Standard Operating Procedure (SOP-v4.2)
+                      RDX Outbound Operating Procedure
                     </h4>
                     <p className="text-xs text-foreground/60">
-                      Technical specifications, domain authentication, hygiene thresholds, and SLA governance
+                      Our approach to domain setup, verification, sending volume, and handoff — shown as a workflow illustration
                     </p>
                   </div>
                 </div>
@@ -477,7 +475,7 @@ export function OperationalPipeline() {
                     Domain Isolation &amp; DNSSEC Standards
                   </h5>
                   <p className="text-foreground/70">
-                    Outbound campaigns never route through the client&apos;s primary domain. We provision 2 to 4 secondary redirect domains per 1,000 monthly prospects. Each domain is authenticated with custom 2048-bit DKIM keys, strict SPF records (<code className="text-accent">include:_spf.google.com ~all</code>), and aligned DMARC policies.
+                    Outbound campaigns are run on dedicated secondary sending domains rather than the client&apos;s primary domain. These domains are authenticated with SPF, DKIM, and DMARC records to help protect the client&apos;s primary sender reputation.
                   </p>
                 </div>
 
@@ -488,7 +486,7 @@ export function OperationalPipeline() {
                     Triple-Pass SMTP Handshake Hygiene
                   </h5>
                   <p className="text-foreground/70">
-                    Contact data undergoes multi-server verification. Inboxes that return server timeouts, catch-all ambiguity, or historical spam complaints are quarantined. Any list with projected bounce rates &gt;2% is rejected and re-scrubbed before sending.
+                    Contact data is verified and deduplicated before outreach. Invalid, catch-all, or risky addresses are removed so campaigns target real, relevant readers.
                   </p>
                 </div>
 
@@ -499,7 +497,7 @@ export function OperationalPipeline() {
                     Volume Capping &amp; Warmup Protocols
                   </h5>
                   <p className="text-foreground/70">
-                    Each secondary inbox undergoes a mandatory 21-day simulated peer warmup with an algorithmic 75%+ positive reply engagement profile. Cold outbound volume is strictly capped at 30 to 40 emails per inbox per day to maintain 99%+ primary inbox placement.
+                    New sending domains and inboxes are warmed up gradually, and daily sending volume is kept disciplined to protect deliverability and inbox placement.
                   </p>
                 </div>
 
@@ -510,7 +508,7 @@ export function OperationalPipeline() {
                     Handoff Protocols &amp; SLA Commitment
                   </h5>
                   <p className="text-foreground/70">
-                    When a decision-maker responds with buying interest, webhooks push the lead directly into HubSpot, Salesforce, or client Slack channels within 15 minutes. Meetings are scheduled using direct calendar links or managed email coordination.
+                    When a prospect responds with interest, the lead is routed to the client promptly, and meetings are coordinated using calendar links or direct email follow-up.
                   </p>
                 </div>
               </div>

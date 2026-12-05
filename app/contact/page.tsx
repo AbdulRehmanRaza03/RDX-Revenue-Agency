@@ -35,19 +35,19 @@ export default function ContactPage() {
               Book a 20-minute discovery call or submit your project details below. We review your ideal customer profile, domain deliverability, and prospect criteria — providing genuine, actionable advice with zero automated fluff.
             </p>
 
-            {/* Quick Guarantees Bar */}
+            {/* What to expect */}
             <div className="mt-6 flex flex-wrap gap-4 text-xs text-foreground/70">
               <span className="flex items-center gap-1.5">
                 <Clock className="h-4 w-4 text-accent" />
-                Response within 4 business hours
+                Prompt email response
               </span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-accent" />
-                Confidential &amp; NDA protected
+                Private &amp; confidential review
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-accent" />
-                Custom ICP analysis included
+                ICP &amp; targeting discussion
               </span>
             </div>
           </div>
@@ -70,10 +70,10 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-xs font-semibold">
-                      &quot;We don&apos;t pitch generic templates. Every strategy session examines your actual ICP and target TAM.&quot;
+                      Founder-led discovery: review your ICP, deliverability setup, and targeting with our team.
                     </p>
                     <p className="text-[11px] text-white/70">
-                      — {founder.name}, {founder.title}
+                      {founder.name} · {founder.title}
                     </p>
                   </div>
                 </div>

@@ -12,13 +12,14 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return caseStudies.map((cs) => ({ slug: cs.slug }));
-}
+// No generateStaticParams here: the list of approved, consent-backed case
+// studies is empty (and expected to grow over time), so this route is rendered
+// dynamically. Unknown slugs return notFound().
+export const instant = false;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const cs = caseStudies.find((c) => c.slug === slug);
+  const cs = caseStudies.find((c) => c.slug === slug && c.approved && c.nameUseConsent);
   if (!cs) return {};
 
   return {
@@ -29,21 +30,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       title: `${cs.title} | RDX Revenue Agency`,
       description: cs.summary,
-      images: [
-        {
-          url: cs.image,
-          width: 1200,
-          height: 630,
-          alt: cs.title,
-        },
-      ],
+      images: cs.image
+        ? [
+            {
+              url: cs.image,
+              width: 1200,
+              height: 630,
+              alt: cs.title,
+            },
+          ]
+        : undefined,
     },
   };
 }
 
 export default async function CaseStudyDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const cs = caseStudies.find((c) => c.slug === slug);
+  const cs = caseStudies.find((c) => c.slug === slug && c.approved && c.nameUseConsent);
   if (!cs) notFound();
 
   const breadcrumbJsonLd = {
@@ -122,18 +125,20 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         </Reveal>
 
         {/* Hero Image */}
-        <Reveal delay={0.05}>
-          <div className="relative mt-8 h-64 overflow-hidden rounded-2xl border border-border-light shadow-sm dark:border-border-dark sm:h-96">
-            <Image
-              src={cs.image}
-              alt={cs.title}
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 896px) 100vw, 896px"
-            />
-          </div>
-        </Reveal>
+        {cs.image && (
+          <Reveal delay={0.05}>
+            <div className="relative mt-8 h-64 overflow-hidden rounded-2xl border border-border-light shadow-sm dark:border-border-dark sm:h-96">
+              <Image
+                src={cs.image}
+                alt={cs.title}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 896px) 100vw, 896px"
+              />
+            </div>
+          </Reveal>
+        )}
 
         {/* Key Metrics Grid */}
         <Reveal delay={0.1}>
