@@ -308,6 +308,8 @@ export default function PrivacyPolicyPage() {
               <P>
                 <strong>{e.entityName}</strong>
                 <br />
+                Address: {e.registeredAddress}
+                <br />
                 Email: <a href={`mailto:${e.contactEmail}`} className="text-accent underline">{e.contactEmail}</a>
                 <br />
                 Website: <a href={e.websiteUrl} className="text-accent underline">{e.websiteUrl}</a>

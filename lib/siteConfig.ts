@@ -33,7 +33,7 @@ export const siteConfig = {
   })(),
 
   // Marketing / SEO
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rdxrevenueagency.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rdx-revenue-agencyy.vercel.app",
 
   copyrightYear: "2026",
 

@@ -15,8 +15,8 @@ export const legalConfig = {
   contactEmail: "rdxrevenueagency@gmail.com",
   // Production website URL. The owner should confirm this matches the live domain.
   websiteUrl: "https://rdx-revenue-agencyy.vercel.app/",
-  // Unknown until provided by the owner.
-  registeredAddress: "[REGISTERED ADDRESS]",
+  // Provided by the owner.
+  registeredAddress: "Lahore, Awan Town, Pakistan",
   governingLaw: "[GOVERNING LAW AND JURISDICTION]",
   effectiveDate: "December 4, 2026",
   refundConditions:
@@ -41,8 +41,6 @@ export const legalTools = {
 
 /** Placeholders that must be filled by the owner before publication. */
 export const legalPlaceholders = [
-  "[REGISTERED ADDRESS]",
   "[GOVERNING LAW AND JURISDICTION]",
-  "[EFFECTIVE DATE]",
   "[REFUND CONDITIONS TO BE FINALIZED BY OWNER/COUNSEL]",
 ] as const;
