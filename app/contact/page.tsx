@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import * as React from "react";
 import Image from "next/image";
 import { Mail, Linkedin, Clock, ShieldCheck, CheckCircle2, MessageSquare, Sparkles } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -136,7 +137,15 @@ export default function ContactPage() {
 
           {/* Right Column: Detailed Contact & Discovery Form */}
           <div className="flex flex-col gap-6">
-            <ContactForm />
+            <React.Suspense
+              fallback={
+                <div className="rounded-xl border border-border-light bg-surface-light p-6 text-sm text-foreground/60 dark:border-border-dark dark:bg-surface-dark">
+                  Loading contact form...
+                </div>
+              }
+            >
+              <ContactForm />
+            </React.Suspense>
 
             {/* What to Prepare Card */}
             <div className="rounded-2xl border border-accent/20 bg-accent/5 p-6 sm:p-7">
