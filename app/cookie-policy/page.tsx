@@ -1,59 +1,353 @@
 import type { Metadata } from "next";
 import { LegalPage, P } from "@/components/seo/LegalPage";
+import { legalConfig } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "How RDX Revenue Agency uses cookies. This website does not use non-essential analytics or advertising cookies.",
+    "How RDX Revenue Agency uses cookies, local storage, and similar technologies. No first-party analytics or advertising cookies are currently used.",
   alternates: { canonical: "/cookie-policy" },
 };
 
 export default function CookiePolicyPage() {
+  const e = legalConfig;
+
   return (
     <LegalPage
       title="Cookie Policy"
-      intro="This Cookie Policy explains what cookies are and how RDX Revenue Agency uses them."
+      meta={{
+        effectiveDate: e.cookieEffectiveDate,
+        lastUpdated: e.cookieLastUpdated,
+        website: e.websiteUrl,
+        contact: e.contactEmail,
+      }}
+      intro={`${e.entityName} (“RDX”, “we”, “our”, or “us”) is committed to maintaining transparency regarding the technologies used on our website. This Cookie Policy explains how cookies, local storage, embedded content, and similar technologies may be used when visitors access or interact with our website.`}
       sections={[
         {
+          id: "introduction",
+          title: "Introduction",
+          body: (
+            <>
+              <P>{e.entityName} (“RDX”, “we”, “our”, or “us”) is committed to maintaining transparency regarding the technologies used on our website.</P>
+              <P>This Cookie Policy explains how cookies, local storage, embedded content, and similar technologies may be used when visitors access or interact with our website.</P>
+              <P>It also explains how we handle website functionality, third-party integrations, and information collected through our lead-generation forms.</P>
+              <P>Our objective is to provide a transparent, secure, and user-friendly browsing experience while respecting applicable privacy and data protection requirements.</P>
+              <P>This policy should be read together with our <a href="/privacy-policy" className="text-accent underline">Privacy Policy</a> and <a href="/terms-and-conditions" className="text-accent underline">Terms &amp; Conditions</a>.</P>
+            </>
+          ),
+        },
+        {
           id: "what-are-cookies",
-          title: "What are cookies?",
+          title: "What Are Cookies?",
           body: (
-            <P>Cookies are small text files placed on your device when you visit a website. They help websites remember information about your visit and are widely used to make websites function efficiently.</P>
+            <>
+              <P>Cookies are small text files that websites may store on a visitor’s device when they access a website.</P>
+              <P>They are commonly used to support website functionality, remember preferences, maintain sessions, measure website performance, and support advertising or analytics activities.</P>
+              <P>In addition to cookies, websites may use other technologies, including:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Local storage and session storage.</li>
+                <li>Tracking pixels and web beacons.</li>
+                <li>Embedded third-party content.</li>
+                <li>Browser-based storage technologies.</li>
+                <li>Other technologies that store or access information on a visitor’s device.</li>
+              </ul>
+              <P>These technologies may serve different purposes and are subject to applicable privacy and consent requirements.</P>
+            </>
           ),
         },
         {
-          id: "cookies-we-use",
-          title: "Cookies we use",
+          id: "current-use",
+          title: "Our Current Use of Cookies and Tracking Technologies",
           body: (
-            <P>At this time, this website does <strong>not</strong> use non-essential analytics cookies, advertising cookies, marketing cookies, or third-party tracking. No cookie consent banner is therefore required or displayed.</P>
+            <>
+              <P>Based on our latest internal website audit, RDX currently does not intentionally deploy first-party cookies for analytics, advertising, visitor profiling, or behavioural tracking through its application code.</P>
+              <P>Our audit also identified no active integrations for:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Google Analytics 4.</li>
+                <li>Google Tag Manager.</li>
+                <li>Meta Pixel.</li>
+                <li>LinkedIn Insight Tag.</li>
+                <li>Microsoft Clarity.</li>
+                <li>Hotjar.</li>
+                <li>Other comparable advertising or behavioural analytics trackers.</li>
+              </ul>
+              <P>We currently do not use these technologies to monitor visitors’ browsing activity across our website.</P>
+              <P>However, certain website features and third-party embedded services may use technologies that are outside our direct control.</P>
+              <P>We will update this policy if our website’s cookie or tracking practices change.</P>
+            </>
           ),
         },
         {
-          id: "essential-cookies",
-          title: "Essential / strictly necessary cookies",
+          id: "local-storage",
+          title: "Local Storage and Website Functionality",
           body: (
-            <P>Any cookies that are used are limited to those strictly necessary for basic website functionality and security. These cannot be disabled without affecting how the site works.</P>
+            <>
+              <P>Our website uses a browser local storage mechanism identified as <code className="rounded bg-surface-light px-1.5 py-0.5 font-mono text-xs dark:bg-surface-dark">rdx_failed_lead</code>.</P>
+              <P>This mechanism supports the retry process when a contact-form submission fails.</P>
+              <P>Its purpose is limited to helping recover a failed lead submission. It is not used for advertising, visitor profiling, behavioural analytics, or cross-site tracking.</P>
+              <P>Local storage is technically different from cookies, although privacy laws may regulate certain device-storage technologies in similar ways.</P>
+              <P>The retention period and exact contents of this temporary retry information depend on the application’s implementation. Visitors may also clear browser storage through their browser settings.</P>
+            </>
           ),
         },
         {
-          id: "analytics-advertising",
-          title: "Analytics, functional, and advertising cookies",
+          id: "third-party-embeds",
+          title: "Third-Party Embedded Content",
           body: (
-            <P>We do not currently implement analytics, functional, advertising, or third-party marketing cookies. If we add these in the future, we will update this policy and implement a consent mechanism before activating them for EU/UK visitors where required.</P>
+            <>
+              <P>Our website may display content provided by external platforms.</P>
+              <P><strong>5.1 YouTube Privacy-Enhanced Embeds</strong></P>
+              <P>Certain blog pages may contain embedded YouTube videos through the privacy-enhanced domain:</P>
+              <P><code className="rounded bg-surface-light px-1.5 py-0.5 font-mono text-xs dark:bg-surface-dark">youtube-nocookie.com</code></P>
+              <P>This integration is intended to reduce the use of cookies before visitors interact with embedded video content.</P>
+              <P>When a visitor interacts with or plays an embedded video, YouTube or Google may process technical information and may place cookies or use similar technologies on the visitor’s device.</P>
+              <P>Such activity is governed by the relevant third party’s privacy and cookie practices.</P>
+              <P>RDX does not independently control cookies placed by YouTube or Google.</P>
+              <P>For additional information, visitors may review:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Google’s Privacy Policy: <a href="https://policies.google.com/privacy" className="text-accent underline" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+                <li>Google’s advertising and privacy information: <a href="https://policies.google.com/technologies/ads" className="text-accent underline" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a></li>
+              </ul>
+              <P>The exact cookies and their behaviour may change depending on Google’s implementation and the visitor’s interaction with the embedded content.</P>
+              <P><strong>5.2 External Images and Media</strong></P>
+              <P>Our website may display images and media hosted by external content delivery services.</P>
+              <P>When a browser requests externally hosted content, the relevant provider may receive technical information such as the visitor’s IP address, browser information, or request metadata.</P>
+              <P>The handling of this information is subject to the provider’s own privacy practices.</P>
+            </>
+          ),
+        },
+        {
+          id: "analytics-monitoring",
+          title: "Website Analytics and Performance Monitoring",
+          body: (
+            <>
+              <P>At the time of our latest internal audit, RDX does not have an active third-party website analytics or behavioural tracking integration in its application code.</P>
+              <P>This means we currently do not use integrated analytics trackers to measure individual visitor journeys, create behavioural profiles, or track advertising conversions.</P>
+              <P>We may introduce analytics and performance measurement tools in the future to better understand website performance and improve our services.</P>
+              <P>If such technologies are introduced, we will update this policy and implement any consent mechanisms required by applicable laws before activating non-essential tracking.</P>
+            </>
+          ),
+        },
+        {
+          id: "lead-generation",
+          title: "Lead Generation and Contact Forms",
+          body: (
+            <>
+              <P>RDX provides business-to-business services and uses website forms to receive inquiries from potential clients, business partners, and other interested visitors.</P>
+              <P>Our contact form may collect the following information:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Full name.</li>
+                <li>Work email address.</li>
+                <li>Company name, where provided.</li>
+                <li>Professional role, where provided.</li>
+                <li>Selected service or pricing option.</li>
+                <li>Message or business inquiry.</li>
+                <li>Confirmation of the applicable form consent.</li>
+              </ul>
+              <P>Our forms may also process certain technical information, including IP address, browser User-Agent, and referral information, for submission validation, rate limiting, and abuse prevention.</P>
+              <P><strong>How Lead Information Is Processed</strong></P>
+              <P>Based on our current website implementation, contact-form submissions are processed through the following systems:</P>
+              <ol className="list-decimal pl-6 flex flex-col gap-1.5">
+                <li>Our website’s lead submission API.</li>
+                <li>Google Apps Script for processing submissions.</li>
+                <li>Google Sheets for lead record storage.</li>
+                <li>Google Mail services for business notifications and, where enabled, automatic confirmation emails.</li>
+                <li>Supabase as a secondary, non-blocking lead storage service.</li>
+              </ol>
+              <P>These services may process information submitted through our forms to support business communication and lead management.</P>
+              <P>Information submitted through a form is not automatically considered cookie data.</P>
+              <P>The collection, use, sharing, security, and retention of submitted information are explained in greater detail in our <a href="/privacy-policy" className="text-accent underline">Privacy Policy</a>.</P>
+              <P><strong>Form Consent</strong></P>
+              <P>Where a form requires confirmation of our applicable terms and privacy information, visitors must complete the relevant consent step before submitting their inquiry.</P>
+              <P>This form consent is separate from consent for optional cookies or analytics technologies.</P>
+            </>
+          ),
+        },
+        {
+          id: "categories",
+          title: "Categories of Cookies and Similar Technologies",
+          body: (
+            <>
+              <P>Our website may use or encounter the following categories of technologies as its functionality evolves:</P>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-border-light dark:border-border-dark">
+                      <th className="py-2 pr-4 font-semibold text-foreground">Category</th>
+                      <th className="py-2 font-semibold text-foreground">Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-light dark:divide-border-dark">
+                    <tr>
+                      <td className="py-2 pr-4 font-medium text-foreground/80">Essential Technologies</td>
+                      <td className="py-2 text-foreground/70">Support website functionality, security, and necessary operations</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 pr-4 font-medium text-foreground/80">Functional Technologies</td>
+                      <td className="py-2 text-foreground/70">Remember visitor preferences and support requested features</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 pr-4 font-medium text-foreground/80">Analytics Technologies</td>
+                      <td className="py-2 text-foreground/70">Measure website traffic, engagement, and performance</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 pr-4 font-medium text-foreground/80">Marketing Technologies</td>
+                      <td className="py-2 text-foreground/70">Measure campaign performance and advertising interactions</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 pr-4 font-medium text-foreground/80">Third-Party Technologies</td>
+                      <td className="py-2 text-foreground/70">Support embedded content and external services</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <P>These categories describe potential technology purposes and do not mean that every category is currently active on our website.</P>
+              <P>At the time of our latest audit, no first-party analytics or advertising cookies were identified in the application code.</P>
+            </>
+          ),
+        },
+        {
+          id: "consent",
+          title: "Cookie Consent and User Choices",
+          body: (
+            <>
+              <P>RDX aims to respect visitor choices regarding cookies and similar technologies.</P>
+              <P>Where applicable laws require consent, we will obtain the necessary permission before activating non-essential technologies that store or access information on a visitor’s device.</P>
+              <P>Depending on the technologies implemented, visitors may be provided with options to:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Accept optional cookies.</li>
+                <li>Reject non-essential cookies.</li>
+                <li>Customize cookie preferences.</li>
+                <li>Withdraw or change previously provided consent.</li>
+              </ul>
+              <P>Strictly necessary technologies may operate without consent where an applicable legal exemption permits their use.</P>
+              <P>We do not consider continued website browsing, by itself, to be valid consent where affirmative consent is legally required.</P>
+              <P>If our website introduces analytics, advertising, or other non-essential tracking technologies, we will update our consent mechanisms and this policy accordingly.</P>
+            </>
           ),
         },
         {
           id: "managing-cookies",
-          title: "Managing cookies",
+          title: "Managing Cookies and Browser Storage",
           body: (
-            <P>You can control and delete cookies through your browser settings. Most browsers allow you to block or delete cookies. Disabling essential cookies may affect site functionality.</P>
+            <>
+              <P>Visitors can manage cookies and certain storage technologies through their browser settings.</P>
+              <P>Most modern browsers allow users to:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>View stored cookies.</li>
+                <li>Delete existing cookies.</li>
+                <li>Block cookies from selected websites.</li>
+                <li>Restrict third-party cookies.</li>
+                <li>Clear local storage and other website data.</li>
+                <li>Configure browser privacy settings.</li>
+              </ul>
+              <P>Please note that disabling or clearing certain website storage may affect specific website features, including the recovery of an unsuccessful form submission.</P>
+              <P>Instructions for managing browser storage are available through the relevant browser provider.</P>
+            </>
+          ),
+        },
+        {
+          id: "service-providers",
+          title: "Third-Party Service Providers",
+          body: (
+            <>
+              <P>Our website relies on certain third-party services to support its operations.</P>
+              <P>Depending on the feature being used, these may include:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Vercel — website hosting and deployment infrastructure.</li>
+                <li>Google Apps Script — lead submission processing.</li>
+                <li>Google Sheets — lead record management.</li>
+                <li>Google Mail services — business email notifications.</li>
+                <li>Supabase — secondary lead data storage.</li>
+                <li>YouTube — embedded video content.</li>
+                <li>External image and media delivery providers.</li>
+              </ul>
+              <P>These providers may process technical or business-related information when their services are used.</P>
+              <P>Their use of cookies, logs, or other technologies is subject to their respective policies and service configurations.</P>
+              <P>We do not claim that every listed provider places cookies on visitors’ devices.</P>
+            </>
+          ),
+        },
+        {
+          id: "data-retention",
+          title: "Data Retention",
+          body: (
+            <>
+              <P>Cookie and browser-storage retention periods depend on the relevant technology and its configuration.</P>
+              <P>Our application audit identified the use of local storage for failed lead-submission recovery. It did not establish a definitive expiry period for this information.</P>
+              <P>Third-party providers may maintain their own cookies, logs, or technical records according to their respective retention practices.</P>
+              <P>Information submitted through lead-generation forms is managed separately from cookie storage.</P>
+              <P>For further details about personal information retention, visitors should refer to our <a href="/privacy-policy" className="text-accent underline">Privacy Policy</a>.</P>
+            </>
+          ),
+        },
+        {
+          id: "international",
+          title: "International Data Processing",
+          body: (
+            <>
+              <P>Certain third-party providers used by our website may process technical or business-related information through infrastructure located in different countries.</P>
+              <P>Where personal information is transferred internationally, RDX aims to apply appropriate safeguards where required by applicable data protection laws.</P>
+              <P>Additional information about our data processing practices is available in our <a href="/privacy-policy" className="text-accent underline">Privacy Policy</a>.</P>
+            </>
+          ),
+        },
+        {
+          id: "external-links",
+          title: "External Websites and Links",
+          body: (
+            <>
+              <P>Our website may contain links to external websites, social media platforms, or third-party services.</P>
+              <P>When visitors access those external platforms, their cookie and privacy practices may differ from ours.</P>
+              <P>RDX does not control the privacy practices, cookies, or tracking technologies of external websites.</P>
+              <P>We encourage visitors to review the applicable privacy and cookie policies of third-party platforms before using their services.</P>
+            </>
+          ),
+        },
+        {
+          id: "children",
+          title: "Children’s Privacy",
+          body: (
+            <>
+              <P>RDX provides business-to-business services and does not intentionally design its website or lead-generation activities to collect information from children.</P>
+              <P>We do not knowingly use cookies or similar technologies to target children.</P>
+              <P>If we become aware that information has been collected from a child in circumstances where it should not have been, we will take appropriate steps in accordance with applicable law.</P>
+            </>
           ),
         },
         {
           id: "changes",
-          title: "Changes to this policy",
+          title: "Changes to This Cookie Policy",
           body: (
-            <P>We may update this Cookie Policy from time to time. The current version is always available on this page.</P>
+            <>
+              <P>We may revise this Cookie Policy from time to time to reflect:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li>Changes to website functionality.</li>
+                <li>New cookies or browser-storage technologies.</li>
+                <li>Introduction of analytics or marketing platforms.</li>
+                <li>Changes to third-party service providers.</li>
+                <li>Updates to our data processing practices.</li>
+                <li>Changes in applicable privacy or data protection requirements.</li>
+              </ul>
+              <P>Any revised version will be published on this page with an updated “Last Updated” date.</P>
+              <P>Visitors are encouraged to review this page periodically.</P>
+            </>
+          ),
+        },
+        {
+          id: "contact",
+          title: "Contact Information",
+          body: (
+            <>
+              <P>For questions, concerns, or requests regarding this Cookie Policy or our use of cookies and similar technologies, please contact:</P>
+              <P>
+                <strong>{e.entityName}</strong>
+                <br />
+                Email: <a href={`mailto:${e.contactEmail}`} className="text-accent underline">{e.contactEmail}</a>
+                <br />
+                Website: <a href={e.websiteUrl} className="text-accent underline" rel="noopener noreferrer">{e.websiteUrl}</a>
+              </P>
+            </>
           ),
         },
       ]}

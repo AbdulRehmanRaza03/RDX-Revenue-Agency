@@ -19,6 +19,9 @@ export const legalConfig = {
   registeredAddress: "Lahore, Awan Town, Pakistan",
   governingLaw: "[GOVERNING LAW AND JURISDICTION]",
   effectiveDate: "December 4, 2026",
+  // Cookie Policy dates (approved by the owner).
+  cookieEffectiveDate: "December 5, 2026",
+  cookieLastUpdated: "December 5, 2026",
   refundConditions:
     "[REFUND CONDITIONS TO BE FINALIZED BY OWNER/COUNSEL]",
   // Cancellation / refund facts (confirmed).

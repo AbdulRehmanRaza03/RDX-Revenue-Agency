@@ -1,10 +1,17 @@
-import { LegalReviewBanner } from "@/components/layout/LegalReviewBanner";
 import { legalConfig } from "@/lib/legal";
 
 interface LegalSection {
   id: string;
   title: string;
   body: React.ReactNode;
+}
+
+/** Optional header metadata shown beneath the title (e.g. effective date, URL). */
+interface LegalMeta {
+  effectiveDate?: string;
+  lastUpdated?: string;
+  website?: string;
+  contact?: string;
 }
 
 /**
@@ -15,23 +22,54 @@ interface LegalSection {
 export function LegalPage({
   title,
   intro,
+  meta,
   sections,
 }: {
   title: string;
   intro?: string;
+  meta?: LegalMeta;
   sections: LegalSection[];
 }) {
+  const effectiveDate = meta?.effectiveDate ?? legalConfig.effectiveDate;
+  const lastUpdated = meta?.lastUpdated ?? legalConfig.effectiveDate;
+
   return (
     <div className="bg-background">
       <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
-        <LegalReviewBanner />
-
         <h1 className="mt-8 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-2 text-sm text-foreground/60">
-          Last updated: {legalConfig.effectiveDate}
-        </p>
+
+        {/* Header metadata: effective date, last updated, website, contact */}
+        <div className="mt-4 flex flex-col gap-1.5 rounded-xl border border-border-light bg-surface-light px-4 py-3 text-sm text-foreground/75 dark:border-border-dark dark:bg-surface-dark">
+          {meta?.effectiveDate && (
+            <p>
+              <span className="font-semibold text-foreground">Effective Date:</span>{" "}
+              {effectiveDate}
+            </p>
+          )}
+          <p>
+            <span className="font-semibold text-foreground">Last Updated:</span>{" "}
+            {lastUpdated}
+          </p>
+          {meta?.website && (
+            <p>
+              <span className="font-semibold text-foreground">Website:</span>{" "}
+              <a href={meta.website} className="text-accent underline" rel="noopener noreferrer">
+                {meta.website}
+              </a>
+            </p>
+          )}
+          {meta?.contact && (
+            <p>
+              <span className="font-semibold text-foreground">Contact:</span>{" "}
+              <a href={`mailto:${meta.contact}`} className="text-accent underline">
+                {meta.contact}
+              </a>
+            </p>
+          )}
+        </div>
+
         {intro && (
           <p className="mt-4 text-base leading-relaxed text-foreground/70">
             {intro}
