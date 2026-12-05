@@ -13,10 +13,12 @@ export const legalConfig = {
   entityName: "RDX Revenue Agency",
   entityFullForm: "Revenue Data eXecution",
   contactEmail: "rdxrevenueagency@gmail.com",
+  // Production website URL. The owner should confirm this matches the live domain.
+  websiteUrl: "https://rdx-revenue-agencyy.vercel.app/",
   // Unknown until provided by the owner.
   registeredAddress: "[REGISTERED ADDRESS]",
   governingLaw: "[GOVERNING LAW AND JURISDICTION]",
-  effectiveDate: "[EFFECTIVE DATE]",
+  effectiveDate: "December 4, 2026",
   refundConditions:
     "[REFUND CONDITIONS TO BE FINALIZED BY OWNER/COUNSEL]",
   // Cancellation / refund facts (confirmed).
