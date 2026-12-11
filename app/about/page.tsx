@@ -28,54 +28,54 @@ export default function AboutPage() {
   const pillars = [
     {
       icon: Target,
-      title: "Precision ICP Research",
+      title: "Focused ICP Research",
       description:
-        "We never scrape or buy bloated mass lists. Every account is evaluated for firmographic fit, technographic readiness, and active buying intent.",
+        "We never buy or blast generic mass lists. Every target account is checked for company size, market fit, and actual buying relevance.",
     },
     {
       icon: MailCheck,
-      title: "Dedicated Sending Infrastructure",
+      title: "Separate Sending Domains",
       description:
-        "We build isolated secondary sending domains with dedicated SPF, DKIM, and DMARC authentication so your primary corporate domain is protected.",
+        "We set up separate secondary domains with proper SPF, DKIM, and DMARC records so your main company domain stays protected.",
     },
     {
       icon: FileCheck2,
-      title: "Contact Verification",
+      title: "Verified Contact Lists",
       description:
-        "Contacts are verified and deduplicated before outreach to protect deliverability and ensure campaigns target real, relevant readers.",
+        "Every email address is checked and deduplicated before outreach so your campaigns reach real decision-makers instead of bouncing.",
     },
     {
       icon: BarChart3,
-      title: "Radical Reporting Honesty",
+      title: "Clear Weekly Reporting",
       description:
-        "Zero inflated vanity numbers. We report positive replies, booked discovery calls, and actual pipeline value with end-to-end transparency.",
+        "No inflated vanity metrics. You see real reply numbers, booked meetings, and clear next steps every single week.",
     },
   ];
 
   const milestones = [
     {
       year: "Phase 1: Research & Setup",
-      title: "Bespoke ICP Calibration",
+      title: "ICP & Market Mapping",
       description:
-        "We interview your team to uncover core value drivers, map competitor positioning, and isolate your Tier 1 high-intent accounts.",
+        "We review your offer with you, define your ideal customer profile, and map the target companies most likely to benefit.",
     },
     {
-      year: "Phase 2: Domain Isolation",
-      title: "Technical Infrastructure Setup",
+      year: "Phase 2: Domain Setup",
+      title: "Inbox & DNS Configuration",
       description:
-        "Secondary domains are registered, configured with strict DNS authentication (SPF, DKIM, DMARC), and placed into an automated 21-day warmup cycle.",
+        "Authorized sending inboxes are configured with SPF, DKIM, and DMARC authentication and warmed up gradually before launch.",
     },
     {
-      year: "Phase 3: Deep Prospecting",
-      title: "Verified Decision-Maker Discovery",
+      year: "Phase 3: Prospecting",
+      title: "Decision-Maker Verification",
       description:
-        "We identify champions and economic buyers with budget authority, verifying direct inboxes through multi-stage SMTP handshakes.",
+        "We identify the right founders, VPs, or directors inside each account and verify direct work emails before any message goes out.",
     },
     {
-      year: "Phase 4: Launch & Pipeline",
-      title: "Sequenced Outreach & Meeting Booking",
+      year: "Phase 4: Outreach & Reporting",
+      title: "Personalized Campaigns & Handoff",
       description:
-        "Human-crafted, relevant email sequences are executed with real-time deliverability monitoring, routing qualified positive replies directly to your calendar.",
+        "Human-written email and LinkedIn sequences run on a controlled schedule, passing interested replies directly to your calendar.",
     },
   ];
 
@@ -86,7 +86,7 @@ export default function AboutPage() {
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3 py-1 text-xs font-semibold text-accent">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Outbound Engineering Standard</span>
+            <span>How RDX Operates</span>
           </div>
 
           <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -189,7 +189,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {milestones.map((milestone, idx) => (
+            {milestones.map((milestone) => (
               <div
                 key={milestone.year}
                 className="relative flex flex-col justify-between rounded-xl border border-border-light bg-background/80 p-5 dark:border-border-dark"

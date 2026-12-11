@@ -9,10 +9,9 @@
  */
 
 export const images = {
-  // Brand logo — stored in public/logo.jpeg
+  // Brand logo & bespoke local visuals stored in public/
   logo: "/logo.jpeg",
-  heroBackground:
-    "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2400&auto=format&fit=crop",
+  heroBackground: "/images/hero-network.jpg",
   heroOffice:
     "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1600&auto=format&fit=crop",
   dataDashboard:

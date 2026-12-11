@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Calendar, ArrowRight, Sparkles, BookOpen, Search } from "lucide-react";
+import { Clock, ArrowRight, Sparkles } from "lucide-react";
 import { blogPosts, blogCategories } from "@/lib/blog";
 import { Reveal } from "@/components/ui/reveal";
-import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "B2B Outbound & Lead Generation Insights Blog",

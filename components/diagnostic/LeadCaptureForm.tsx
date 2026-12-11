@@ -17,11 +17,10 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 /**
  * Lead capture form (Section 8.8, DIAG-008/009).
- * Posts to POST /api/leads with loading/error/success states.
+ * Submits directly to Web3Forms (client-side) with loading/error/success states.
  * Privacy disclosure shown at the point of collection.
  */
 export function LeadCaptureForm({
-  selectedChallenges,
   recommendations,
   revenueStage,
   salesMotion,
@@ -37,33 +36,36 @@ export function LeadCaptureForm({
     const form = e.currentTarget;
     const data = new FormData(form);
 
-    const payload = {
-      full_name: data.get("full_name"),
-      work_email: data.get("work_email"),
-      company_name: data.get("company_name") || "",
-      company_website: "",
-      revenue_stage: revenueStage,
-      industry_sales_motion: salesMotion,
-      selected_challenges: selectedChallenges,
-      recommended_roadmap: recommendations,
-      lead_source: "diagnostic_quiz",
-      project_notes: "",
-      consent_given: data.get("consent_given") === "on",
-    };
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
+    const fullName = String(data.get("full_name") ?? "");
+    const workEmail = String(data.get("work_email") ?? "");
 
     try {
-      const res = await fetch("/api/leads", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `[RDX Diagnostic] ${fullName}`,
+          from_name: "RDX Revenue Agency Website",
+          name: fullName,
+          email: workEmail,
+          company: data.get("company_name") || "Not provided",
+          revenue_stage: revenueStage,
+          sales_motion: salesMotion,
+          recommendations: recommendations.join("\n"),
+          message: "Diagnostic lead capture submission.",
+          botcheck: "",
+        }),
       });
 
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.message ?? "Something went wrong. Please try again.");
-      }
+      const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
 
-      setStatus("success");
+      if (res.ok && json?.success === true) {
+        setStatus("success");
+      } else {
+        throw new Error(json?.message ?? "Something went wrong. Please try again.");
+      }
     } catch (err) {
       setStatus("error");
       setErrorMessage(

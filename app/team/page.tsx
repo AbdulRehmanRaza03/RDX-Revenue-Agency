@@ -46,7 +46,7 @@ export default function TeamPage() {
     {
       icon: Layers,
       title: "3. Copy & Daily Execution",
-      owners: "Alia Amir & Ayesha Sikandar",
+      owners: "Ayesha Sikandar",
       description:
         "Research-backed email sequences, controlled sending cadence, and positive-reply routing.",
     },

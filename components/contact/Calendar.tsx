@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ExternalLink, Calendar as CalendarIcon, Clock, Video, CheckCircle2, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import { ExternalLink, Calendar as CalendarIcon, Clock, Video, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { founder } from "@/lib/founder";
 

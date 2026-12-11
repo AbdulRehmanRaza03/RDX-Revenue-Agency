@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { CheckCircle2, Lock, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -23,10 +24,11 @@ function isPlanId(value: string | null): value is PlanId {
 }
 
 /**
- * Contact form — reliability-first.
- * Posts to /api/leads (which forwards to Google Apps Script), with a timeout,
- * mailto fallback on failure, and localStorage retry on the next load.
- * Includes a hidden honeypot and a minimum time-to-submit check.
+ * Contact form — reliability-first, conversion-focused.
+ * - Two-step feel inside a single card (optional plan select upfront).
+ * - Submits directly to Web3Forms (client-side) for email delivery.
+ * - Honeypot, minimum time-to-submit, 30s client-side rate limit, mailto fallback,
+ *   and localStorage retry so a lead is never lost.
  */
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -42,15 +44,13 @@ export function ContactForm() {
   const [mailtoHref, setMailtoHref] = React.useState("");
   const statusRef = React.useRef<HTMLDivElement>(null);
   const formRef = React.useRef<HTMLFormElement>(null);
-  // Lazy initializer (allowed to run once) for the mount timestamp, used by
-  // the minimum time-to-submit guard.
   const [mountedAt] = React.useState<number>(() => Date.now());
+  const [lastSubmittedAt, setLastSubmittedAt] = React.useState<number>(0);
 
   // Retry a previously failed submission once on load.
   React.useEffect(() => {
     const failed = popFailedLead();
     if (failed && formRef.current) {
-      // Prefill and attempt one retry.
       submitLead(failed).then((r) => {
         if (r.ok) setStatus("success");
       });
@@ -91,16 +91,23 @@ export function ContactForm() {
     e.preventDefault();
     const form = e.currentTarget;
 
-    // Minimum time-to-submit (basic bot guard): 3 seconds.
-    if (Date.now() - mountedAt < 3000) {
+    // Minimum time-to-submit (3s) + 30s resubmit guard.
+    const now = Date.now();
+    if (now - mountedAt < 3000) {
       setStatus("error");
       setErrorMessage("Please wait a moment before submitting.");
       statusRef.current?.focus();
       return;
     }
+    if (now - lastSubmittedAt < 30000) {
+      setStatus("error");
+      setErrorMessage("You just submitted — please wait 30 seconds before trying again.");
+      statusRef.current?.focus();
+      return;
+    }
 
     const payload = buildPayload(form);
-
+    setLastSubmittedAt(now);
     setStatus("submitting");
     setErrorMessage("");
     setMailtoHref("");
@@ -113,11 +120,9 @@ export function ContactForm() {
       return;
     }
 
-    // Failure: keep entered data, prepare mailto fallback, remember for retry.
     setStatus("error");
     setErrorMessage(
-      (result.message ??
-        "Something went wrong. Please try again or email us directly.") +
+      (result.message ?? "Something went wrong. Please try again or email us directly.") +
         " Your information is still in the form below."
     );
     setMailtoHref(buildMailtoFallback(payload));
@@ -130,17 +135,16 @@ export function ContactForm() {
         ref={statusRef}
         tabIndex={-1}
         role="status"
-        className="rounded-xl border border-success/40 bg-success/10 p-6 outline-none"
+        className="rounded-2xl border border-success/40 bg-success/10 p-8 text-center outline-none"
       >
-        <h2 className="font-display text-lg font-semibold text-foreground">
-          Message received
+        <CheckCircle2 className="mx-auto h-14 w-14 text-success" aria-hidden="true" />
+        <h2 className="mt-4 font-display text-xl font-semibold text-foreground">
+          Message received — thank you!
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-          Thank you for reaching out. Your inquiry has been received
-          {isPlanId(selectedPlan)
-            ? ` regarding the ${planContextMap[selectedPlan].label}`
-            : ""}{" "}
-          and we will get back to you by email.
+          Your inquiry has been received
+          {isPlanId(selectedPlan) ? ` regarding the ${planContextMap[selectedPlan].label}` : ""}.
+          We&apos;ll review it and get back to you by email — usually within 24 hours.
         </p>
       </div>
     );
@@ -150,11 +154,18 @@ export function ContactForm() {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="rounded-xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark"
+      noValidate
+      className="relative overflow-hidden rounded-2xl border border-accent/15 bg-surface-light p-6 shadow-xl shadow-accent/5 dark:bg-surface-dark sm:p-8"
     >
-      <h2 className="font-display text-lg font-semibold text-foreground">
-        Send us a message
+      {/* Subtle top glow */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r from-accent/0 via-accent to-accent/0" />
+
+      <h2 className="font-display text-xl font-semibold text-foreground">
+        Get My Free Strategy Call
       </h2>
+      <p className="mt-1 text-sm text-foreground/60">
+        Tell us a little about your outbound goals and we&apos;ll be in touch.
+      </p>
 
       {/* Honeypot field — hidden from users; bots may fill it. */}
       <div className="hidden" aria-hidden="true">
@@ -162,10 +173,10 @@ export function ContactForm() {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-4 flex flex-col gap-4">
+      <div className="mt-6 flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="contact-plan">
-            Package or Partnership Interest{" "}
+            What do you need help with?{" "}
             <span className="text-foreground/50">(optional)</span>
           </Label>
           <select
@@ -173,14 +184,14 @@ export function ContactForm() {
             name="selected_plan"
             value={selectedPlan}
             onChange={(e) => handlePlanChange(e.target.value)}
-            className="h-10 w-full rounded-lg border border-border-light bg-background px-3 text-sm text-foreground transition-colors focus:border-accent focus:outline-hidden dark:border-border-dark dark:bg-surface-dark"
+            className="h-11 w-full rounded-lg border border-border-light bg-background px-3 text-sm text-foreground transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-border-dark dark:bg-surface-dark"
           >
             <option value="">General Inquiry / Not sure yet</option>
             <option value="pilot">30-Day Pilot — $500 (one-time)</option>
             <option value="growth">Growth Package — $900/month</option>
             <option value="scale">Scale Package — $1,500/month</option>
             <option value="commission">Commission-Based Partnership</option>
-            <option value="agency">Agency Partnership / White-Label Partnership</option>
+            <option value="agency">Agency Partnership / White-Label</option>
           </select>
         </div>
 
@@ -194,18 +205,19 @@ export function ContactForm() {
           <Input id="contact-email" name="work_email" type="email" placeholder="you@company.com" required autoComplete="email" />
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="contact-company">
-            Company <span className="text-foreground/50">(optional)</span>
-          </Label>
-          <Input id="contact-company" name="company_name" placeholder="Company name" autoComplete="organization" />
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="contact-role">
-            Role <span className="text-foreground/50">(optional)</span>
-          </Label>
-          <Input id="contact-role" name="role" placeholder="e.g. Founder, Head of Sales" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="contact-company">
+              Company <span className="text-foreground/50">(optional)</span>
+            </Label>
+            <Input id="contact-company" name="company_name" placeholder="Company name" autoComplete="organization" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="contact-role">
+              Role <span className="text-foreground/50">(optional)</span>
+            </Label>
+            <Input id="contact-role" name="role" placeholder="e.g. Founder, Head of Sales" />
+          </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -223,7 +235,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <label className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-foreground/70">
+      <label className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-foreground/70">
         <input
           type="checkbox"
           name="consent_given"
@@ -259,9 +271,18 @@ export function ContactForm() {
         </div>
       )}
 
-      <Button type="submit" className="mt-4 w-full" loading={status === "submitting"}>
-        {status === "submitting" ? "Sending..." : "Send message"}
+      <Button type="submit" className="mt-5 w-full" loading={status === "submitting"}>
+        {status === "submitting" ? "Sending…" : (
+          <>
+            Get My Free Strategy Call <ArrowRight className="h-4 w-4" />
+          </>
+        )}
       </Button>
+
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-foreground/50">
+        <Lock className="h-3 w-3" />
+        No spam. We reply within 24 hours.
+      </p>
     </form>
   );
 }

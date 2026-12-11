@@ -60,15 +60,18 @@ export default function ServicesPage() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3 py-1 text-xs font-semibold text-accent">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Full-Cycle Outbound Engineering</span>
+              <span>B2B Lead Generation &amp; Outreach</span>
             </div>
 
             <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-              Turn Verified Market Data into Predictable Sales Pipeline
+              Research-Backed Outbound That Builds Real Sales Conversations
             </h1>
 
             <p className="mt-5 text-base leading-relaxed text-foreground/75 sm:text-lg">
-              We engineer disciplined, verifiable outbound acquisition systems. From identifying high-intent accounts to configuring secondary domain deliverability and booking qualified discovery calls with decision-makers.
+              We handle the entire outbound workflow — from defining your ideal
+              customer profile and verifying decision-maker emails to running
+              personalized cold email and LinkedIn outreach with clear weekly
+              reporting.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-4 text-xs text-foreground/70">

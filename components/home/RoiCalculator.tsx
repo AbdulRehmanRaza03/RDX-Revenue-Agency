@@ -20,18 +20,26 @@ import { Reveal } from "@/components/ui/reveal";
 
 export function RoiCalculator() {
   const [dealSize, setDealSize] = React.useState<number>(8500);
-  const [outreachVolume, setOutreachVolume] = React.useState<number>(1000);
+  const [outreachVolume, setOutreachVolume] = React.useState<number>(600);
   const [industry, setIndustry] = React.useState<string>("SaaS");
   const [showFormulaTooltip, setShowFormulaTooltip] = React.useState<boolean>(false);
 
-  // Preset volume tiers for quick dropdown selection
+  // Preset volume tiers aligned with actual RDX pricing packages
   const volumePresets = [
-    { value: 500, label: "500 Prospects / mo (Pilot Tier)" },
-    { value: 1000, label: "1,000 Prospects / mo (Starter Outbound)" },
-    { value: 2000, label: "2,000 Prospects / mo (Growth Engine — Recommended)" },
-    { value: 3500, label: "3,500 Prospects / mo (Scale Operations)" },
-    { value: 5000, label: "5,000 Prospects / mo (Enterprise Scale)" },
+    { value: 300, label: "300 Prospects / mo ($500 Pilot)" },
+    { value: 600, label: "600 Prospects / mo ($900 Growth — Recommended)" },
+    { value: 1000, label: "1,000 Prospects / mo ($1,500 Scale)" },
+    { value: 2000, label: "2,000 Prospects / mo (Custom Volume)" },
   ];
+
+  const estimatedPackageCost =
+    outreachVolume <= 300
+      ? 500
+      : outreachVolume <= 600
+        ? 900
+        : outreachVolume <= 1000
+          ? 1500
+          : Math.round((outreachVolume / 1000) * 1500);
 
   // Illustrative industry assumption rates. These are hypothetical planning
   // figures only — not past RDX results and not a guarantee of future outcomes.
@@ -44,7 +52,7 @@ export function RoiCalculator() {
 
   const estimatedReplies = Math.round(outreachVolume * industryRate.replyRate);
   const estimatedMeetings = Math.max(
-    4,
+    2,
     Math.round(estimatedReplies * industryRate.meetingConv)
   );
   const estimatedDeals = Math.max(
@@ -53,11 +61,11 @@ export function RoiCalculator() {
   );
   const estimatedPipeline = estimatedMeetings * dealSize;
   const estimatedRevenue = estimatedDeals * dealSize;
-  const roiMultiplier = (estimatedRevenue / 2500).toFixed(1); // compared to typical pilot cost
+  const roiMultiplier = (estimatedRevenue / estimatedPackageCost).toFixed(1);
   const meetingRatePercent = ((estimatedMeetings / outreachVolume) * 100).toFixed(1);
 
   // Dynamic slider track fill percentages
-  const volumePercentage = Math.round(((outreachVolume - 500) / (5000 - 500)) * 100);
+  const volumePercentage = Math.round(((outreachVolume - 300) / (3000 - 300)) * 100);
   const dealPercentage = Math.round(((dealSize - 2000) / (50000 - 2000)) * 100);
 
   return (
@@ -205,9 +213,9 @@ export function RoiCalculator() {
                 <input
                   id="contact-vol"
                   type="range"
-                  min={500}
-                  max={5000}
-                  step={250}
+                  min={300}
+                  max={3000}
+                  step={100}
                   value={outreachVolume}
                   onChange={(e) => setOutreachVolume(Number(e.target.value))}
                   style={{
@@ -217,10 +225,10 @@ export function RoiCalculator() {
                 />
 
                 <div className="mt-1.5 flex justify-between text-[11px] font-medium text-foreground/50">
-                  <span>500 (Pilot)</span>
-                  <span>2,000 (Growth)</span>
-                  <span>3,500 (Scale)</span>
-                  <span>5,000 (Enterprise)</span>
+                  <span>300 (Pilot)</span>
+                  <span>600 (Growth)</span>
+                  <span>1,000 (Scale)</span>
+                  <span>3,000 (Custom)</span>
                 </div>
 
                 {/* Quick Preset Buttons for 1-click ergonomics */}

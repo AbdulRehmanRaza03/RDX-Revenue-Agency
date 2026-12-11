@@ -149,10 +149,7 @@ export default function CookiePolicyPage() {
               <P>Based on our current website implementation, contact-form submissions are processed through the following systems:</P>
               <ol className="list-decimal pl-6 flex flex-col gap-1.5">
                 <li>Our website’s lead submission API.</li>
-                <li>Google Apps Script for processing submissions.</li>
-                <li>Google Sheets for lead record storage.</li>
-                <li>Google Mail services for business notifications and, where enabled, automatic confirmation emails.</li>
-                <li>Supabase as a secondary, non-blocking lead storage service.</li>
+                <li>Web3Forms for delivering lead submissions by email.</li>
               </ol>
               <P>These services may process information submitted through our forms to support business communication and lead management.</P>
               <P>Information submitted through a form is not automatically considered cookie data.</P>
@@ -255,10 +252,7 @@ export default function CookiePolicyPage() {
               <P>Depending on the feature being used, these may include:</P>
               <ul className="list-disc pl-6 flex flex-col gap-1.5">
                 <li>Vercel — website hosting and deployment infrastructure.</li>
-                <li>Google Apps Script — lead submission processing.</li>
-                <li>Google Sheets — lead record management.</li>
-                <li>Google Mail services — business email notifications.</li>
-                <li>Supabase — secondary lead data storage.</li>
+                <li>Web3Forms — lead submission email delivery.</li>
                 <li>YouTube — embedded video content.</li>
                 <li>External image and media delivery providers.</li>
               </ul>

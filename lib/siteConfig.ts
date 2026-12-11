@@ -12,8 +12,20 @@ export const siteConfig = {
   tagline: "Turn Data Into Revenue.",
   positioning: "B2B Lead Generation & Prospect Research Agency",
 
-  // Contact (real)
-  contactEmail: "rdxrevenueagency@gmail.com",
+  // Contact emails (role-based on the rdxrevenue.agency domain).
+  // `contactEmail` is the default used site-wide (JSON-LD, fallbacks).
+  contactEmail: "info@rdxrevenue.agency",
+  emails: {
+    info: "info@rdxrevenue.agency",
+    contact: "contact@rdxrevenue.agency",
+    hello: "hello@rdxrevenue.agency",
+    sales: "sales@rdxrevenue.agency",
+    support: "support@rdxrevenue.agency",
+    hr: "hr@rdxrevenue.agency",
+    careers: "careers@rdxrevenue.agency",
+    partners: "partners@rdxrevenue.agency",
+    outreach: "outreach@rdxrevenue.agency",
+  },
 
   // Social profiles (verified)
   social: {
@@ -33,7 +45,7 @@ export const siteConfig = {
   })(),
 
   // Marketing / SEO
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rdx-revenue-agencyy.vercel.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rdxrevenue.agency",
 
   copyrightYear: "2026",
 
@@ -53,8 +65,8 @@ export const siteConfig = {
     { label: "Services", href: "/services" },
     { label: "Industries", href: "/industries" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Case Studies", href: "/case-studies" },
-    { label: "Reviews", href: "/testimonials" },
+    { label: "Team", href: "/team" },
+    { label: "Why RDX", href: "/why-rdx" },
     { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },

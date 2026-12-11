@@ -1,123 +1,90 @@
-# RDX Revenue Agency — Form Setup (Google Sheets + Apps Script)
+# RDX Revenue Agency — Form Setup (Web3Forms)
 
-This document explains, step by step, how to set up the reliable lead pipeline so
-that every contact-form submission reaches your inbox via email and is also
-stored in a Google Sheet.
+This document explains, step by step, how to set up the lead capture pipeline so
+every contact-form submission is delivered to your inbox by email.
 
-> The website already contains all the code. You only need to: (1) create the
-> Google Sheet, (2) create the Apps Script, (3) deploy it, and (4) set two
-> environment variables. Nothing else needs to change in the code.
-
----
-
-## Part A — Create the Google Sheet
-
-1. Go to [sheets.new](https://sheets.new) (creates a new Google Spreadsheet).
-2. Rename the spreadsheet to `RDX Leads` (this name is referenced in the script).
-3. Rename the first tab (bottom-left) to `Leads`.
-   - If you prefer a different name, update `SHEET_NAME` in `Code.gs` to match.
-4. Leave the spreadsheet open (the script will fill in the header row on first use).
+> The website already contains all the code. You only need to: (1) create a free
+> Web3Forms account and access key, (2) set one environment variable, and (3)
+> redeploy. Nothing else needs to change in the code.
 
 ---
 
-## Part B — Create the Apps Script
+## How it works
 
-1. In the spreadsheet, open the menu **Extensions → Apps Script**.
-2. This opens a new Apps Script project in a browser tab.
-3. Delete any default code (`function myFunction() { }`), then paste the full
-   contents of `docs/google-apps-script/Code.gs`.
-4. In the **CONFIG** block at the top, set:
-   - `RECIPIENT_EMAIL` → `rdxrevenueagency@gmail.com` (or your official inbox).
-   - `SPREADSHEET_NAME` → must match step A2 (e.g. `RDX Leads`).
-   - `SHEET_NAME` → must match step A3 (e.g. `Leads`).
-   - `SHARED_TOKEN` → a long random string (e.g. generate one). **Remember this value** — you will use it in the environment variable.
-   - `SEND_AUTO_REPLY` → `true` or `false` (default true; sends a short confirmation to the lead).
-5. Save the script (Ctrl/Cmd + S).
+The contact/opt-out/diagnostic forms submit **directly from the browser** to
+`https://api.web3forms.com/submit` (Web3Forms' free plan requires client-side
+submission). Web3Forms then emails the lead to the address you configure on its
+dashboard.
 
----
+The Web3Forms access key is **public** (safe in the browser) — spam protection
+comes from Web3Forms' honeypot and its domain allowlist, not key secrecy.
 
-## Part C — Authorize & Deploy the Script
-
-1. Click **Run** → run `doGet` once. Google will ask you to review permissions.
-2. Authorize the script with your Google account (allow "See, edit, create, and
-   delete your spreadsheets" and "Send email on your behalf"). You may see a
-   warning because it is an unverified app; click "Advanced" → "Go to (project)".
-3. Once authorized, click **Deploy → New deployment**.
-4. Click the gear icon and choose **Web app**.
-5. Set:
-   - **Description:** `RDX lead handler`
-   - **Execute as:** `Me` (important)
-   - **Who has access:** `Anyone`
-6. Click **Deploy**, then **Authorize access** again if prompted.
-7. Copy the **Web app URL** (looks like
-   `https://script.google.com/macros/s/XXXX/exec`). **Save this URL.**
-
-> The script answers as JSON. A `GET` (open the URL in a browser) returns
-> `{"ok":true,"message":"RDX lead endpoint"}` — a good smoke test that it works.
+There is **no** database and **no** Supabase dependency. If Web3Forms is not yet
+configured, the form shows a friendly error with a `mailto:` fallback so no lead
+is silently lost.
 
 ---
 
-## Part D — Set environment variables
+## Part A — Create a Web3Forms access key
+
+1. Go to [web3forms.com](https://web3forms.com) and create a free account.
+2. Create a new form (any name, e.g. "RDX Lead Form").
+3. In the form's settings, set the **recipient email** to the address where you
+   want leads to arrive (e.g. `info@rdxrevenue.agency`).
+4. Copy the **Access Key** (looks like a long random string).
+
+> The access key maps to a single recipient email. If you later want leads to go
+> to a different address, change it in the Web3Forms dashboard — no code change
+> needed.
+
+---
+
+## Part B — Set the environment variable
 
 ### Local development (`.env.local`, already git-ignored)
 
 ```
-APPS_SCRIPT_URL=https://script.google.com/macros/s/XXXX/exec
-APPS_SCRIPT_TOKEN=YOUR_SHARED_TOKEN
+NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_access_key_here
 ```
 
 ### Production (Vercel)
 
 1. Vercel → your project → **Settings → Environment Variables**.
-2. Add:
-   - `APPS_SCRIPT_URL` = the Web app URL.
-   - `APPS_SCRIPT_TOKEN` = the same `SHARED_TOKEN` as in `Code.gs`.
-3. Redeploy the project (environment variables require a new deployment to take effect).
+2. Add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` = your access key.
+3. Redeploy the project (environment variables require a new deployment to take
+   effect).
+
+> Because this is a `NEXT_PUBLIC_*` variable, it is inlined at build time. If you
+> change it, you must redeploy for the new value to take effect.
 
 ---
 
-## Part E — Updating / redeploying the script later
+## Part C — Domain / email configuration
 
-- If you edit `Code.gs`, click **Deploy → Manage deployments**, find your Web
-  app, click the pencil (edit) icon → **Version: New version** → **Deploy**.
-- The **Web app URL stays the same**, so you do not need to change
-  `APPS_SCRIPT_URL`.
+The domain and role-based emails live in `lib/siteConfig.ts`:
+
+- Default inbox: `info@rdxrevenue.agency`
+- All role emails are defined under `siteConfig.emails`.
+
+If you change the domain, update `NEXT_PUBLIC_SITE_URL` (or the fallback in
+`lib/siteConfig.ts`) to match.
 
 ---
 
-## Part F — How to test
+## Part D — How to test
 
-### Local test
 1. `npm run dev`, open `/contact`.
-2. Submit the form with a valid name + email + a selected package.
-3. Expect: a success message; check your inbox for the lead email; check the
-   Google Sheet for a new row.
-
-### Production test
-Same steps on the deployed URL, then check inbox + sheet.
+2. Submit the form with valid name + email + a selected package.
+3. Expect: success message, and the lead email appears in your Web3Forms
+   recipient inbox.
 
 ### Test checklist
-- [ ] Valid submission → success + email + sheet row.
-- [ ] Invalid email → validation error (no submit).
+
+- [ ] Valid submission → success message + email received.
+- [ ] Invalid email → inline validation error (no submit).
 - [ ] Empty required field (name/email) → browser blocks submission.
 - [ ] Honeypot filled → silently ignored (no lead created).
 - [ ] Consent unchecked → browser blocks submission.
-- [ ] Offline / blocked network → error message + "Email us directly" mailto link.
-- [ ] Duplicate email within a few minutes → duplicate/rate message.
-- [ ] Very long message → truncated to 2000 chars (no error).
-- [ ] Special characters / emoji / Urdu text → stored correctly.
-- [ ] Cell starting with `=`, `+`, `-`, `@` → prefixed with apostrophe (no formula execution).
-
----
-
-## Notes / Risks
-
-- **Apps Script email quota:** a free Google account has daily email limits
-  (typically ~100 recipients/day for consumers). If you expect high volumes,
-  consider a Google Workspace account.
-- **Token in static hosting:** the shared token is added by the server-side
-  `/api/leads` route, so it is NOT exposed in the browser when the site runs on
-  Vercel (which supports API routes). This is a real server-side secret.
-- **Supabase:** still kept as a non-blocking secondary store. If your Supabase
-  project is paused or misconfigured, submissions still reach you via Apps
-  Script email + Sheet. You may restore/remove Supabase independently.
+- [ ] Offline / blocked network → error state + "Email us directly" mailto link.
+- [ ] Duplicate / rapid resubmit → 30s client-side rate-limit message.
+- [ ] Special characters / emoji / Urdu text → delivered correctly.

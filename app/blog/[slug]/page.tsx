@@ -216,41 +216,43 @@ export default async function BlogPostPage({ params }: PageProps) {
           })}
         </div>
 
-        {/* Embedded YouTube Reference & Video Guidance */}
-        {post.youtubeVideoId && (
+        {/* Practical Implementation Blueprint */}
+        {post.keyTakeaways && post.keyTakeaways.length > 0 && (
           <div className="mt-12 rounded-2xl border border-border-light bg-surface-light p-6 shadow-sm dark:border-border-dark dark:bg-surface-dark sm:p-8">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600 text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
                   <PlayCircle className="h-4 w-4" />
                 </div>
                 <div>
                   <h3 className="font-display text-base font-bold text-foreground">
-                    Video Masterclass &amp; Practical Demonstration
+                    Practical Implementation Checklist
                   </h3>
                   <p className="text-xs text-foreground/60">
-                    {post.youtubeTitle || "Step-by-step video walkthrough & tutorial"}
+                    {post.youtubeTitle || "Step-by-step operational execution summary"}
                   </p>
                 </div>
               </div>
               <span className="hidden sm:inline-block rounded-full border border-border-light bg-background px-3 py-1 text-xs font-semibold text-foreground/70 dark:border-border-dark">
-                YouTube Reference
+                RDX Field Guide
               </span>
             </div>
 
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border-light bg-black shadow-inner dark:border-border-dark">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${post.youtubeVideoId}`}
-                title={post.youtubeTitle || "Video guide"}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full"
-                loading="lazy"
-              />
+            <div className="grid gap-3 sm:grid-cols-3">
+              {post.keyTakeaways.map((step, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-border-light bg-background p-4 dark:border-border-dark"
+                >
+                  <span className="font-mono text-xs font-bold text-accent">
+                    STEP 0{idx + 1}
+                  </span>
+                  <p className="mt-1.5 text-xs leading-relaxed text-foreground/80">
+                    {step}
+                  </p>
+                </div>
+              ))}
             </div>
-            <p className="mt-3 text-xs text-foreground/60 italic">
-              Watch this comprehensive industry session to see tactical workflows in action alongside the methodology outlined above.
-            </p>
           </div>
         )}
 

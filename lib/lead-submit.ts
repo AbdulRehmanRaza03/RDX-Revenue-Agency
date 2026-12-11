@@ -1,12 +1,13 @@
 "use client";
 
 /**
- * Shared lead submission utility.
+ * Shared lead submission utility — submits directly to Web3Forms (free plan,
+ * client-side only). Web3Forms access keys are intentionally public; spam
+ * protection comes from Web3Forms' honeypot ("botcheck") and its domain
+ * allowlist, not key secrecy.
  *
- * The browser submits to OUR server endpoint (/api/leads), which adds the
- * shared secret token and forwards to Google Apps Script. This keeps the token
- * out of the browser. Includes timeout, localStorage retry, and a mailto
- * fallback so a lead is never lost.
+ * Includes a timeout, localStorage retry, and a mailto fallback so a lead is
+ * never lost.
  */
 
 export interface LeadSubmitPayload {
@@ -33,30 +34,61 @@ const RETRY_KEY = "rdx_failed_lead";
 export async function submitLead(
   payload: LeadSubmitPayload
 ): Promise<LeadSubmitResult> {
+  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
+
+  if (!accessKey) {
+    return {
+      ok: false,
+      status: "error",
+      message:
+        "Lead capture is not configured yet. Please email us directly at info@rdxrevenue.agency.",
+    };
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
 
   try {
-    const res = await fetch("/api/leads", {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: `[RDX Lead] ${payload.full_name} — ${payload.selected_offer || "General Inquiry"}`,
+        from_name: "RDX Revenue Agency Website",
+        name: payload.full_name,
+        email: payload.work_email,
+        company: payload.company_name || "Not provided",
+        role: payload.role || "Not provided",
+        selected_offer: payload.selected_offer || "General Inquiry",
+        source_page: payload.source_page || "",
+        message: payload.message || "No additional message provided.",
+        botcheck: payload.website || "",
+      }),
       signal: controller.signal,
     });
 
     clearTimeout(timer);
 
-    if (!res.ok) {
-      const body = await res.json().catch(() => null);
-      return {
-        ok: false,
-        status: "error",
-        message: body?.message ?? "Something went wrong. Please try again.",
-      };
+    const data = (await res.json().catch(() => null)) as {
+      success?: boolean;
+      message?: string;
+    } | null;
+
+    if (res.ok && data?.success === true) {
+      return { ok: true, status: "ok" };
     }
 
-    await res.json().catch(() => null);
-    return { ok: true, status: "ok" };
+    return {
+      ok: false,
+      status: "error",
+      message:
+        data?.message ??
+        "We could not deliver your message automatically. Please email us directly.",
+    };
   } catch (err) {
     clearTimeout(timer);
     const timedOut = err instanceof DOMException && err.name === "AbortError";
@@ -93,7 +125,7 @@ export function popFailedLead(): LeadSubmitPayload | null {
 
 /** Build a mailto: fallback link with the visitor's typed data prefilled. */
 export function buildMailtoFallback(payload: LeadSubmitPayload): string {
-  const recipient = "rdxrevenueagency@gmail.com";
+  const recipient = "info@rdxrevenue.agency";
   const subject = `New inquiry (${payload.selected_offer || "General"}) — ${
     payload.company_name || "No company"
   }`;

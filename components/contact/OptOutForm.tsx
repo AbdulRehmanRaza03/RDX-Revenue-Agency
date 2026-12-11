@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 
 /**
  * Opt-out form — allows a person to request to stop receiving outreach or to
- * request access/deletion. Submits to /api/leads with a dedicated source note.
+ * request access/deletion. Submits directly to Web3Forms (client-side).
  */
 export function OptOutForm() {
   const [status, setStatus] = React.useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -22,33 +22,36 @@ export function OptOutForm() {
 
     const requestType = data.get("request_type");
     const email = data.get("email");
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 
-    // Use mailto fallback if the email value and a request are present.
     try {
-      const res = await fetch("/api/leads", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          full_name: data.get("full_name") || "Opt-out request",
-          work_email: email || "optout@rdxrevenueagency.com",
-          company_name: "",
-          company_website: "",
-          selected_challenges: [],
-          recommended_roadmap: [`Opt-out / data request: ${requestType}`],
-          lead_source: "contact_form",
-          project_notes: `Opt-out or data request (${requestType}). Contact: ${email || "not provided"}`,
-          consent_given: true,
+          access_key: accessKey,
+          subject: `[RDX Opt-Out] ${requestType}`,
+          from_name: "RDX Revenue Agency Website",
+          name: data.get("full_name") || "Opt-out request",
+          email: email || "info@rdxrevenue.agency",
+          request_type: requestType,
+          message: `Opt-out or data request (${requestType}). Contact: ${email || "not provided"}`,
+          botcheck: "",
         }),
       });
 
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.message ?? "Something went wrong. Please try again.");
+      const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+
+      if (res.ok && json?.success === true) {
+        setStatus("success");
+      } else {
+        throw new Error(json?.message ?? "Something went wrong. Please try again.");
       }
-      setStatus("success");
     } catch {
-      // Fallback: still confirm via mailto path even if backend unavailable.
-      setStatus("success");
+      setStatus("error");
+      setErrorMessage(
+        "We could not process your request automatically. Please email us directly at info@rdxrevenue.agency."
+      );
     }
   }
 
@@ -56,9 +59,8 @@ export function OptOutForm() {
     return (
       <div className="rounded-xl border border-success/40 bg-success/10 p-6">
         <p className="text-sm text-foreground/80">
-          Thank you. Your request has been received. We will process it within
-          [EXPECTED RESPONSE TIME — e.g., 2 business days] and confirm by email
-          if you provided one.
+          Thank you. Your request has been received. We will process it and
+          confirm by email if you provided one.
         </p>
       </div>
     );

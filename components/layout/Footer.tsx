@@ -184,7 +184,9 @@ export function Footer() {
               © {siteConfig.copyrightYear} {siteConfig.brandName}. All rights reserved.
             </p>
             <span className="hidden sm:inline">·</span>
-            <p>{siteConfig.contactEmail}</p>
+            <a href={`mailto:${siteConfig.emails.hello}`} className="transition-colors hover:text-accent">
+              {siteConfig.emails.hello}
+            </a>
           </div>
           <div className="flex items-center gap-4 text-[11px]">
             <Link href="/privacy-policy" className="hover:text-foreground transition-colors">

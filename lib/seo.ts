@@ -15,9 +15,9 @@ export const baseUrl = siteUrl;
  * 1200x630 `public/og-image.png` for optimal social sharing.
  */
 export const defaultOgImage = {
-  url: `${siteUrl}/logo.jpeg`,
-  width: 1284,
-  height: 849,
+  url: `${siteUrl}/og-image.jpg`,
+  width: 1200,
+  height: 675,
   alt: siteConfig.tagline,
 };
 

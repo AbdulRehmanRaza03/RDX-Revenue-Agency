@@ -12,9 +12,9 @@
 export const legalConfig = {
   entityName: "RDX Revenue Agency",
   entityFullForm: "Revenue Data eXecution",
-  contactEmail: "rdxrevenueagency@gmail.com",
-  // Production website URL. The owner should confirm this matches the live domain.
-  websiteUrl: "https://rdx-revenue-agencyy.vercel.app/",
+  contactEmail: "info@rdxrevenue.agency",
+  // Production website URL.
+  websiteUrl: "https://rdxrevenue.agency/",
   // Provided by the owner.
   registeredAddress: "Lahore, Awan Town, Pakistan",
   governingLaw: "[GOVERNING LAW AND JURISDICTION]",
@@ -34,10 +34,10 @@ export const legalConfig = {
 
 /** Tools actually used (confirmed from the codebase). */
 export const legalTools = {
-  // The codebase uses @supabase/supabase-js for lead storage and Resend for
-  // email notification. No analytics, advertising, or tracking scripts exist.
-  storage: "a hosted database and storage provider (Supabase-like)",
-  email: "an email delivery and notification provider (Resend-like)",
+  // Leads are delivered by email via Web3Forms; no analytics, advertising, or
+  // tracking scripts exist, and there is no server-side database integration.
+  storage: "an email lead-delivery service (Web3Forms)",
+  email: "an email delivery and notification provider (Web3Forms)",
   analytics: null, // No website analytics cookies/trackers are used.
   crm: null, // No separate CRM integration is present in the codebase.
 } as const;

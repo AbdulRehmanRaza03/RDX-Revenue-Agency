@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
+import { SampleDeliverable } from "@/components/home/SampleDeliverable";
 import { Pipeline } from "@/components/home/Pipeline";
 import { Metrics } from "@/components/home/Metrics";
 import { Differentiation } from "@/components/home/Differentiation";
@@ -32,6 +33,7 @@ export default function Home() {
       <Hero />
       <IndustryTicker />
       <ServicesOverview />
+      <SampleDeliverable />
       <Pipeline />
       <Metrics />
       <Differentiation />

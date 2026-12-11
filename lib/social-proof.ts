@@ -129,20 +129,6 @@ export const teamMembers: TeamMember[] = [
     photoUrl: null,
   },
   {
-    name: "Alia Amir",
-    role: "Cold Email Copywriting & Messaging Strategist",
-    department: "Messaging & Conversion",
-    bio: "Crafts concise, research-backed cold email sequences and variations tailored to executive pain points.",
-    initials: "AA",
-    expertise: "B2B Copywriting & Sequence Design",
-    responsibilities: [
-      "Personalized first-line hooks & messaging angles",
-      "Multi-touch follow-up sequence writing",
-      "Subject line & CTA optimization",
-    ],
-    photoUrl: null,
-  },
-  {
     name: "Ayesha Sikandar",
     role: "Campaign Operations & Sequence Manager",
     department: "Campaign Execution",

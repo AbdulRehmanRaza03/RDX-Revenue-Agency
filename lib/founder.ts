@@ -38,7 +38,7 @@ export const founder = {
     "At RDX Revenue Agency, Abdul focuses on business strategy, agency development, prospect research, B2B market positioning, team coordination and technology-supported lead generation workflows.",
   ],
 
-  email: "rdxrevenueagency@gmail.com",
+  email: "info@rdxrevenue.agency",
 
   social: {
     linkedin: "https://linkedin.com/in/rdx-revenue-agency-b4a27a444/",
@@ -178,7 +178,7 @@ export const skills = {
   "Programming Languages": ["Python", "JavaScript", "C++", "SQL"],
   "Backend Development": ["FastAPI", "Flask", "Django", "REST APIs", "SQLAlchemy"],
   "Frontend Development": ["React", "Next.js", "HTML", "CSS", "Streamlit"],
-  Databases: ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "Redis"],
+  Databases: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
   "AI & Machine Learning": [
     "OpenAI API",
     "DeepSeek API",
@@ -188,7 +188,7 @@ export const skills = {
   ],
   "Automation & APIs": ["Celery", "OAuth", "Gmail API", "Pinterest API", "Cron Jobs"],
   "Developer Tools": ["Git", "GitHub", "VS Code", "GitHub Copilot", "Zed"],
-  "Cloud & Deployment": ["Vercel", "Render", "Railway", "Supabase", "GitHub Pages"],
+  "Cloud & Deployment": ["Vercel", "Render", "Railway", "GitHub Pages"],
   "Business Tools": ["Apollo", "Instantly", "Smartlead", "Lemlist", "Namecheap"],
 };
 
