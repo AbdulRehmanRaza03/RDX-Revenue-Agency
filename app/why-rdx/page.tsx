@@ -7,9 +7,9 @@ import { CtaButtons } from "@/components/ui/cta-buttons";
 import { Check, X } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Why RDX Revenue Agency — Transparent B2B Outbound",
+  title: "Why Choose RDX for B2B Lead Generation | RDX Revenue Agency",
   description:
-    "Why choose RDX Revenue Agency for B2B lead generation. Research-first outreach, decision-maker precision, and honest reporting.",
+    "Why choose RDX Revenue Agency for B2B lead generation: research-first outreach, decision-maker precision, and honest reporting.",
   alternates: { canonical: "/why-rdx" },
 };
 

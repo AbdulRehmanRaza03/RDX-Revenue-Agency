@@ -4,9 +4,9 @@ import { CtaButtons } from "@/components/ui/cta-buttons";
 import { InteractiveProcess } from "@/components/home/InteractiveProcess";
 
 export const metadata: Metadata = {
-  title: "Our Process — How We Work",
+  title: "Our B2B Lead Generation Process | RDX Revenue Agency",
   description:
-    "RDX Revenue Agency's B2B lead generation process: Research, Verify, Personalize, and Monitor & Report. A disciplined, honest outbound motion.",
+    "How RDX Revenue Agency generates B2B leads: research, verify, personalize, and monitor & report. A disciplined, honest outbound process.",
   alternates: { canonical: "/process" },
 };
 

@@ -5,9 +5,9 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Book a Strategy Session & Contact",
+  title: "Book a Free B2B Lead Gen Strategy Call | RDX Revenue Agency",
   description:
-    "Schedule a free 30-minute outbound strategy call with RDX Revenue Agency. Review your ICP, deliverability, and lead-generation roadmap.",
+    "Book a free 30-minute B2B lead generation strategy call. Review your ICP, email deliverability, and outbound roadmap with our team.",
   alternates: { canonical: "/contact" },
 };
 

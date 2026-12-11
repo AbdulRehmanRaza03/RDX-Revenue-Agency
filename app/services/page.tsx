@@ -19,17 +19,9 @@ import { siteConfig } from "@/lib/siteConfig";
 import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "B2B Outbound Lead Generation & Prospect Research Services",
+  title: "B2B Lead Generation & Prospect Research Services | RDX Revenue Agency",
   description:
-    "Engineered B2B outbound pipeline services: ICP market research, verified prospect data, decision-maker mapping, personalized cold email campaigns, and real-time deliverability reporting.",
-  keywords: [
-    "B2B lead generation services",
-    "cold email agency",
-    "prospect research service",
-    "email verification service",
-    "outbound sales pipeline",
-    "ICP research agency",
-  ],
+    "B2B lead generation and prospect research services: ICP targeting, verified prospect data, decision-maker mapping, personalized cold email, and appointment setting.",
   alternates: { canonical: "/services" },
 };
 
@@ -102,8 +94,8 @@ export default function ServicesPage() {
               <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/15 bg-primary-dark/80 p-4 backdrop-blur-md text-white">
                 <div className="flex items-center justify-between text-xs font-semibold">
-                  <span>Engineered Delivery Standard</span>
-                  <span className="text-emerald-400">● Always-on monitoring</span>
+                  <span>How we deliver</span>
+                  <span className="text-emerald-400">● Email &amp; reply tracking</span>
                 </div>
                 <p className="mt-1 text-xs text-white/70">
                   Real-time SPF, DKIM, and DMARC monitoring across all secondary sending inboxes.
@@ -120,7 +112,8 @@ export default function ServicesPage() {
               Our 6-Stage Outbound Capabilities
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-foreground/65 sm:text-base">
-              Each service functions as an independent sprint or as part of a seamless, end-to-end outbound acquisition engine.
+              Each service works on its own, or as part of a full lead-generation
+              process from research to booked meetings.
             </p>
           </div>
 
@@ -228,7 +221,10 @@ export default function ServicesPage() {
             </h2>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-foreground/75 sm:text-sm">
-            To ensure exceptional execution quality, we focus strictly on high-intent B2B cold email and prospect research. Paid social ads, broad SEO link building, consumer B2C marketing, and complex CRM migration projects are outside our service scope. We do what we do with world-class discipline.
+            We focus on B2B cold email and prospect research. Paid social ads,
+            SEO link building, B2C marketing, and CRM migration projects are
+            outside our scope — we&apos;d rather do one thing well than several
+            things poorly.
           </p>
         </div>
 

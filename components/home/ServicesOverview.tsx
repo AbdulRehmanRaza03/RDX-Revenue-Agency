@@ -26,15 +26,15 @@ export function ServicesOverview() {
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <Reveal>
             <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-              Core B2B Execution Capabilities
+              What we actually do
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Engineered outbound pipeline systems
+              Outbound lead generation, done carefully
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-foreground/75">
-              We replace generic spam blasts with high-conviction prospect
-              intelligence, verified contact infrastructure, and disciplined
-              executive-to-executive messaging.
+              We research your market, find the people who can buy, verify
+              their contact details, and send personalized emails that start
+              real conversations — then report the results honestly.
             </p>
             <div className="mt-6 flex items-center gap-4">
               <Link

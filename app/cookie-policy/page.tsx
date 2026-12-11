@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "How RDX Revenue Agency uses cookies, local storage, and similar technologies. No first-party analytics or advertising cookies are currently used.",
   alternates: { canonical: "/cookie-policy" },
+  robots: { index: false, follow: true },
 };
 
 export default function CookiePolicyPage() {

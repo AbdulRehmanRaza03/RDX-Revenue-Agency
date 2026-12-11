@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "Terms and conditions for RDX Revenue Agency's B2B lead generation, prospect research, email and LinkedIn outreach, and appointment-setting services.",
   alternates: { canonical: "/terms-and-conditions" },
+  robots: { index: false, follow: true },
 };
 
 export default function TermsAndConditionsPage() {

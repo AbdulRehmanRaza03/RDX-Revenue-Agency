@@ -18,9 +18,9 @@ import { images } from "@/lib/images";
 import { founder } from "@/lib/founder";
 
 export const metadata: Metadata = {
-  title: "About Our Outbound Infrastructure & Team",
+  title: "About RDX Revenue Agency — B2B Lead Gen Agency",
   description:
-    "An honest look inside RDX Revenue Agency: our disciplined engineering methodology, technical deliverability standards, core leadership, and outbound philosophy.",
+    "A research-first B2B lead generation agency for SaaS and IT. Meet our team, methodology, and the outbound infrastructure behind every campaign.",
   alternates: { canonical: "/about" },
 };
 
@@ -90,11 +90,11 @@ export default function AboutPage() {
           </div>
 
           <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-            We Replace Outbound Guesswork with Engineered Predictability
+            We replace outbound guesswork with a clear, repeatable process
           </h1>
 
           <p className="mt-5 text-base leading-relaxed text-foreground/75 sm:text-lg">
-            {siteConfig.brandName} ({siteConfig.brandFullForm}) is a specialized B2B cold email lead generation agency. We help technology firms and high-value service providers generate qualified sales pipeline through disciplined research, verified prospect data, and rigorous deliverability infrastructure.
+            {siteConfig.brandName} is a B2B lead generation agency for SaaS and IT companies. We research your market, find the right decision-makers, verify their contact details, and run personalized cold email and LinkedIn outreach that books meetings.
           </p>
         </div>
 
@@ -178,13 +178,13 @@ export default function AboutPage() {
         <div className="mt-20 rounded-3xl border border-border-light bg-surface-light p-8 dark:border-border-dark dark:bg-surface-dark sm:p-12">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-wider text-accent">
-              Execution Architecture
+              How we deliver
             </span>
             <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
-              How We Build &amp; Deploy Outbound Engines
+              Our four-step process
             </h2>
             <p className="mt-2 text-sm text-foreground/65">
-              A 4-phase systematic rollout engineered for repeatability and longevity.
+              A simple, repeatable process we follow for every engagement.
             </p>
           </div>
 
@@ -229,11 +229,11 @@ export default function AboutPage() {
             <ul className="mt-4 space-y-2.5 text-xs text-foreground/75">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>CAN-SPAM &amp; GDPR Adherence:</strong> Explicit business context, verified corporate emails only, physical address, and instant opt-out functionality.</span>
+                <span><strong>Compliance-aware outreach:</strong> Business context, verified corporate emails, a physical address, and a clear opt-out.</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>Secondary Domain Isolation:</strong> Zero outbound emails are ever sent through your primary corporate domain.</span>
+                <span><strong>Separate sending domains:</strong> We don&apos;t send cold email from your main company domain.</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />

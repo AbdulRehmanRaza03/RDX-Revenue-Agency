@@ -36,15 +36,16 @@ export function Pipeline() {
           <Reveal>
             <div className="max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                Systematic Execution Architecture
+                How we work
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                How we turn verified data into booked meetings
+                How we turn a researched list into booked meetings
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-foreground/75">
-                Outbound fails when companies rush into email blasts without
-                infrastructure. Our 4-stage protocol guarantees inbox placement,
-                high relevance, and qualified executive handoffs.
+                Outbound fails when companies blast email before doing the
+                groundwork. We work in four steps — research, verify,
+                personalize, and report — so every message reaches the right
+                person and every reply gets handled.
               </p>
             </div>
           </Reveal>

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "Read genuine reviews from B2B SaaS, IT services, and software development founders who partner with RDX Revenue Agency.",
   alternates: { canonical: "/testimonials" },
+  robots: { index: false, follow: true },
 };
 
 export default function TestimonialsPage() {

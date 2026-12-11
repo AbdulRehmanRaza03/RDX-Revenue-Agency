@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ServicePage } from "@/components/seo/ServicePage";
 
 export const metadata: Metadata = {
-  title: "Personalized Cold Email Outreach Services",
+  title: "Cold Email Outreach Agency for B2B SaaS | RDX Revenue Agency",
   description:
-    "Personalized cold email outreach built on real research — compliant campaigns that earn replies instead of bounces. B2B cold email services.",
+    "Personalized, high-deliverability cold email outreach for B2B SaaS. Verified lists, compliant messaging, and sequences that book qualified meetings.",
   alternates: { canonical: "/services/cold-email-outreach" },
 };
 

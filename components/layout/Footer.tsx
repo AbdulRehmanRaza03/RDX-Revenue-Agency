@@ -25,7 +25,8 @@ export function Footer() {
           </Link>
 
           <p className="mt-4 max-w-sm text-xs leading-relaxed text-foreground/75 sm:text-sm">
-            {siteConfig.brandFullForm} — {siteConfig.tagline} Engineered B2B outbound pipeline, prospect research, and verified cold email systems for modern tech companies and service providers.
+            {siteConfig.tagline} We research, verify, and reach out to the right
+            prospects so B2B SaaS and IT companies get more qualified meetings.
           </p>
 
           {/* Trust note */}
@@ -139,7 +140,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/testimonials" className="text-xs font-semibold text-accent transition-colors hover:underline">
-                Client Testimonials ★★★★★
+                Client Testimonials
               </Link>
             </li>
             <li>

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "How RDX Revenue Agency collects, uses, stores, and protects personal information — for website visitors, clients, and B2B prospects reached through outreach.",
   alternates: { canonical: "/privacy-policy" },
+  robots: { index: false, follow: true },
 };
 
 export default function PrivacyPolicyPage() {

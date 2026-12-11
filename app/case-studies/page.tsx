@@ -7,10 +7,11 @@ import { Reveal } from "@/components/ui/reveal";
 import { CtaButtons } from "@/components/ui/cta-buttons";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Outbound Results",
+  title: "B2B Lead Generation Case Studies & Results | RDX Revenue Agency",
   description:
-    "See how RDX Revenue Agency helps B2B SaaS, IT services, and technology companies build structured lead generation processes with research-backed outreach.",
+    "See how RDX Revenue Agency helps B2B SaaS, IT, and technology companies build structured lead generation with research-backed outreach.",
   alternates: { canonical: "/case-studies" },
+  robots: { index: false, follow: true },
 };
 
 export default function CaseStudiesPage() {

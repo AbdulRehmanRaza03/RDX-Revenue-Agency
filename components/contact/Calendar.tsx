@@ -42,7 +42,7 @@ export function Calendar() {
               </span>
             </div>
             <p className="text-xs text-foreground/65">
-              Direct 1-on-1 Outbound Architecture Session · 20 Min
+              Direct 1-on-1 strategy call · 20 minutes
             </p>
           </div>
         </div>

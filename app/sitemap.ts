@@ -20,10 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/lead-database-building", priority: 0.8 },
     { path: "/services/cold-email-outreach", priority: 0.8 },
     { path: "/services/monitoring-reporting", priority: 0.8 },
+    { path: "/services/appointment-setting", priority: 0.8 },
+    { path: "/services/sdr-outsourcing", priority: 0.8 },
     { path: "/pricing", priority: 0.8 },
-    { path: "/testimonials", priority: 0.8 },
+    { path: "/usa", priority: 0.8 },
+    { path: "/uk", priority: 0.8 },
     { path: "/team", priority: 0.6 },
-    { path: "/case-studies", priority: 0.8 },
     { path: "/why-rdx", priority: 0.6 },
     { path: "/industries", priority: 0.7 },
     { path: "/process", priority: 0.6 },
@@ -32,11 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog", priority: 0.8 },
     { path: "/contact", priority: 0.8 },
     { path: "/growth-audit", priority: 0.9 },
-    { path: "/terms-and-conditions", priority: 0.3 },
-    { path: "/privacy-policy", priority: 0.3 },
-    { path: "/cookie-policy", priority: 0.2 },
-    { path: "/acceptable-use-and-anti-spam", priority: 0.2 },
-    { path: "/opt-out", priority: 0.3 },
+    // Legal pages are noindex (kept accessible but not in the sitemap).
+    // /case-studies and /testimonials are noindex until real, approved data exists.
   ];
 
   const staticEntries = staticRoutes.map((route) => ({

@@ -25,39 +25,36 @@ export const defaultOgImage = {
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteConfig.brandName} — ${siteConfig.tagline}`,
-    template: `%s — ${siteConfig.brandName}`,
+    default: "B2B Lead Generation & Cold Email Agency for SaaS & IT | RDX Revenue Agency",
+    template: `%s | ${siteConfig.brandName}`,
   },
   description:
-    "B2B cold email lead generation and outbound agency. ICP research, verified contact data, personalized outreach, and honest reporting.",
-  keywords: [
-    "B2B lead generation",
-    "cold email outreach",
-    "outbound sales",
-    "ICP research",
-    "email verification",
-    "B2B SaaS",
-  ],
+    "B2B lead generation & cold email agency for SaaS and IT. Research-led ICP targeting, verified prospect data, and appointment setting. Book your free strategy call.",
   authors: [{ name: siteConfig.brandName }],
   creator: siteConfig.brandName,
   alternates: {
     canonical: "/",
+    languages: {
+      "en-US": `${siteUrl}/`,
+      "en-GB": `${siteUrl}/`,
+      "x-default": `${siteUrl}/`,
+    },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
     siteName: siteConfig.brandName,
-    title: `${siteConfig.brandName} — ${siteConfig.tagline}`,
+    title: "B2B Lead Generation & Cold Email Agency for SaaS & IT",
     description:
-      "B2B cold email lead generation and outbound agency built on research, verified data, and honest reporting.",
+      "Research-led B2B lead generation and cold email outreach for SaaS and IT companies. Verified prospect data, personalized campaigns, and appointment setting.",
     images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.brandName} — ${siteConfig.tagline}`,
+    title: "B2B Lead Generation & Cold Email Agency for SaaS & IT",
     description:
-      "B2B cold email lead generation and outbound agency built on research, verified data, and honest reporting.",
+      "Research-led B2B lead generation and cold email outreach for SaaS and IT companies. Verified prospect data, personalized campaigns, and appointment setting.",
     images: [defaultOgImage],
   },
   robots: {
@@ -71,8 +68,11 @@ export const defaultMetadata: Metadata = {
     },
   },
   icons: {
-    icon: "/logo.jpeg",
-    apple: "/logo.jpeg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "32x32" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
 };
 
@@ -84,10 +84,17 @@ export const organizationJsonLd = {
   name: siteConfig.brandName,
   alternateName: siteConfig.brandFullForm,
   url: siteUrl,
+  logo: `${siteUrl}/icon.png`,
   slogan: siteConfig.tagline,
   description:
     "B2B lead generation and prospect research agency offering ICP research, decision-maker identification, verified contact data, personalized cold email outreach, and honest reporting.",
-  email: siteConfig.contactEmail,
+  email: siteConfig.emails.info,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: siteConfig.emails.sales,
+    areaServed: ["US", "GB"],
+  },
   founder: {
     "@type": "Person",
     name: "Abdul Rehman Raza",
@@ -104,13 +111,18 @@ export const organizationJsonLd = {
 export const professionalServiceJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": `${siteUrl}/#professionalservice`,
   name: siteConfig.brandName,
   url: siteUrl,
+  logo: `${siteUrl}/icon.png`,
   description:
     "B2B lead generation and cold email outreach agency. ICP research, decision-maker identification, verified contact data, personalized campaigns, and honest reporting.",
-  areaServed: siteConfig.targetMarkets,
+  areaServed: [
+    { "@type": "Country", name: "United States" },
+    { "@type": "Country", name: "United Kingdom" },
+  ],
   priceRange: "$$",
-  email: siteConfig.contactEmail,
+  email: siteConfig.emails.info,
   sameAs: [
     siteConfig.social.linkedin,
     siteConfig.social.twitter,

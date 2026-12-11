@@ -20,9 +20,9 @@ import {
 import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
-  title: "Pricing — Transparent B2B Lead Generation & Appointment Setting",
+  title: "B2B Lead Generation Pricing — 30-Day Pilot from $500 | RDX Revenue Agency",
   description:
-    "Transparent USD pricing for B2B lead generation and appointment setting: $500 30-Day Pilot (paid engagement), $900/month Growth Package, $1,500/month Scale Package, plus Commission and Agency Partnerships.",
+    "Transparent B2B lead generation pricing: $500 30-day pilot, $900/month Growth, $1,500/month Scale, plus commission and agency partnerships. No hidden terms.",
   alternates: { canonical: "/pricing" },
 };
 

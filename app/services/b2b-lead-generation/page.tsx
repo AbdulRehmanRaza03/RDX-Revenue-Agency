@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ServicePage } from "@/components/seo/ServicePage";
 
 export const metadata: Metadata = {
-  title: "B2B Lead Generation Services",
+  title: "B2B Lead Generation Services for SaaS & IT | RDX Revenue Agency",
   description:
-    "Structured B2B lead generation services — ICP research, target account mapping, and qualified outreach. Turn data into revenue with a disciplined, honest process.",
+    "Research-led B2B lead generation for SaaS and IT companies. ICP definition, target account mapping, verified decision-maker data, and qualified outreach.",
   alternates: { canonical: "/services/b2b-lead-generation" },
 };
 

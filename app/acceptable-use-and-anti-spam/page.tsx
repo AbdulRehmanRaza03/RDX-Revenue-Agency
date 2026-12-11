@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "RDX Revenue Agency's outreach standards: truthful, identifiable, opt-out-friendly B2B cold email that complies with anti-spam law.",
   alternates: { canonical: "/acceptable-use-and-anti-spam" },
+  robots: { index: false, follow: true },
 };
 
 export default function AcceptableUsePage() {

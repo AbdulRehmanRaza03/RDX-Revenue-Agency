@@ -11,7 +11,7 @@
 
 export const legalConfig = {
   entityName: "RDX Revenue Agency",
-  entityFullForm: "Revenue Data eXecution",
+  entityFullForm: "Revenue Data eXecution",  // legal/registered name expansion (unchanged — do not alter without owner confirmation)
   contactEmail: "info@rdxrevenue.agency",
   // Production website URL.
   websiteUrl: "https://rdxrevenue.agency/",

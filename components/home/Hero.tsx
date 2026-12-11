@@ -45,8 +45,12 @@ export function Hero() {
           </span>
 
           <h1 className="mt-6 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-            {siteConfig.tagline}
+            B2B Lead Generation for SaaS &amp; IT Companies
           </h1>
+
+          <p className="mt-3 text-sm font-medium uppercase tracking-wide text-accent">
+            {siteConfig.tagline}
+          </p>
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-200">
             We help B2B SaaS and technology companies build a predictable outbound pipeline with research-backed prospect lists, personalized cold email outreach, and transparent reporting.
@@ -114,7 +118,7 @@ export function Hero() {
           <div className="relative">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-display text-sm font-semibold text-white">
-                Outbound Performance Architecture
+                How a campaign moves from list to meeting
               </h2>
               <span className="rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-accent">
                 VERIFIED WORKFLOW
@@ -126,7 +130,7 @@ export function Hero() {
                 {
                   icon: Target,
                   label: "ICP & Target Accounts",
-                  value: "Bespoke account mapping & committee ID",
+                  value: "Define your ideal profile and target list",
                 },
                 {
                   icon: MailCheck,
@@ -158,7 +162,7 @@ export function Hero() {
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-zinc-400">
-              Every campaign is executed with isolated sending infrastructure and human verification to protect client domain reputation.
+              We send from separate domains and verify every address by hand, so your main domain and reputation stay clean.
             </p>
           </div>
         </div>

@@ -7,9 +7,9 @@ import { Reveal } from "@/components/ui/reveal";
 import { CtaButtons } from "@/components/ui/cta-buttons";
 
 export const metadata: Metadata = {
-  title: "Industries We Serve",
+  title: "B2B Lead Generation by Industry — SaaS, IT & Tech | RDX Revenue Agency",
   description:
-    "B2B lead generation for SaaS, IT services, software development, technology, and B2B service providers. Tailored prospect research and personalized outreach.",
+    "B2B lead generation for SaaS, IT services, software development, and technology companies. Tailored prospect research and personalized outreach.",
   alternates: { canonical: "/industries" },
 };
 

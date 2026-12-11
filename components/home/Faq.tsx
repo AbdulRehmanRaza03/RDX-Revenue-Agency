@@ -90,7 +90,7 @@ export function Faq() {
 
                   <div className="mt-5 flex items-center gap-2 border-t border-border-light/80 pt-4 text-[11px] text-foreground/60 dark:border-border-dark/80">
                     <ShieldCheck className="h-4 w-4 text-success" />
-                    <span>CAN-SPAM &amp; GDPR compliant sending protocols</span>
+                    <span>Compliance-aware outreach</span>
                   </div>
                 </div>
               </div>

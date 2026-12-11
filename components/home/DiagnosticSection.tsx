@@ -46,10 +46,9 @@ export function DiagnosticSection() {
               </h2>
 
               <p className="mt-4 text-lg leading-relaxed text-zinc-200">
-                Take our 2-minute interactive growth diagnostic. We analyze your
-                current sales motion, ideal customer targeting, and email
-                deliverability to prescribe a deterministic next step — with zero
-                vague advice.
+                Take our 2-minute growth audit. It looks at your sales motion,
+                target market, and email deliverability, then suggests the most
+                useful next step — no fluff.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-4 text-xs text-zinc-300">

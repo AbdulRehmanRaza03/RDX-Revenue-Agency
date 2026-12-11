@@ -48,7 +48,7 @@ export function StepResult({
             Your recommended outbound roadmap
           </h2>
           <p className="mt-1 text-sm text-foreground/70">
-            Based on your answers, here are the highest-leverage actions to focus on.
+            Based on your answers, here are the actions most likely to move the needle.
           </p>
         </div>
         <button

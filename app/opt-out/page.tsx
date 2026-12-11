@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Request to stop receiving outreach from RDX Revenue Agency, or request access to or deletion of your personal data.",
   alternates: { canonical: "/opt-out" },
-  robots: { index: true, follow: false },
+  robots: { index: false, follow: true },
 };
 
 export default function OptOutPage() {

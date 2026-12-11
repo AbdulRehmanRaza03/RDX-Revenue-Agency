@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { DiagnosticQuiz } from "@/components/diagnostic/DiagnosticQuiz";
 
 export const metadata: Metadata = {
-  title: "Growth Diagnostic",
+  title: "Free B2B Outbound Growth Diagnostic | RDX Revenue Agency",
   description:
-    "A short, honest diagnostic to identify where your outbound pipeline is stalled and what to focus on next.",
+    "Take a free 2-minute outbound growth diagnostic. Find out where your B2B pipeline is stalled and get a clear, actionable next step.",
   alternates: { canonical: "/growth-audit" },
 };
 
@@ -17,8 +17,8 @@ export default function GrowthAuditPage() {
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-foreground/70">
           Answer a few short questions about your outbound challenges and we
-          will point you to the most relevant next step. A real, deterministic
-          recommendation based on your answers — no vague results.
+          will point you to the most relevant next step — a clear, honest
+          recommendation based on your answers.
         </p>
 
         <div className="mt-10">

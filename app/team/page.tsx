@@ -18,9 +18,9 @@ import { Reveal } from "@/components/ui/reveal";
 import { CtaButtons } from "@/components/ui/cta-buttons";
 
 export const metadata: Metadata = {
-  title: "Meet Our Team — Dedicated B2B Outbound Specialists",
+  title: "Meet Our B2B Lead Generation Team | RDX Revenue Agency",
   description:
-    "Meet the dedicated leadership and operations team at RDX Revenue Agency managing ICP research, verified prospect data, deliverability, copywriting, and campaign reporting.",
+    "Meet the leadership and operations team at RDX Revenue Agency handling ICP research, verified prospect data, deliverability, and campaign reporting.",
   alternates: { canonical: "/team" },
 };
 

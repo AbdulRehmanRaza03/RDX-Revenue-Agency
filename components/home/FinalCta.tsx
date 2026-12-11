@@ -37,18 +37,17 @@ export function FinalCta() {
             <Reveal>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-3.5 py-1 text-xs font-bold text-accent">
                 <Sparkles className="h-3.5 w-3.5" />
-                Zero-Risk Proof of Concept
+                Start with a paid 30-day pilot
               </span>
 
               <h2 className="mt-4 font-display text-3xl font-black tracking-tight text-white sm:text-5xl">
-                Ready to build a predictable outbound revenue engine?
+                Want a steady stream of qualified meetings?
               </h2>
 
               <p className="mt-5 text-lg leading-relaxed text-zinc-200">
-                Stop relying on unpredictable referrals or low-intent inbound ads.
-                Let&apos;s map your addressable decision-makers and launch a
-                disciplined, 30-day outbound pilot that deposits qualified sales
-                meetings into your calendar.
+                Instead of guessing which accounts to reach, we research your
+                market, find the right decision-makers, and run a focused 30-day
+                pilot. You get real meetings and clear weekly reporting.
               </p>
 
               <div className="mt-8">
@@ -66,7 +65,7 @@ export function FinalCta() {
                 </div>
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-4 w-4 text-amber-400" />
-                  <span>7-Day Rapid Onboarding</span>
+                  <span>Onboarding in about a week</span>
                 </div>
               </div>
             </Reveal>

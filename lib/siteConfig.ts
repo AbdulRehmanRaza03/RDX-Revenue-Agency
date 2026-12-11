@@ -8,7 +8,7 @@
 export const siteConfig = {
   // Brand
   brandName: "RDX Revenue Agency",
-  brandFullForm: "Revenue Data eXecution",
+  brandFullForm: "B2B lead generation & outbound sales",
   tagline: "Turn Data Into Revenue.",
   positioning: "B2B Lead Generation & Prospect Research Agency",
 
@@ -45,6 +45,9 @@ export const siteConfig = {
   })(),
 
   // Marketing / SEO
+  // Canonical host (non-www). In production set NEXT_PUBLIC_SITE_URL to
+  // https://rdxrevenue.agency in Vercel — do NOT use the *.vercel.app preview
+  // URL, or canonical/OG/sitemap will point at the wrong host.
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rdxrevenue.agency",
 
   copyrightYear: "2026",
@@ -103,7 +106,7 @@ export const siteConfig = {
       tag: "Multi-Source Intelligence",
       metric: "Verified Data",
       description:
-        "Bespoke account intelligence identifying executive stakeholders, recent company triggers, tech stack changes, and hiring signals so your outreach lands with razor-sharp relevance.",
+        "Account research that finds the right stakeholders, recent company changes, tech stack, and hiring signals so your outreach is relevant to each prospect.",
       deliverables: [
         "Verified target account mapping & hiring trends",
         "Decision-maker direct profiles & verified titles",
@@ -133,7 +136,7 @@ export const siteConfig = {
       deliverables: [
         "Tailored 3-touch personalization sequences & merge tags",
         "Dedicated domain warmup & sending infrastructure",
-        "Compliance-aware messaging adhering to CAN-SPAM & GDPR",
+        "Compliance-aware, personalized outreach",
       ],
     },
     {
@@ -174,7 +177,7 @@ export const siteConfig = {
 
   // Process steps
   processSteps: [
-    { num: "01", title: "Target & Research", description: "Bespoke ICP definition, buying committee mapping, and intent triggers." },
+    { num: "01", title: "Target & Research", description: "Define your ideal customer profile and map the accounts that fit it." },
     { num: "02", title: "Verify & Clean", description: "Multi-step SMTP validation to keep lists clean and reduce wasted sends." },
     { num: "03", title: "Personalize & Send", description: "High-relevance 3-touch outbound sequences via warmed, isolated secondary domains." },
     { num: "04", title: "Monitor & Handoff", description: "Live reply classification, meeting coordination, and transparent weekly reporting." },

@@ -32,15 +32,6 @@ export function RoiCalculator() {
     { value: 2000, label: "2,000 Prospects / mo (Custom Volume)" },
   ];
 
-  const estimatedPackageCost =
-    outreachVolume <= 300
-      ? 500
-      : outreachVolume <= 600
-        ? 900
-        : outreachVolume <= 1000
-          ? 1500
-          : Math.round((outreachVolume / 1000) * 1500);
-
   // Illustrative industry assumption rates. These are hypothetical planning
   // figures only — not past RDX results and not a guarantee of future outcomes.
   const industryRate = {
@@ -61,7 +52,6 @@ export function RoiCalculator() {
   );
   const estimatedPipeline = estimatedMeetings * dealSize;
   const estimatedRevenue = estimatedDeals * dealSize;
-  const roiMultiplier = (estimatedRevenue / estimatedPackageCost).toFixed(1);
   const meetingRatePercent = ((estimatedMeetings / outreachVolume) * 100).toFixed(1);
 
   // Dynamic slider track fill percentages
@@ -287,7 +277,7 @@ export function RoiCalculator() {
                   </h3>
                 </div>
                 <span className="rounded-full bg-success/20 px-3 py-1 text-xs font-bold text-success transition-all duration-300">
-                  ~{roiMultiplier}x Est. ROI
+                  Planning estimate — not a guarantee
                 </span>
               </div>
 
@@ -398,7 +388,7 @@ export function RoiCalculator() {
 
                 <div className="mt-3.5 flex items-center justify-between border-t border-accent/30 pt-3 text-xs">
                   <span className="text-zinc-300 font-medium">
-                    Potential Gross New Revenue:
+                    Estimated pipeline value (illustrative):
                   </span>
                   <span className="font-display font-bold text-success text-sm transition-all duration-300">
                     ${estimatedRevenue.toLocaleString()} /mo

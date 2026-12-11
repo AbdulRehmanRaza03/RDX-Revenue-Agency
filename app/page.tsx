@@ -15,9 +15,9 @@ import { Faq } from "@/components/home/Faq";
 import { FinalCta } from "@/components/home/FinalCta";
 
 export const metadata: Metadata = {
-  title: "RDX Revenue Agency — Turn Data Into Revenue",
+  title: "B2B Lead Generation & Cold Email Agency for SaaS & IT | RDX Revenue Agency",
   description:
-    "B2B cold email lead generation and outbound agency. ICP research, verified contact data, personalized outreach, and honest reporting.",
+    "B2B lead generation & cold email agency for SaaS and IT. Research-led ICP targeting, verified prospect data, and appointment setting. Book your free strategy call.",
   alternates: { canonical: "/" },
 };
 
