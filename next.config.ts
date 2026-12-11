@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const canonicalHost = "rdxrevenue.agency";
+const canonicalHost = "www.rdxrevenue.agency";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -24,13 +24,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // www -> non-www (canonical host is non-www)
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: `www.${canonicalHost}` }],
-        destination: `https://${canonicalHost}/:path*`,
-        permanent: true,
-      },
       // Old Vercel preview domains -> canonical
       {
         source: "/:path*",

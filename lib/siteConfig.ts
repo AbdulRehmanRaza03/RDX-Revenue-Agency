@@ -45,10 +45,10 @@ export const siteConfig = {
   })(),
 
   // Marketing / SEO
-  // Canonical host (non-www). In production set NEXT_PUBLIC_SITE_URL to
-  // https://rdxrevenue.agency in Vercel — do NOT use the *.vercel.app preview
-  // URL, or canonical/OG/sitemap will point at the wrong host.
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rdxrevenue.agency",
+  // Canonical host is www.rdxrevenue.agency. In production set
+  // NEXT_PUBLIC_SITE_URL to https://www.rdxrevenue.agency in Vercel — do NOT
+  // use the *.vercel.app preview URL.
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.rdxrevenue.agency",
 
   copyrightYear: "2026",
 

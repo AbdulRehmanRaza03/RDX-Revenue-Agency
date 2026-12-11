@@ -14,7 +14,7 @@ export const legalConfig = {
   entityFullForm: "Revenue Data eXecution",  // legal/registered name expansion (unchanged — do not alter without owner confirmation)
   contactEmail: "info@rdxrevenue.agency",
   // Production website URL.
-  websiteUrl: "https://rdxrevenue.agency/",
+  websiteUrl: "https://www.rdxrevenue.agency/",
   // Provided by the owner.
   registeredAddress: "Lahore, Awan Town, Pakistan",
   governingLaw: "[GOVERNING LAW AND JURISDICTION]",
