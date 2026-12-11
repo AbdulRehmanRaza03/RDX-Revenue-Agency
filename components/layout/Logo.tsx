@@ -4,23 +4,24 @@ import { images } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 /**
- * Brand logo (centralized — circular, polished, modern badge with subtle border ring).
+ * Brand logo (official mark, displayed at natural aspect ratio with no crop).
  */
 export function Logo({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-accent/40 bg-primary-dark shadow-md ring-2 ring-accent/20 transition-all hover:scale-105 hover:ring-accent/50",
+        "relative flex h-10 w-auto shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white/95",
         className
       )}
     >
       <Image
         src={images.logo}
         alt={siteConfig.brandName}
-        fill
-        className="object-cover"
+        width={160}
+        height={40}
+        className="h-10 w-auto object-contain"
         priority
-        sizes="40px"
+        sizes="160px"
       />
     </div>
   );

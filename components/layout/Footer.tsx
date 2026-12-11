@@ -17,7 +17,7 @@ export function Footer() {
         {/* Brand Bio & Social */}
         <div className="lg:col-span-2">
           <Link href="/" className="inline-flex items-center gap-3 font-display font-bold tracking-tight text-foreground">
-            <Logo className="h-10 w-10 ring-2 ring-accent/30" />
+            <Logo className="h-12" />
             <div className="flex flex-col">
               <span className="text-base font-bold leading-tight">{siteConfig.brandName}</span>
               <span className="text-[10px] uppercase tracking-wider text-accent font-semibold">Revenue Agency</span>
