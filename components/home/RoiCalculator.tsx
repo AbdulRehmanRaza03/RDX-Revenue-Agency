@@ -1,427 +1,511 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Check, ChevronDown, Copy, Info } from "lucide-react";
 import {
-  ArrowRight,
-  Calculator,
-  Check,
-  TrendingUp,
-  DollarSign,
-  CalendarCheck,
-  Info,
-  Sliders,
-  CheckCircle2,
-  X,
-} from "lucide-react";
-import { images } from "@/lib/images";
-import { Reveal } from "@/components/ui/reveal";
+  calculateBreakEvenPlan,
+  formatUsd,
+  getCalculatorPackages,
+  SCENARIO_PRESETS,
+  type CalculatorPackageId,
+  type ScenarioId,
+} from "@/lib/calculator";
+
+const QUICK_DEAL_VALUES = [3000, 6000, 12000, 25000];
 
 export function RoiCalculator() {
-  const [dealSize, setDealSize] = React.useState<number>(8500);
-  const [outreachVolume, setOutreachVolume] = React.useState<number>(600);
-  const [industry, setIndustry] = React.useState<string>("SaaS");
-  const [showFormulaTooltip, setShowFormulaTooltip] = React.useState<boolean>(false);
+  const packages = React.useMemo(() => getCalculatorPackages(), []);
 
-  // Preset volume tiers aligned with actual RDX pricing packages
-  const volumePresets = [
-    { value: 300, label: "300 Prospects / mo ($500 Pilot)" },
-    { value: 600, label: "600 Prospects / mo ($900 Growth — Recommended)" },
-    { value: 1000, label: "1,000 Prospects / mo ($1,500 Scale)" },
-    { value: 2000, label: "2,000 Prospects / mo (Custom Volume)" },
-  ];
-
-  // Illustrative industry assumption rates. These are hypothetical planning
-  // figures only — not past RDX results and not a guarantee of future outcomes.
-  const industryRate = {
-    SaaS: { replyRate: 0.08, meetingConv: 0.28, closeRate: 0.20 },
-    "IT Services": { replyRate: 0.07, meetingConv: 0.26, closeRate: 0.22 },
-    "Software Agency": { replyRate: 0.075, meetingConv: 0.27, closeRate: 0.20 },
-    "Consulting Firm": { replyRate: 0.085, meetingConv: 0.30, closeRate: 0.25 },
-  }[industry] ?? { replyRate: 0.08, meetingConv: 0.28, closeRate: 0.20 };
-
-  const estimatedReplies = Math.round(outreachVolume * industryRate.replyRate);
-  const estimatedMeetings = Math.max(
-    2,
-    Math.round(estimatedReplies * industryRate.meetingConv)
+  const [dealValueInput, setDealValueInput] = React.useState<string>("6000");
+  const [packageId, setPackageId] = React.useState<CalculatorPackageId>("growth");
+  const [scenario, setScenario] = React.useState<ScenarioId>("expected");
+  const [meetingRateInput, setMeetingRateInput] = React.useState<string>(
+    String(SCENARIO_PRESETS.expected.meetingRatePercent)
   );
-  const estimatedDeals = Math.max(
-    1,
-    Math.round(estimatedMeetings * industryRate.closeRate)
+  const [closeRateInput, setCloseRateInput] = React.useState<string>(
+    String(SCENARIO_PRESETS.expected.closeRatePercent)
   );
-  const estimatedPipeline = estimatedMeetings * dealSize;
-  const estimatedRevenue = estimatedDeals * dealSize;
-  const meetingRatePercent = ((estimatedMeetings / outreachVolume) * 100).toFixed(1);
+  const [assumptionsOpen, setAssumptionsOpen] = React.useState<boolean>(false);
+  const [formulaOpen, setFormulaOpen] = React.useState<boolean>(false);
+  const [copied, setCopied] = React.useState<boolean>(false);
 
-  // Dynamic slider track fill percentages
-  const volumePercentage = Math.round(((outreachVolume - 300) / (3000 - 300)) * 100);
-  const dealPercentage = Math.round(((dealSize - 2000) / (50000 - 2000)) * 100);
+  const dealValue = Number(dealValueInput);
+  const meetingRate = Number(meetingRateInput);
+  const closeRate = Number(closeRateInput);
+
+  const result = React.useMemo(
+    () =>
+      calculateBreakEvenPlan({
+        dealValue: Number.isFinite(dealValue) ? dealValue : 0,
+        packageId,
+        meetingRatePercent: Number.isFinite(meetingRate) ? meetingRate : 0,
+        closeRatePercent: Number.isFinite(closeRate) ? closeRate : 0,
+      }),
+    [dealValue, packageId, meetingRate, closeRate]
+  );
+
+  function handleScenarioSelect(next: ScenarioId) {
+    setScenario(next);
+    setMeetingRateInput(String(SCENARIO_PRESETS[next].meetingRatePercent));
+    setCloseRateInput(String(SCENARIO_PRESETS[next].closeRatePercent));
+  }
+
+  function handleAssumptionEdit(
+    kind: "meeting" | "close",
+    value: string
+  ) {
+    if (kind === "meeting") setMeetingRateInput(value);
+    else setCloseRateInput(value);
+  }
+
+  async function handleCopyEstimate() {
+    const scenarioLabel = SCENARIO_PRESETS[scenario].label;
+    const breakEvenLine =
+      result.breakEvenDeals === null
+        ? "Break-even: enter a deal value above $0."
+        : `Break-even: about ${result.breakEvenDeals} closed deal${result.breakEvenDeals === 1 ? "" : "s"} to cover ${result.costWindowLabel}${
+            result.monthsToBreakEven !== null
+              ? ` (~${result.monthsToBreakEven.toFixed(1)} months at ${scenarioLabel} assumptions)`
+              : ""
+          }.`;
+
+    const summary = [
+      `RDX Outbound Break-Even Estimate (${scenarioLabel})`,
+      `Package: ${result.pkg.name} — ${result.pkg.price} ${result.pkg.billingCycle} (${result.pkg.prospectVolume} prospects/mo)`,
+      `Average first-year deal value: ${formatUsd(result.dealValue)}`,
+      `Assumptions: ${result.meetingRatePercent}% meeting rate, ${result.closeRatePercent}% close rate (general planning figures, not guarantees)`,
+      `Estimated qualified meetings/month: ${result.meetingsPerMonth.toFixed(1)}`,
+      `Estimated new clients/month: ${result.clientsPerMonth.toFixed(1)}`,
+      `Estimated 3-month revenue window: ${formatUsd(result.threeMonthRevenue)}`,
+      breakEvenLine,
+      `Note: ${result.recommendation}`,
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  const scenarioLabel = SCENARIO_PRESETS[scenario].label;
 
   return (
-    <section id="roi-calculator" className="relative overflow-hidden bg-background py-24">
-      {/* Subtle background ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl"
-      />
+    <section
+      id="roi-calculator"
+      className="border-y border-border-light bg-surface-light py-16 sm:py-24 dark:border-border-dark dark:bg-surface-dark/40"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+            Break-Even &amp; Planning Calculator
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            What could outbound be worth to you?
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-foreground/75">
+            Enter your numbers. We show the math, and when it pays for itself.
+          </p>
+        </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-4 py-1 text-xs font-bold text-accent">
-              <Calculator className="h-3.5 w-3.5" />
-              Dynamic Outbound Pipeline Simulator
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Estimate Your Outbound Pipeline &amp; Potential Revenue
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-foreground/75">
-              Illustrative planning estimate — explore hypothetical meeting volume and pipeline value based on your industry, average deal size, and outbound scale. Figures are not guaranteed outcomes.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Controls Column */}
-          <div className="flex flex-col justify-between rounded-3xl border border-border-light bg-surface-light p-6 shadow-sm dark:border-border-dark dark:bg-surface-dark lg:col-span-6 lg:p-8">
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Inputs */}
+          <div className="flex flex-col gap-6 rounded-2xl border border-border-light bg-background p-6 dark:border-border-dark sm:p-8 lg:col-span-6">
+            {/* 1. Average first-year deal value */}
             <div>
-              <div className="flex items-center justify-between border-b border-border-light pb-4 dark:border-border-dark">
-                <div className="flex items-center gap-2">
-                  <Sliders className="h-4 w-4 text-accent" />
-                  <h3 className="font-display text-lg font-bold text-foreground">
-                    1. Set Your Target Variables
-                  </h3>
-                </div>
-                <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-accent">
-                  Interactive Simulator
+              <label
+                htmlFor="calc-deal-value"
+                className="block text-base font-semibold text-foreground"
+              >
+                1. Average first-year deal value (USD)
+              </label>
+              <p className="mt-1 text-sm text-foreground/65">
+                What one typical new client pays you in year one.
+              </p>
+
+              <div className="relative mt-3">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-semibold text-foreground/55"
+                >
+                  $
                 </span>
-              </div>
-
-              {/* Industry Selector */}
-              <div className="mt-6">
-                <label className="text-xs font-bold uppercase tracking-wider text-foreground/60">
-                  Select Target Sector
-                </label>
-                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {["SaaS", "IT Services", "Software Agency", "Consulting Firm"].map(
-                    (ind) => (
-                      <button
-                        key={ind}
-                        type="button"
-                        onClick={() => setIndustry(ind)}
-                        className={`rounded-xl border px-3 py-2.5 text-xs font-bold transition-all ${
-                          industry === ind
-                            ? "border-accent bg-accent text-white shadow-md shadow-accent/25"
-                            : "border-border-light bg-background text-foreground/75 hover:border-accent/40 dark:border-border-dark dark:bg-background/80"
-                        }`}
-                      >
-                        {ind}
-                      </button>
-                    )
-                  )}
-                </div>
-              </div>
-
-              {/* Average Deal Size Slider */}
-              <div className="mt-8">
-                <div className="flex items-center justify-between text-sm">
-                  <label htmlFor="deal-size" className="font-bold text-foreground">
-                    Average Annual Deal Size (ACV)
-                  </label>
-                  <span className="rounded-lg bg-accent/10 px-3 py-1 font-display text-base font-bold text-accent transition-all duration-300">
-                    ${dealSize.toLocaleString()}
-                  </span>
-                </div>
                 <input
-                  id="deal-size"
-                  type="range"
-                  min={2000}
-                  max={50000}
-                  step={1000}
-                  value={dealSize}
-                  onChange={(e) => setDealSize(Number(e.target.value))}
-                  style={{
-                    background: `linear-gradient(to right, var(--color-accent) ${dealPercentage}%, var(--color-border-light) ${dealPercentage}%)`,
-                  }}
-                  className="mt-3.5 h-2.5 w-full cursor-pointer appearance-none rounded-lg accent-accent transition-all dark:bg-border-dark"
+                  id="calc-deal-value"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={10000000}
+                  step={500}
+                  value={dealValueInput}
+                  onChange={(e) => setDealValueInput(e.target.value)}
+                  className="min-h-11 w-full rounded-xl border border-border-light bg-background py-2.5 pl-8 pr-4 text-base font-semibold text-foreground focus:border-accent focus:outline-hidden dark:border-border-dark"
                 />
-                <div className="mt-1.5 flex justify-between text-[11px] font-medium text-foreground/50">
-                  <span>$2,000 (Mid-Market)</span>
-                  <span>$25,000</span>
-                  <span>$50,000+ (Enterprise)</span>
-                </div>
               </div>
 
-              {/* Monthly Contact Volume: Slider + Dropdown Selector */}
-              <div className="mt-8">
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-sm">
-                  <label htmlFor="contact-vol" className="font-bold text-foreground">
-                    Verified Prospects Contacted / Month
-                  </label>
-
-                  {/* Dropdown Selector for Fast Preset Switching */}
-                  <div className="relative">
-                    <select
-                      id="volume-preset-select"
-                      value={
-                        volumePresets.some((p) => p.value === outreachVolume)
-                          ? outreachVolume
-                          : "custom"
-                      }
-                      onChange={(e) => {
-                        if (e.target.value !== "custom") {
-                          setOutreachVolume(Number(e.target.value));
-                        }
-                      }}
-                      className="rounded-lg border border-border-light bg-background px-3 py-1.5 text-xs font-semibold text-foreground shadow-xs transition-colors hover:border-accent focus:border-accent focus:outline-hidden dark:border-border-dark dark:bg-surface-dark"
-                    >
-                      {volumePresets.map((preset) => (
-                        <option key={preset.value} value={preset.value}>
-                          {preset.label}
-                        </option>
-                      ))}
-                      {!volumePresets.some((p) => p.value === outreachVolume) && (
-                        <option value="custom">
-                          Custom: {outreachVolume.toLocaleString()} Prospects
-                        </option>
-                      )}
-                    </select>
-                  </div>
-                </div>
-
-                {/* Real-time Indicator & Visual Slider */}
-                <div className="mt-3.5 flex items-center justify-between">
-                  <span className="text-xs text-foreground/60">
-                    Slide to adjust scale dynamically:
-                  </span>
-                  <span className="rounded-lg bg-accent/15 px-3 py-1 font-display text-base font-bold text-accent transition-all duration-300">
-                    {outreachVolume.toLocaleString()} Decision-Makers
-                  </span>
-                </div>
-
-                <input
-                  id="contact-vol"
-                  type="range"
-                  min={300}
-                  max={3000}
-                  step={100}
-                  value={outreachVolume}
-                  onChange={(e) => setOutreachVolume(Number(e.target.value))}
-                  style={{
-                    background: `linear-gradient(to right, var(--color-accent) ${volumePercentage}%, var(--color-border-light) ${volumePercentage}%)`,
-                  }}
-                  className="mt-3 h-2.5 w-full cursor-pointer appearance-none rounded-lg accent-accent transition-all dark:bg-border-dark"
-                />
-
-                <div className="mt-1.5 flex justify-between text-[11px] font-medium text-foreground/50">
-                  <span>300 (Pilot)</span>
-                  <span>600 (Growth)</span>
-                  <span>1,000 (Scale)</span>
-                  <span>3,000 (Custom)</span>
-                </div>
-
-                {/* Quick Preset Buttons for 1-click ergonomics */}
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {volumePresets.map((preset) => (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {QUICK_DEAL_VALUES.map((val) => {
+                  const isActive = Number(dealValueInput) === val;
+                  return (
                     <button
-                      key={preset.value}
+                      key={val}
                       type="button"
-                      onClick={() => setOutreachVolume(preset.value)}
-                      className={`rounded-md border px-2 py-1 text-[11px] font-medium transition-all ${
-                        outreachVolume === preset.value
-                          ? "border-accent bg-accent/15 text-accent font-bold"
-                          : "border-border-light bg-background/60 text-foreground/60 hover:border-accent/40 hover:text-foreground dark:border-border-dark"
+                      onClick={() => setDealValueInput(String(val))}
+                      className={`min-h-11 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                        isActive
+                          ? "border-accent bg-accent/10 text-accent font-semibold"
+                          : "border-border-light bg-surface-light text-foreground/75 hover:border-accent/50 dark:border-border-dark dark:bg-surface-dark"
                       }`}
                     >
-                      {preset.value.toLocaleString()}
+                      {formatUsd(val)}
                     </button>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* In-House Comparison Box */}
-            <div className="mt-8 rounded-2xl border border-border-light bg-background p-4.5 dark:border-border-dark">
-              <div className="flex items-center gap-2 text-xs font-bold text-foreground">
-                <TrendingUp className="h-4 w-4 text-success" />
-                <span>Why Outsource to RDX vs In-House SDR?</span>
+            {/* 2. Package (3 segmented buttons from lib/pricing.ts) */}
+            <div className="border-t border-border-light pt-6 dark:border-border-dark">
+              <span className="block text-base font-semibold text-foreground">
+                2. Package
+              </span>
+              <p className="mt-1 text-sm text-foreground/65">
+                Prices and prospect volumes match our{" "}
+                <Link href="/pricing" className="text-accent underline">
+                  pricing page
+                </Link>
+                .
+              </p>
+
+              <div
+                role="radiogroup"
+                aria-label="Select RDX package"
+                className="mt-3 grid gap-2.5 sm:grid-cols-3"
+              >
+                {packages.map((pkg) => {
+                  const selected = pkg.id === packageId;
+                  return (
+                    <button
+                      key={pkg.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => setPackageId(pkg.id as CalculatorPackageId)}
+                      className={`flex min-h-11 flex-col items-start justify-between rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
+                        selected
+                          ? "border-accent bg-accent/10 ring-1 ring-accent"
+                          : "border-border-light bg-surface-light hover:border-accent/50 dark:border-border-dark dark:bg-surface-dark"
+                      }`}
+                    >
+                      <span className="text-sm font-bold text-foreground">
+                        {pkg.name.replace(" Package", "")}
+                      </span>
+                      <span className="mt-1 text-sm font-semibold text-accent">
+                        {pkg.price}{" "}
+                        <span className="text-xs font-normal text-foreground/65">
+                          {pkg.billingCycle}
+                        </span>
+                      </span>
+                      <span className="mt-1 text-xs text-foreground/65">
+                        {pkg.prospectVolume.toLocaleString()} prospects
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-foreground/70">
-                Hiring a full-time internal SDR involves base salary, data tooling, email licenses, and ramp-up time. RDX provides a focused pilot so you can validate the process without that upfront commitment.
+            </div>
+
+            {/* 3. Scenarios + Editable Assumptions */}
+            <div className="border-t border-border-light pt-6 dark:border-border-dark">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <span className="text-base font-semibold text-foreground">
+                  3. Scenario
+                </span>
+                <span className="text-xs text-foreground/60">
+                  General planning assumptions, not RDX results or guarantees.
+                </span>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Planning scenario"
+                className="mt-3 grid grid-cols-3 gap-2 rounded-xl border border-border-light bg-surface-light p-1 dark:border-border-dark dark:bg-surface-dark"
+              >
+                {(Object.keys(SCENARIO_PRESETS) as ScenarioId[]).map((key) => {
+                  const preset = SCENARIO_PRESETS[key];
+                  const active = scenario === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => handleScenarioSelect(key)}
+                      className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                        active
+                          ? "bg-accent text-white"
+                          : "text-foreground/75 hover:text-foreground"
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-3">
+                <button
+                  type="button"
+                  aria-expanded={assumptionsOpen}
+                  onClick={() => setAssumptionsOpen((prev) => !prev)}
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent hover:underline cursor-pointer"
+                >
+                  <span>Assumptions (edit these)</span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${
+                      assumptionsOpen ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {assumptionsOpen && (
+                  <div className="mt-3 grid gap-4 rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="calc-meeting-rate"
+                        className="block text-sm font-medium text-foreground"
+                      >
+                        Prospects that become a qualified meeting (%)
+                      </label>
+                      <input
+                        id="calc-meeting-rate"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        max={100}
+                        step={0.1}
+                        value={meetingRateInput}
+                        onChange={(e) =>
+                          handleAssumptionEdit("meeting", e.target.value)
+                        }
+                        className="mt-1.5 min-h-11 w-full rounded-lg border border-border-light bg-background px-3 py-2 text-base font-semibold text-foreground focus:border-accent focus:outline-hidden dark:border-border-dark"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="calc-close-rate"
+                        className="block text-sm font-medium text-foreground"
+                      >
+                        Meetings that become a paying client (%)
+                      </label>
+                      <input
+                        id="calc-close-rate"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        max={100}
+                        step={1}
+                        value={closeRateInput}
+                        onChange={(e) =>
+                          handleAssumptionEdit("close", e.target.value)
+                        }
+                        className="mt-1.5 min-h-11 w-full rounded-lg border border-border-light bg-background px-3 py-2 text-base font-semibold text-foreground focus:border-accent focus:outline-hidden dark:border-border-dark"
+                      />
+                    </div>
+                    <p className="text-xs text-foreground/65 sm:col-span-2">
+                      General planning assumptions, not RDX results or guarantees.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Honest Neutral Comparison */}
+            <div className="rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark">
+              <p className="text-sm font-semibold text-foreground">
+                Why outsource to RDX vs hiring an in-house SDR?
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground/70">
+                Hiring a full-time SDR involves recruiting time, onboarding,
+                data subscriptions, and ongoing payroll before you know whether
+                cold outbound fits your offer. Starting with a $500 30-day pilot
+                lets you test messaging and prospect response first without
+                long-term headcount commitment.
               </p>
             </div>
           </div>
 
-          {/* Results Display Column */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-accent/40 bg-gradient-to-br from-primary-dark via-[#0f172a] to-surface-dark p-6 text-white shadow-2xl lg:col-span-6 lg:p-8">
-            {/* Ambient Background Graphic */}
-            <div className="absolute right-0 top-0 h-48 w-48 opacity-20 pointer-events-none">
-              <Image
-                src={images.analytics}
-                alt="Pipeline Analytics Graph"
-                fill
-                className="object-cover"
-                sizes="192px"
-              />
-            </div>
-
-            <div className="relative z-10">
-              <div className="flex items-center justify-between border-b border-zinc-700/80 pb-4">
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-accent">
-                    Estimated Monthly Performance
-                  </span>
-                  <h3 className="font-display text-xl font-bold text-white">
-                    Projected Pipeline Impact
-                  </h3>
-                </div>
-                <span className="rounded-full bg-success/20 px-3 py-1 text-xs font-bold text-success transition-all duration-300">
-                  Planning estimate — not a guarantee
-                </span>
+          {/* Right Column: Plain Outputs (sticky on desktop) */}
+          <div className="flex flex-col gap-5 rounded-2xl border border-border-light bg-background p-6 dark:border-border-dark sm:p-8 lg:sticky lg:top-24 lg:col-span-6">
+            <div className="flex items-center justify-between border-b border-border-light pb-4 dark:border-border-dark">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-foreground/60">
+                  Planning Estimate ({scenarioLabel})
+                </p>
+                <h3 className="mt-0.5 font-display text-xl font-bold text-foreground">
+                  Monthly activity &amp; break-even
+                </h3>
               </div>
-
-              {/* 2 Main Metric Blocks */}
-              <div className="mt-6 grid grid-cols-2 gap-4">
-                {/* Qualified Meetings Metric */}
-                <div className="rounded-2xl border border-zinc-700/80 bg-zinc-900/80 p-4.5 backdrop-blur transition-all duration-300">
-                  <div className="flex items-center gap-2 text-xs text-zinc-300">
-                    <CalendarCheck className="h-4 w-4 text-accent" />
-                    <span>Qualified Meetings</span>
-                  </div>
-                  <p className="mt-2 font-display text-3xl font-extrabold text-white transition-all duration-300">
-                    {estimatedMeetings}
-                    <span className="text-xs font-normal text-zinc-400">/mo</span>
-                  </p>
-                  <p className="mt-1 text-[11px] text-zinc-400">
-                    ~{meetingRatePercent}% conversion rate
-                  </p>
-                </div>
-
-                {/* Estimated Closed Deals Metric with Interactive Math Tooltip */}
-                <div className="relative rounded-2xl border border-zinc-700/80 bg-zinc-900/80 p-4.5 backdrop-blur transition-all duration-300">
-                  <div className="flex items-center justify-between text-xs text-zinc-300">
-                    <div className="flex items-center gap-1.5">
-                      <DollarSign className="h-4 w-4 text-success" />
-                      <span>Estimated Deals</span>
-                    </div>
-
-                    {/* Tooltip trigger button */}
-                    <div className="relative">
-                      <button
-                        type="button"
-                        onClick={() => setShowFormulaTooltip((prev) => !prev)}
-                        onMouseEnter={() => setShowFormulaTooltip(true)}
-                        onMouseLeave={() => setShowFormulaTooltip(false)}
-                        aria-label="View conservative calculation methodology"
-                        className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-800 text-zinc-300 transition-colors hover:bg-accent hover:text-white"
-                      >
-                        <Info className="h-3.5 w-3.5" />
-                      </button>
-
-                      {/* Floating Tooltip Explaining the Conservative Math Formula */}
-                      {showFormulaTooltip && (
-                        <div
-                          role="tooltip"
-                          className="absolute right-0 top-7 z-50 w-72 sm:w-80 rounded-2xl border border-accent/40 bg-[#0b0f19] p-4 text-left shadow-2xl shadow-black/80 backdrop-blur-xl transition-all"
-                        >
-                          <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
-                            <span className="flex items-center gap-1.5 text-xs font-bold text-accent">
-                              <CheckCircle2 className="h-3.5 w-3.5 text-success" />
-                              Conservative Math Model
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setShowFormulaTooltip(false)}
-                              className="text-zinc-400 hover:text-white sm:hidden"
-                            >
-                              <X className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                          <div className="mt-2.5 space-y-2 text-[11px] leading-relaxed text-zinc-300">
-                            <p>
-                              <strong>Meeting Rate:</strong> Standard 2% to 4% discovery booking rate across contacted decision-makers (derived from ~7%–8.5% verified replies × 26%–30% booking conversion).
-                            </p>
-                            <p>
-                              <strong>Close Rate:</strong> Standard conservative 20% to 22% deal close rate on qualified executive conversations.
-                            </p>
-                            <p className="border-t border-zinc-800 pt-2 text-zinc-400 italic">
-                              * Formula: <span className="text-zinc-200">Deals = (Prospects × Reply% × Meeting%) × Close%</span>. We deliberately use lower-bound benchmarks to eliminate skepticism and unrealistic hype.
-                            </p>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <p className="mt-2 font-display text-3xl font-extrabold text-success transition-all duration-300">
-                    {estimatedDeals}
-                    <span className="text-xs font-normal text-zinc-400">/mo</span>
-                  </p>
-                  <p className="mt-1 text-[11px] text-zinc-400">
-                    Conservative 20% close
-                  </p>
-                </div>
-              </div>
-
-              {/* Requirement 3: Total Monthly Pipeline Added Card with Subtle Pulsing Glow Border & Accent Highlight */}
-              <div className="relative mt-5 overflow-hidden rounded-2xl border-2 border-accent/60 bg-gradient-to-br from-accent/25 via-accent/15 to-surface-dark/90 p-5 backdrop-blur-md shadow-lg shadow-accent/20 animate-pulse-glow transition-all duration-300">
-                {/* Subtle active status pill */}
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-accent">
-                    Total Monthly Pipeline Added
-                  </span>
-                  <span className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Live Projection
-                  </span>
-                </div>
-
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="font-display text-4xl sm:text-5xl font-black text-white transition-all duration-300 tracking-tight">
-                    ${estimatedPipeline.toLocaleString()}
-                  </span>
-                  <span className="text-xs font-medium text-zinc-300">
-                    active pipeline / mo
-                  </span>
-                </div>
-
-                <div className="mt-3.5 flex items-center justify-between border-t border-accent/30 pt-3 text-xs">
-                  <span className="text-zinc-300 font-medium">
-                    Estimated pipeline value (illustrative):
-                  </span>
-                  <span className="font-display font-bold text-success text-sm transition-all duration-300">
-                    ${estimatedRevenue.toLocaleString()} /mo
-                  </span>
-                </div>
-              </div>
-
-              {/* Assumptions note */}
-              <ul className="mt-6 flex flex-col gap-2 text-xs text-zinc-300">
-                <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-success shrink-0" />
-                  <span>Verified contact data before outreach</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-success shrink-0" />
-                  <span>Dedicated calendar booking handoffs for qualified replies</span>
-                </li>
-                <li className="flex items-center gap-2 text-zinc-400">
-                  <Check className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
-                  <span>Illustrative estimates — outcomes are not guaranteed</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="relative z-10 mt-8">
-              <Link
-                href="/contact"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3.5 text-center text-sm font-bold text-white shadow-xl shadow-accent/30 transition-all hover:bg-accent-hover hover:scale-101"
+              <button
+                type="button"
+                onClick={handleCopyEstimate}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-light bg-surface-light px-3 py-2 text-xs font-semibold text-foreground/80 hover:border-accent hover:text-accent cursor-pointer dark:border-border-dark dark:bg-surface-dark"
               >
-                Schedule A 20-Min Strategy Call
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-success" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Copy my estimate</span>
+                  </>
+                )}
+              </button>
             </div>
+
+            {/* Key Outputs Grid */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark">
+                <p className="text-sm text-foreground/70">
+                  Estimated qualified meetings / month
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-foreground">
+                  {result.meetingsPerMonth.toFixed(1)}
+                </p>
+                <p className="mt-1 text-xs text-foreground/60">
+                  {result.pkg.prospectVolume.toLocaleString()} prospects ×{" "}
+                  {result.meetingRatePercent}%
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark">
+                <p className="text-sm text-foreground/70">
+                  Estimated new clients / month
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-foreground">
+                  {result.clientsPerMonth.toFixed(1)}
+                </p>
+                <p className="mt-1 text-xs text-foreground/60">
+                  {result.clientsPerMonth < 1
+                    ? "Less than one deal per month on average"
+                    : `${result.closeRatePercent}% close rate assumption`}
+                </p>
+              </div>
+            </div>
+
+            {/* 3-Month Revenue Window */}
+            <div className="rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark">
+              <p className="text-sm text-foreground/70">
+                Estimated revenue over the following 3 months
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-foreground">
+                {formatUsd(result.threeMonthRevenue)}
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-foreground/65">
+                Deals from outbound usually close 1–3 months after the first
+                meeting.
+              </p>
+            </div>
+
+            {/* Break-Even Card */}
+            <div className="rounded-xl border border-accent/40 bg-accent/5 p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">
+                Break-even point
+              </p>
+              {result.breakEvenDeals !== null ? (
+                <>
+                  <p className="mt-1.5 text-base font-semibold leading-snug text-foreground">
+                    You need about {result.breakEvenDeals} closed deal
+                    {result.breakEvenDeals === 1 ? "" : "s"} to cover the cost
+                    of {result.costWindowLabel}.
+                  </p>
+                  <p className="mt-1.5 text-sm text-foreground/75">
+                    {result.monthsToBreakEven !== null
+                      ? `At the ${scenarioLabel} scenario this takes roughly ${result.monthsToBreakEven.toFixed(1)} months.`
+                      : "Adjust your meeting or close rate assumptions above 0% to see break-even timing."}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-1.5 text-sm text-foreground/75">
+                  Enter an average deal value above $0 to calculate break-even
+                  deals.
+                </p>
+              )}
+            </div>
+
+            {/* Gentle warning for < $1,000 deal value */}
+            {result.isLowDealValue && result.dealValue > 0 && (
+              <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-foreground">
+                <Info
+                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                  aria-hidden="true"
+                />
+                <p>
+                  With an average deal value under $1,000, cold B2B outbound
+                  often does not fit — lower-cost inbound or referral channels
+                  may make more sense first.
+                </p>
+              </div>
+            )}
+
+            {/* One-line Logic-Based Recommendation */}
+            <p className="text-sm leading-relaxed text-foreground/80">
+              <strong className="text-foreground">Suggestion:</strong>{" "}
+              {result.recommendation}
+            </p>
+
+            {/* Expandable Formula Explanation */}
+            <div className="border-t border-border-light pt-4 dark:border-border-dark">
+              <button
+                type="button"
+                aria-expanded={formulaOpen}
+                onClick={() => setFormulaOpen((prev) => !prev)}
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground/75 hover:text-accent cursor-pointer"
+              >
+                <span>How we calculate this</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${
+                    formulaOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {formulaOpen && (
+                <div className="mt-2 space-y-1.5 rounded-xl border border-border-light bg-surface-light p-4 font-mono text-xs text-foreground/75 dark:border-border-dark dark:bg-surface-dark">
+                  <p>
+                    meetings_per_month = prospects × (meeting_rate / 100)
+                  </p>
+                  <p>
+                    clients_per_month = meetings_per_month × (close_rate / 100)
+                  </p>
+                  <p>
+                    three_month_revenue = clients_per_month × 3 × deal_value
+                  </p>
+                  <p>
+                    break_even_deals = ceil(package_cost_window / deal_value)
+                  </p>
+                  <p>
+                    months_to_break_even = break_even_deals / clients_per_month
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Single Clear CTA */}
+            <Link
+              href={`/contact?plan=${packageId}`}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-hover"
+            >
+              <span>Talk through your numbers (20 min)</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

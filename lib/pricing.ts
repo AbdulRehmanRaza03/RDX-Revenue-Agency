@@ -10,6 +10,9 @@ export interface PricingPackage {
   id: PlanId;
   name: string;
   price: string;
+  numericPrice: number;
+  prospectVolume: number;
+  isOneTime: boolean;
   billingCycle: string;
   shortLine?: string;
   recommended?: boolean;
@@ -35,6 +38,9 @@ export const pricingPackages: PricingPackage[] = [
     id: "pilot",
     name: "30-Day Pilot",
     price: "$500",
+    numericPrice: 500,
+    prospectVolume: 300,
+    isOneTime: true,
     billingCycle: "(one-time)",
     shortLine:
       "A one-time 30-day engagement for businesses testing RDX's lead generation services.",
@@ -59,6 +65,9 @@ export const pricingPackages: PricingPackage[] = [
     id: "growth",
     name: "Growth Package",
     price: "$900",
+    numericPrice: 900,
+    prospectVolume: 600,
+    isOneTime: false,
     billingCycle: "/month",
     recommended: true,
     badge: "Recommended",
@@ -80,6 +89,9 @@ export const pricingPackages: PricingPackage[] = [
     id: "scale",
     name: "Scale Package",
     price: "$1,500",
+    numericPrice: 1500,
+    prospectVolume: 1000,
+    isOneTime: false,
     billingCycle: "/month",
     recommended: false,
     badge: "Multi-Market Scale",
