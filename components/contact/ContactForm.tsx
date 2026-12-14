@@ -74,12 +74,14 @@ export function ContactForm() {
 
   function buildPayload(form: HTMLFormElement): LeadSubmitPayload {
     const data = new FormData(form);
+    const fullName = String(data.get("full_name") ?? "").trim();
     return {
-      full_name: String(data.get("full_name") ?? ""),
-      work_email: String(data.get("work_email") ?? ""),
-      company_name: String(data.get("company_name") ?? ""),
-      role: String(data.get("role") ?? ""),
-      selected_offer: selectedPlan || "",
+      full_name: fullName,
+      work_email: String(data.get("work_email") ?? "").trim(),
+      company_name: String(data.get("company_name") ?? "").trim(),
+      role: String(data.get("role") ?? "").trim(),
+      selected_offer: selectedPlan || "General Inquiry",
+      subject: `New Lead: Contact Form — RDX (${fullName})`,
       message,
       consent_given: data.get("consent_given") === "on",
       website: String(data.get("website") ?? ""), // honeypot
@@ -89,6 +91,7 @@ export function ContactForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "submitting") return;
     const form = e.currentTarget;
 
     // Minimum time-to-submit (3s) + 30s resubmit guard.
@@ -271,7 +274,12 @@ export function ContactForm() {
         </div>
       )}
 
-      <Button type="submit" className="mt-5 w-full" loading={status === "submitting"}>
+      <Button
+        type="submit"
+        className="mt-5 min-h-11 w-full text-base"
+        loading={status === "submitting"}
+        disabled={status === "submitting"}
+      >
         {status === "submitting" ? "Sending…" : (
           <>
             Get My Free Strategy Call <ArrowRight className="h-4 w-4" />

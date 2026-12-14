@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { submitLead } from "@/lib/lead-submit";
 import type { ChallengeId } from "@/lib/diagnosticData";
 
 interface LeadCaptureFormProps {
@@ -16,11 +18,12 @@ interface LeadCaptureFormProps {
 type Status = "idle" | "submitting" | "success" | "error";
 
 /**
- * Lead capture form (Section 8.8, DIAG-008/009).
- * Submits directly to Web3Forms (client-side) with loading/error/success states.
- * Privacy disclosure shown at the point of collection.
+ * Growth Diagnostic lead capture form.
+ * Submits via shared `submitLead` (Web3Forms) with honeypot, double-submit lock,
+ * source page tracking, and specific subject line.
  */
 export function LeadCaptureForm({
+  selectedChallenges,
   recommendations,
   revenueStage,
   salesMotion,
@@ -30,69 +33,86 @@ export function LeadCaptureForm({
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
-    setErrorMessage("");
+    if (status === "submitting") return;
 
     const form = e.currentTarget;
     const data = new FormData(form);
+    const fullName = String(data.get("full_name") ?? "").trim();
+    const workEmail = String(data.get("work_email") ?? "").trim();
+    const companyName = String(data.get("company_name") ?? "").trim();
+    const website = String(data.get("website") ?? "");
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
-    const fullName = String(data.get("full_name") ?? "");
-    const workEmail = String(data.get("work_email") ?? "");
+    if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail)) {
+      setStatus("error");
+      setErrorMessage("Please enter your name and a valid work email address.");
+      return;
+    }
 
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `[RDX Diagnostic] ${fullName}`,
-          from_name: "RDX Revenue Agency Website",
-          name: fullName,
-          email: workEmail,
-          company: data.get("company_name") || "Not provided",
-          revenue_stage: revenueStage,
-          sales_motion: salesMotion,
-          recommendations: recommendations.join("\n"),
-          message: "Diagnostic lead capture submission.",
-          botcheck: "",
-        }),
-      });
+    setStatus("submitting");
+    setErrorMessage("");
 
-      const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+    const result = await submitLead({
+      full_name: fullName,
+      work_email: workEmail,
+      company_name: companyName,
+      selected_offer: "Growth Diagnostic",
+      subject: `New Lead: Growth Diagnostic Form — RDX (${fullName})`,
+      source_page: typeof window !== "undefined" ? window.location.href : "",
+      message: [
+        `Revenue Stage: ${revenueStage}`,
+        `Sales Motion: ${salesMotion}`,
+        `Challenges: ${selectedChallenges.join(", ") || "None"}`,
+        `Recommendations:\n${recommendations.join("\n")}`,
+      ].join("\n\n"),
+      extra_fields: {
+        revenue_stage: revenueStage,
+        sales_motion: salesMotion,
+      },
+      consent_given: data.get("consent_given") === "on",
+      website,
+    });
 
-      if (res.ok && json?.success === true) {
-        setStatus("success");
-      } else {
-        throw new Error(json?.message ?? "Something went wrong. Please try again.");
-      }
-    } catch (err) {
+    if (result.ok) {
+      setStatus("success");
+    } else {
       setStatus("error");
       setErrorMessage(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
+        result.message ?? "Something went wrong. Please try again."
       );
     }
   }
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-success/40 bg-success/10 p-6">
+      <div
+        role="status"
+        className="rounded-xl border border-success/40 bg-success/10 p-6"
+      >
         <h3 className="font-display text-lg font-semibold text-foreground">
           Thank you — your diagnostic is on its way
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-          We have received your details and recommendations. We will review
-          them and follow up with a genuine conversation.
+        <p className="mt-2 text-base leading-relaxed text-foreground/75">
+          We have received your details and recommendations. We will review them
+          and follow up with a genuine conversation.
         </p>
       </div>
     );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="flex flex-col gap-4"
-    >
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      {/* Honeypot field — hidden from users */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="diag-website">Website</label>
+        <input
+          id="diag-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="diag-name">Full name</Label>
         <Input
@@ -101,6 +121,7 @@ export function LeadCaptureForm({
           placeholder="Your name"
           required
           autoComplete="name"
+          className="text-base"
         />
       </div>
 
@@ -113,6 +134,7 @@ export function LeadCaptureForm({
           placeholder="you@company.com"
           required
           autoComplete="email"
+          className="text-base"
         />
       </div>
 
@@ -125,26 +147,27 @@ export function LeadCaptureForm({
           name="company_name"
           placeholder="Company name"
           autoComplete="organization"
+          className="text-base"
         />
       </div>
 
-      {/* Privacy disclosure + consent (DIAG-009) */}
-      <label className="flex items-start gap-2 text-xs leading-relaxed text-foreground/70">
+      {/* Privacy disclosure + consent */}
+      <label className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground/75">
         <input
           type="checkbox"
           name="consent_given"
           required
-          className="mt-0.5 h-4 w-4 rounded border-border-light text-accent dark:border-border-dark"
+          className="mt-1 h-4 w-4 shrink-0 rounded border-border-light text-accent dark:border-border-dark"
         />
         <span>
-          I agree to be contacted about my inquiry and understand my details
-          are handled as described in the{" "}
-          <a
+          I agree to be contacted about my inquiry and understand my details are
+          handled as described in the{" "}
+          <Link
             href="/privacy-policy"
             className="underline hover:text-foreground"
           >
             Privacy Policy
-          </a>
+          </Link>
           .
         </span>
       </label>
@@ -155,8 +178,13 @@ export function LeadCaptureForm({
         </p>
       )}
 
-      <Button type="submit" loading={status === "submitting"}>
-        Get my results
+      <Button
+        type="submit"
+        className="min-h-11 w-full text-base"
+        loading={status === "submitting"}
+        disabled={status === "submitting"}
+      >
+        Send Diagnostic Report
       </Button>
     </form>
   );

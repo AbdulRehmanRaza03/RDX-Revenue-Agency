@@ -19,6 +19,8 @@ export interface LeadSubmitPayload {
   message?: string;
   consent_given: boolean;
   source_page?: string;
+  subject?: string;
+  extra_fields?: Record<string, string>;
   website?: string; // honeypot — must be empty
 }
 
@@ -57,15 +59,20 @@ export async function submitLead(
       },
       body: JSON.stringify({
         access_key: accessKey,
-        subject: `[RDX Lead] ${payload.full_name} — ${payload.selected_offer || "General Inquiry"}`,
+        subject:
+          payload.subject ||
+          `New Lead: Contact Form — RDX (${payload.full_name})`,
         from_name: "RDX Revenue Agency Website",
         name: payload.full_name,
         email: payload.work_email,
         company: payload.company_name || "Not provided",
         role: payload.role || "Not provided",
         selected_offer: payload.selected_offer || "General Inquiry",
-        source_page: payload.source_page || "",
+        source_page:
+          payload.source_page ||
+          (typeof window !== "undefined" ? window.location.href : ""),
         message: payload.message || "No additional message provided.",
+        ...(payload.extra_fields ?? {}),
         botcheck: payload.website || "",
       }),
       signal: controller.signal,

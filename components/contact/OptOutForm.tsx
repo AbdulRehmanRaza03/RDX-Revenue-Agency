@@ -4,63 +4,72 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { submitLead } from "@/lib/lead-submit";
 
 /**
  * Opt-out form — allows a person to request to stop receiving outreach or to
- * request access/deletion. Submits directly to Web3Forms (client-side).
+ * request access/deletion. Submits via shared `submitLead` (Web3Forms).
  */
 export function OptOutForm() {
-  const [status, setStatus] = React.useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = React.useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [errorMessage, setErrorMessage] = React.useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
-    setErrorMessage("");
+    if (status === "submitting") return;
+
     const form = e.currentTarget;
     const data = new FormData(form);
+    const requestType = String(data.get("request_type") ?? "stop-outreach");
+    const email = String(data.get("email") ?? "").trim();
+    const fullName = String(data.get("full_name") ?? "").trim();
+    const website = String(data.get("website") ?? "");
 
-    const requestType = data.get("request_type");
-    const email = data.get("email");
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("error");
+      setErrorMessage("Please enter a valid email address so we can process your request.");
+      return;
+    }
 
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `[RDX Opt-Out] ${requestType}`,
-          from_name: "RDX Revenue Agency Website",
-          name: data.get("full_name") || "Opt-out request",
-          email: email || "info@rdxrevenue.agency",
-          request_type: requestType,
-          message: `Opt-out or data request (${requestType}). Contact: ${email || "not provided"}`,
-          botcheck: "",
-        }),
-      });
+    setStatus("submitting");
+    setErrorMessage("");
 
-      const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+    const result = await submitLead({
+      full_name: fullName || "Opt-out request",
+      work_email: email,
+      selected_offer: `Opt-Out (${requestType})`,
+      subject: `Opt-Out Request: Do-Not-Contact — RDX (${email})`,
+      source_page: typeof window !== "undefined" ? window.location.href : "",
+      message: `Opt-out or data request (${requestType}). Contact email: ${email}`,
+      extra_fields: {
+        request_type: requestType,
+      },
+      consent_given: true,
+      website,
+    });
 
-      if (res.ok && json?.success === true) {
-        setStatus("success");
-      } else {
-        throw new Error(json?.message ?? "Something went wrong. Please try again.");
-      }
-    } catch {
+    if (result.ok) {
+      setStatus("success");
+    } else {
       setStatus("error");
       setErrorMessage(
-        "We could not process your request automatically. Please email us directly at info@rdxrevenue.agency."
+        result.message ??
+          "We could not process your request automatically. Please email us directly at info@rdxrevenue.agency."
       );
     }
   }
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-success/40 bg-success/10 p-6">
-        <p className="text-sm text-foreground/80">
+      <div
+        role="status"
+        className="rounded-xl border border-success/40 bg-success/10 p-6"
+      >
+        <p className="text-base text-foreground/85">
           Thank you. Your request has been received. We will process it and
-          confirm by email if you provided one.
+          confirm by email.
         </p>
       </div>
     );
@@ -68,12 +77,24 @@ export function OptOutForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      {/* Honeypot field — hidden from users */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="opt-website">Website</label>
+        <input
+          id="opt-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="opt-type">What would you like to request?</Label>
         <select
           id="opt-type"
           name="request_type"
-          className="h-10 w-full rounded-lg border border-border-light bg-background px-3 text-sm text-foreground dark:border-border-dark dark:bg-surface-dark"
+          className="min-h-11 w-full rounded-lg border border-border-light bg-background px-3 text-base text-foreground dark:border-border-dark dark:bg-surface-dark"
           required
         >
           <option value="stop-outreach">Stop receiving outreach</option>
@@ -84,19 +105,38 @@ export function OptOutForm() {
 
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="opt-email">Your email address</Label>
-        <Input id="opt-email" name="email" type="email" placeholder="you@company.com" />
+        <Input
+          id="opt-email"
+          name="email"
+          type="email"
+          required
+          placeholder="you@company.com"
+          className="text-base"
+        />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="opt-name">Your name (optional)</Label>
-        <Input id="opt-name" name="full_name" placeholder="Your name" />
+        <Input
+          id="opt-name"
+          name="full_name"
+          placeholder="Your name"
+          className="text-base"
+        />
       </div>
 
       {status === "error" && (
-        <p className="text-sm text-warning" role="alert">{errorMessage}</p>
+        <p className="text-sm text-warning" role="alert">
+          {errorMessage}
+        </p>
       )}
 
-      <Button type="submit" loading={status === "submitting"}>
+      <Button
+        type="submit"
+        className="min-h-11 w-full text-base"
+        loading={status === "submitting"}
+        disabled={status === "submitting"}
+      >
         Submit request
       </Button>
     </form>
