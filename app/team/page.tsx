@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck, CheckCircle2, LineChart, MailCheck, PenLine, Target } from "lucide-react";
 import { CtaBand, PhotoHero, SectionHeading } from "@/components/sections/blocks";
 import { teamMembers, type TeamMember } from "@/lib/social-proof";
-import { photos } from "@/lib/photos";
+import { pexels } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Meet the RDX Team",
@@ -70,7 +70,7 @@ export default function TeamPage() {
         eyebrow={`${teamMembers.length} in-house specialists`}
         title="Meet the people who run your campaign."
         lead="No anonymous freelancers and no hand-offs to a call center. Each stage of your campaign has one owner — here is who they are, in the order you’ll meet their work."
-        image={photos.teamDesk}
+        image={pexels(7550286)}
         imageAlt="The RDX team working together"
       />
 
@@ -143,7 +143,7 @@ export default function TeamPage() {
       </section>
 
       <section className="relative isolate overflow-hidden bg-ink py-20 text-white">
-        <Image src={photos.softwareTeam} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+        <Image src={pexels(3182822)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title="Why one owner per stage matters" light lead="When something needs fixing, you know exactly who fixes it — and nothing falls between two people." />
           <ul className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -154,7 +154,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <CtaBand title="Want this team on your pipeline?" lead="Start with a 30-day pilot and see how the team works before any monthly commitment." image={photos.dealHandshake} />
+      <CtaBand title="Want this team on your pipeline?" lead="Start with a 30-day pilot and see how the team works before any monthly commitment." />
     </>
   );
 }

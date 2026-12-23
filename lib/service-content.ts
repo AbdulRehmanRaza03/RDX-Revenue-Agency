@@ -26,9 +26,12 @@ export interface ServiceContent {
   faqs: { q: string; a: string }[];
 }
 
-const VIDEO_DATA = "https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4";
-const VIDEO_TEAM = "https://videos.pexels.com/video-files/3255275/3255275-hd_1920_1080_25fps.mp4";
-const VIDEO_TECH = "https://videos.pexels.com/video-files/7710243/7710243-hd_1920_1080_30fps.mp4";
+// Each service page uses its own professional business video (Pexels license).
+const VIDEO_RESEARCH = "https://videos.pexels.com/video-files/3246669/3246669-hd_1920_1080_25fps.mp4";
+const VIDEO_DATA_DESK = "https://videos.pexels.com/video-files/8061562/8061562-hd_1920_1080_25fps.mp4";
+const VIDEO_OUTREACH = "https://videos.pexels.com/video-files/31867956/13575013_1920_1080_60fps.mp4";
+const VIDEO_REPORTING = "https://videos.pexels.com/video-files/7693468/7693468-hd_1920_1080_25fps.mp4";
+const VIDEO_SDR_TEAM = "https://videos.pexels.com/video-files/8865777/8865777-hd_1920_1080_25fps.mp4";
 
 export const serviceContent: Record<string, ServiceContent> = {
   "b2b-lead-generation": {
@@ -37,7 +40,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     headline: "Know exactly who to sell to before a single email goes out.",
     intro:
       "Most outbound fails before it starts — because the target list is too wide. We define your ideal customer profile with data, map the market and rank the accounts most likely to buy, so every later step works on the right companies.",
-    image: pexels(5439481),
+    image: pexels(8204355),
     imageAlt: "A sales team mapping their target market on a whiteboard",
     problemTitle: "Why campaigns aimed at “everyone” book no one",
     problems: [
@@ -64,7 +67,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     sampleTitle: "What your ICP document looks like",
     sampleLead: "A one-page summary your whole sales team can use — not a 40-slide deck.",
     bestFor: ["Teams starting outbound for the first time", "Companies entering a new country", "Founders whose referrals have slowed down"],
-    video: { src: VIDEO_DATA, caption: "Research first: every campaign starts with data, not guesses." },
+    video: { src: VIDEO_RESEARCH, caption: "Research first: every campaign starts with data, not guesses." },
     faqs: [
       { q: "How long does ICP research take?", a: "Usually 5–7 working days from the discovery call to the final ICP document and ranked account list." },
       { q: "Can you research more than one market?", a: "Yes. We regularly map the USA, UK, UAE and Asian markets in parallel and show account counts for each." },
@@ -147,7 +150,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     sampleTitle: "Every contact carries a verification status",
     sampleLead: "Placeholder data shown. Risky addresses are labelled, not hidden.",
     bestFor: ["Teams with an existing list that needs cleaning", "Anyone who has had domain or spam problems", "Companies sending at higher volume"],
-    video: { src: VIDEO_TECH, caption: "Verification runs before outreach — never after a bounce." },
+    video: { src: VIDEO_DATA_DESK, caption: "Verification runs before outreach — never after a bounce." },
     faqs: [
       { q: "What bounce rate should I expect?", a: "Our target is under 3% on verified lists, which keeps you inside the limits Google and Microsoft expect from bulk senders." },
       { q: "Can you clean my existing list?", a: "Yes. Send us the CSV and we verify, label and deduplicate it." },
@@ -189,7 +192,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     sampleTitle: "What a first email looks like",
     sampleLead: "An example structure. Real emails are written around each prospect’s research.",
     bestFor: ["B2B companies with a clear, valuable offer", "Teams that tried cold email and landed in spam", "Founders who want meetings without hiring SDRs"],
-    video: { src: VIDEO_TEAM, caption: "Personal messages, sent at a pace that keeps your domain healthy." },
+    video: { src: VIDEO_OUTREACH, caption: "Personal messages, sent at a pace that keeps your domain healthy." },
     faqs: [
       { q: "Do you send from my main domain?", a: "No. We use separate, similar domains so your main company domain is never put at risk." },
       { q: "How many emails are sent per day?", a: "We keep each inbox to a safe daily volume — typically 30–40 — and add inboxes rather than pushing volume." },
@@ -245,7 +248,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     headline: "Know every week what worked, what didn’t and what’s next.",
     intro:
       "Every week you receive a clear report: what reached the inbox, who replied, what they said and which meetings came from it — plus what we will change next week. No vanity open rates, no hidden numbers.",
-    image: pexels(7109243),
+    image: pexels(5831342),
     imageAlt: "An analyst reviewing a campaign performance dashboard",
     problemTitle: "Flying blind with outbound",
     problems: [
@@ -272,7 +275,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     sampleTitle: "The weekly report in your inbox",
     sampleLead: "Example figures. Your report shows your campaign’s real numbers.",
     bestFor: ["Founders who want clear, honest numbers", "Sales leaders reporting to a CEO or board", "Teams running several segments at once"],
-    video: { src: VIDEO_DATA, caption: "Numbers you can forward to your CEO — every week." },
+    video: { src: VIDEO_REPORTING, caption: "Numbers you can forward to your CEO — every week." },
     faqs: [
       { q: "Do you report open rates?", a: "We show them only as a rough signal. The report focuses on delivered emails, replies, interested prospects and meetings." },
       { q: "When do I receive the report?", a: "Every Monday by email, covering the previous week." },
@@ -328,7 +331,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     headline: "A trained outbound team, without hiring one.",
     intro:
       "Hiring an in-house SDR takes months and costs far more than a salary. With RDX you get researchers, copywriters, deliverability and a dedicated SDR for cold calls — working as an extension of your sales team from the first month.",
-    image: pexels(8191967),
+    image: pexels(8867628),
     imageAlt: "Sales development representatives on calls with headsets",
     problemTitle: "The real cost of an in-house SDR",
     problems: [
@@ -355,7 +358,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     sampleTitle: "How a booked call is handed over",
     sampleLead: "Example hand-off note. Your closers get one for every meeting.",
     bestFor: ["Companies that need pipeline now, not in six months", "Founders doing sales alone", "Teams testing a new market before hiring"],
-    video: { src: VIDEO_TEAM, caption: "An outbound team that works as part of yours." },
+    video: { src: VIDEO_SDR_TEAM, caption: "An outbound team that works as part of yours." },
     faqs: [
       { q: "Which package includes a dedicated SDR?", a: "The Scale package ($1,500/month) includes high-quality cold calling by a dedicated SDR. Growth includes light cold calling." },
       { q: "Does the SDR work in my time zone?", a: "Calls are made during your prospects’ business hours in the US, UK, UAE or Asia." },

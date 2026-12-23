@@ -38,9 +38,9 @@ export const industries: IndustryDetail[] = [
     headline: "More demos with the buyers who actually pay for software.",
     description:
       "SaaS teams live and die by pipeline. We find the companies that fit your product, the people who own the budget, and start conversations that turn into demos — so growth doesn’t depend on paid ads or referrals alone.",
-    image: pexels(39204830),
+    image: pexels(36706460),
     imageAlt: "A SaaS team reviewing growth charts in a modern office",
-    storyImage: pexels(7109243),
+    storyImage: pexels(34804001),
     challenges: [
       "Defining a focused ICP across a crowded market",
       "Reaching the economic buyer, not just users",
@@ -85,7 +85,7 @@ export const industries: IndustryDetail[] = [
       "IT service companies sell trust, and trust usually comes through referrals. We build a steady second channel: research-led outreach to companies that need what you deliver right now — new offices, cloud moves, security reviews, growing teams.",
     image: pexels(7988745),
     imageAlt: "IT professionals working together at computers",
-    storyImage: pexels(37730212),
+    storyImage: pexels(37730211),
     challenges: ["Long, multi-stakeholder sales cycles", "Differentiating commoditized IT services", "Pipeline that depends on referrals"],
     problems: [
       { title: "Referrals are unpredictable", body: "Some months bring three new clients, others bring none. It is hard to plan hiring or growth on that." },
@@ -124,7 +124,7 @@ export const industries: IndustryDetail[] = [
     headline: "A steady flow of new projects for your development team.",
     description:
       "Development agencies need the next project before the current one ends. We find companies that are planning to build — new products, rebuilds, AI features, extra capacity — and connect you with the founders and CTOs making that decision.",
-    image: pexels(6804084),
+    image: pexels(6804068),
     imageAlt: "A software development team working on a project together",
     storyImage: pexels(6805161),
     challenges: ["Feast-or-famine project pipeline", "Competing with cheaper offshore rates", "Reaching founders and CTOs directly"],
@@ -167,7 +167,7 @@ export const industries: IndustryDetail[] = [
       "Technology products often need explaining — and they have more than one buyer. We map the business and technical decision-makers in each target account and start conversations that make the value clear in a few lines.",
     image: pexels(37730212),
     imageAlt: "Data center servers with active equipment",
-    storyImage: pexels(8204363),
+    storyImage: pexels(19895882),
     challenges: ["Complex products that are hard to explain", "Technical and business buyers in every deal", "Long evaluation cycles"],
     problems: [
       { title: "The product is hard to explain", body: "Detailed technical descriptions lose busy executives in the first sentence." },
@@ -206,9 +206,9 @@ export const industries: IndustryDetail[] = [
     headline: "Fill your calendar with businesses that need your services.",
     description:
       "Marketing agencies, consultancies, recruiters and other B2B service firms often grow through word of mouth — until it slows down. We build a predictable outbound channel that brings in qualified conversations every month.",
-    image: pexels(7876662),
+    image: pexels(7693692),
     imageAlt: "Business partners shaking hands in an office",
-    storyImage: pexels(7640435),
+    storyImage: pexels(8112158),
     challenges: ["Growth limited by word of mouth", "Hard to show value before a call", "Founders too busy delivering to sell"],
     problems: [
       { title: "Growth stops when referrals stop", body: "Word of mouth is great but can’t be switched on when you need it." },
@@ -247,9 +247,9 @@ export const industries: IndustryDetail[] = [
     headline: "Conversations with leaders who need outside expertise.",
     description:
       "Consulting is sold on credibility and timing. We find companies going through the changes you help with — growth, restructuring, new leadership, new markets — and open conversations with the executives responsible.",
-    image: pexels(7640435),
+    image: pexels(36765732),
     imageAlt: "Consultants discussing documents with a client team",
-    storyImage: pexels(5439481),
+    storyImage: pexels(7642130),
     challenges: ["Reaching senior executives", "Selling expertise, not a product", "Timing outreach to business change"],
     problems: [
       { title: "Executives are hard to reach", body: "C-level inboxes are full. Generic messages are ignored or filtered by assistants." },

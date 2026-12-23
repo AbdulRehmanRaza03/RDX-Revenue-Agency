@@ -155,11 +155,11 @@ export function StepsTimeline({ title, lead, steps }: { title: string; lead?: st
   );
 }
 
-export function VideoBand({ src, caption, poster }: { src: string; caption: string; poster?: string }) {
+export function VideoBand({ src, caption }: { src: string; caption: string }) {
   return (
     <section className="bg-white px-4 pb-20 sm:px-6 lg:px-8">
       <figure className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-ink">
-        <video className="aspect-[21/9] w-full object-cover opacity-80" autoPlay muted loop playsInline preload="metadata" poster={poster} aria-hidden="true">
+        <video className="aspect-[21/9] w-full object-cover opacity-80" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
           <source src={src} type="video/mp4" />
         </video>
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent px-8 pb-8 pt-20 font-display text-2xl font-bold tracking-tight text-white sm:px-12 sm:text-3xl">
@@ -215,11 +215,10 @@ export function FaqList({ faqs, title = "Common questions" }: { faqs: { q: strin
   );
 }
 
-export function CtaBand({ title, lead, image }: { title: string; lead: string; image?: string }) {
+export function CtaBand({ title, lead }: { title: string; lead: string }) {
   return (
     <section className="bg-white px-4 py-20 sm:px-6 lg:px-8">
       <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-accent px-7 py-14 text-white sm:px-12 sm:py-16 lg:px-16">
-        {image && <Image src={image} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-20 mix-blend-luminosity" />}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-accent via-accent/95 to-accent/70" />
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">

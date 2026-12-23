@@ -2,7 +2,6 @@ import Image from "next/image";
 import { MapPin, MessageSquareQuote, ShieldCheck } from "lucide-react";
 import { CheckList, CtaBand, FaqList, PhotoHero, ProblemBand, SectionHeading, StepsTimeline } from "@/components/sections/blocks";
 import { markets } from "@/lib/markets";
-import { photos } from "@/lib/photos";
 
 export function MarketPage({ slug }: { slug: "usa" | "uk" }) {
   const m = markets[slug];
@@ -69,7 +68,7 @@ export function MarketPage({ slug }: { slug: "usa" | "uk" }) {
       </section>
 
       <FaqList faqs={m.faqs} />
-      <CtaBand title={`Ready to open the ${m.short} market?`} lead="Start with a paid 30-day pilot. We plan the first campaign with you on a free call." image={photos.dealHandshake} />
+      <CtaBand title={`Ready to open the ${m.short} market?`} lead="Start with a paid 30-day pilot. We plan the first campaign with you on a free call." />
     </>
   );
 }

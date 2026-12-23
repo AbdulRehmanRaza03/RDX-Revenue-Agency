@@ -5,7 +5,7 @@ import { legalConfig } from "@/lib/legal";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "How RDX Revenue Agency uses cookies, local storage, and similar technologies. No first-party analytics or advertising cookies are currently used.",
+    "How RDX Revenue Agency uses cookies and similar technologies: no advertising or tracking cookies, cookieless first-party visitor statistics, and security cookies for the private admin area only.",
   alternates: { canonical: "/cookie-policy" },
   robots: { index: false, follow: true },
 };
@@ -61,20 +61,16 @@ export default function CookiePolicyPage() {
           title: "Our Current Use of Cookies and Tracking Technologies",
           body: (
             <>
-              <P>Based on our latest internal website audit, RDX currently does not intentionally deploy first-party cookies for analytics, advertising, visitor profiling, or behavioural tracking through its application code.</P>
-              <P>Our audit also identified no active integrations for:</P>
+              <P>In short: <strong>public visitors receive no cookies from RDX.</strong> We do not use advertising cookies, tracking pixels or cross-site trackers.</P>
+              <P>Our website does not include:</P>
               <ul className="list-disc pl-6 flex flex-col gap-1.5">
-                <li>Google Analytics 4.</li>
-                <li>Google Tag Manager.</li>
-                <li>Meta Pixel.</li>
-                <li>LinkedIn Insight Tag.</li>
-                <li>Microsoft Clarity.</li>
-                <li>Hotjar.</li>
-                <li>Other comparable advertising or behavioural analytics trackers.</li>
+                <li>Google Analytics 4 or Google Tag Manager.</li>
+                <li>Meta Pixel or LinkedIn Insight Tag.</li>
+                <li>Microsoft Clarity, Hotjar or session-recording tools.</li>
+                <li>Any other advertising or cross-site behavioural tracker.</li>
               </ul>
-              <P>We currently do not use these technologies to monitor visitors’ browsing activity across our website.</P>
-              <P>However, certain website features and third-party embedded services may use technologies that are outside our direct control.</P>
-              <P>We will update this policy if our website’s cookie or tracking practices change.</P>
+              <P>We do run our own privacy-friendly visitor statistics (explained in the “Website Analytics” section below). They work without cookies and without storing anything on your device.</P>
+              <P>The only cookies our own code sets belong to the private admin area, which only the site owner uses (see “Admin Area Security Cookies”).</P>
             </>
           ),
         },
@@ -122,10 +118,22 @@ export default function CookiePolicyPage() {
           title: "Website Analytics and Performance Monitoring",
           body: (
             <>
-              <P>At the time of our latest internal audit, RDX does not have an active third-party website analytics or behavioural tracking integration in its application code.</P>
-              <P>This means we currently do not use integrated analytics trackers to measure individual visitor journeys, create behavioural profiles, or track advertising conversions.</P>
-              <P>We may introduce analytics and performance measurement tools in the future to better understand website performance and improve our services.</P>
-              <P>If such technologies are introduced, we will update this policy and implement any consent mechanisms required by applicable laws before activating non-essential tracking.</P>
+              <P>We measure how our website is used with a simple first-party statistics system that we built and host ourselves. No third-party analytics company receives this data.</P>
+              <P><strong>What is recorded for each page view:</strong> the page address and title, the referring website, campaign tags in the link (UTM), the approximate country, region and city (worked out by our hosting provider, Vercel, from the connection), the device type, browser and operating system, screen width, and how long the page was open. Clicks on key buttons, such as booking a call, are counted as events.</P>
+              <P><strong>How we count visitors without cookies:</strong> to tell unique visitors apart, our server creates a one-way scrambled code (a “hash”) from the connection address, the browser description and a secret value that changes every day. The code cannot be turned back into an IP address, and because the secret changes daily, the same visitor cannot be followed from one day to the next. <strong>We do not store visitors’ IP addresses.</strong></P>
+              <P><strong>Nothing is saved on your device.</strong> A temporary session number is kept only in the page’s memory and disappears when you reload or close the tab.</P>
+              <P><strong>Your choice is respected:</strong> if your browser sends a “Do Not Track” signal, no statistics are recorded. Known bots and crawlers are ignored.</P>
+              <P>Because this system does not store or read information on your device and cannot identify you, it does not require a cookie banner. We use the statistics only to understand which pages are useful and to improve the website. They are never sold or used for advertising.</P>
+            </>
+          ),
+        },
+        {
+          id: "admin-cookies",
+          title: "Admin Area Security Cookies",
+          body: (
+            <>
+              <P>Our website has a private admin dashboard used only by the site owner to read form submissions and visitor statistics. It is protected by a password and an authenticator-app code.</P>
+              <P>When the owner signs in, two security cookies are set: one that holds a random sign-in token and one that briefly connects the two sign-in steps. They are HttpOnly (scripts cannot read them), Secure (sent only over HTTPS) and SameSite=Strict (never sent by other websites). They are never set for public visitors.</P>
             </>
           ),
         },
@@ -166,41 +174,39 @@ export default function CookiePolicyPage() {
           title: "Categories of Cookies and Similar Technologies",
           body: (
             <>
-              <P>Our website may use or encounter the following categories of technologies as its functionality evolves:</P>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-border-light dark:border-border-dark">
-                      <th className="py-2 pr-4 font-semibold text-foreground">Category</th>
-                      <th className="py-2 font-semibold text-foreground">Purpose</th>
+                      <th className="py-2 pr-4 font-semibold text-foreground">Name</th>
+                      <th className="py-2 pr-4 font-semibold text-foreground">Type and who receives it</th>
+                      <th className="py-2 pr-4 font-semibold text-foreground">Purpose</th>
+                      <th className="py-2 font-semibold text-foreground">Duration</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border-light dark:divide-border-dark">
                     <tr>
-                      <td className="py-2 pr-4 font-medium text-foreground/80">Essential Technologies</td>
-                      <td className="py-2 text-foreground/70">Support website functionality, security, and necessary operations</td>
+                      <td className="py-2 pr-4"><code className="rounded bg-surface-light px-1.5 py-0.5 font-mono text-xs dark:bg-surface-dark">__Host-rdx_admin</code></td>
+                      <td className="py-2 pr-4 text-foreground/70">Strictly necessary cookie, admin only</td>
+                      <td className="py-2 pr-4 text-foreground/70">Keeps the site owner signed in to the private dashboard</td>
+                      <td className="py-2 text-foreground/70">12 hours or until sign-out</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 font-medium text-foreground/80">Functional Technologies</td>
-                      <td className="py-2 text-foreground/70">Remember visitor preferences and support requested features</td>
+                      <td className="py-2 pr-4"><code className="rounded bg-surface-light px-1.5 py-0.5 font-mono text-xs dark:bg-surface-dark">__Host-rdx_pending</code></td>
+                      <td className="py-2 pr-4 text-foreground/70">Strictly necessary cookie, admin only</td>
+                      <td className="py-2 pr-4 text-foreground/70">Links the password step to the authenticator-code step during sign-in</td>
+                      <td className="py-2 text-foreground/70">A few minutes</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 font-medium text-foreground/80">Analytics Technologies</td>
-                      <td className="py-2 text-foreground/70">Measure website traffic, engagement, and performance</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 pr-4 font-medium text-foreground/80">Marketing Technologies</td>
-                      <td className="py-2 text-foreground/70">Measure campaign performance and advertising interactions</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 pr-4 font-medium text-foreground/80">Third-Party Technologies</td>
-                      <td className="py-2 text-foreground/70">Support embedded content and external services</td>
+                      <td className="py-2 pr-4"><code className="rounded bg-surface-light px-1.5 py-0.5 font-mono text-xs dark:bg-surface-dark">rdx_failed_lead</code></td>
+                      <td className="py-2 pr-4 text-foreground/70">Local storage, only after a failed form submission</td>
+                      <td className="py-2 pr-4 text-foreground/70">Keeps your message so it can be sent again and is not lost</td>
+                      <td className="py-2 text-foreground/70">Until it is sent or you clear your browser storage</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <P>These categories describe potential technology purposes and do not mean that every category is currently active on our website.</P>
-              <P>At the time of our latest audit, no first-party analytics or advertising cookies were identified in the application code.</P>
+              <P>Public visitors normally receive none of these. There are no analytics, functional preference or marketing cookies on this website.</P>
             </>
           ),
         },
@@ -209,18 +215,8 @@ export default function CookiePolicyPage() {
           title: "Cookie Consent and User Choices",
           body: (
             <>
-              <P>RDX aims to respect visitor choices regarding cookies and similar technologies.</P>
-              <P>Where applicable laws require consent, we will obtain the necessary permission before activating non-essential technologies that store or access information on a visitor’s device.</P>
-              <P>Depending on the technologies implemented, visitors may be provided with options to:</P>
-              <ul className="list-disc pl-6 flex flex-col gap-1.5">
-                <li>Accept optional cookies.</li>
-                <li>Reject non-essential cookies.</li>
-                <li>Customize cookie preferences.</li>
-                <li>Withdraw or change previously provided consent.</li>
-              </ul>
-              <P>Strictly necessary technologies may operate without consent where an applicable legal exemption permits their use.</P>
-              <P>We do not consider continued website browsing, by itself, to be valid consent where affirmative consent is legally required.</P>
-              <P>If our website introduces analytics, advertising, or other non-essential tracking technologies, we will update our consent mechanisms and this policy accordingly.</P>
+              <P>Because public visitors receive no non-essential cookies, we do not show a cookie banner. The admin cookies above are strictly necessary for a service the site owner requests (signing in), so they are allowed without consent under the UK PECR, the EU ePrivacy rules and similar laws.</P>
+              <P>If we ever add analytics, advertising or other non-essential cookies, we will ask for your consent first and update this policy before switching them on. Continued browsing will never be treated as consent.</P>
             </>
           ),
         },
@@ -268,11 +264,9 @@ export default function CookiePolicyPage() {
           title: "Data Retention",
           body: (
             <>
-              <P>Cookie and browser-storage retention periods depend on the relevant technology and its configuration.</P>
-              <P>Our application audit identified the use of local storage for failed lead-submission recovery. It did not establish a definitive expiry period for this information.</P>
-              <P>Third-party providers may maintain their own cookies, logs, or technical records according to their respective retention practices.</P>
-              <P>Information submitted through lead-generation forms is managed separately from cookie storage.</P>
-              <P>For further details about personal information retention, visitors should refer to our <a href="/privacy-policy" className="text-accent underline">Privacy Policy</a>.</P>
+              <P>Admin cookies expire after 12 hours or at sign-out. The failed-form copy in local storage stays until it is sent or you clear your browser storage.</P>
+              <P>Our cookieless visitor statistics are kept for up to 13 months so we can compare seasons, and are then deleted.</P>
+              <P>Third-party providers may keep their own technical logs under their own policies. For how long we keep form submissions and other personal information, see our <a href="/privacy-policy" className="text-accent underline">Privacy Policy</a>.</P>
             </>
           ),
         },

@@ -36,8 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog", priority: 0.8 },
     { path: "/contact", priority: 0.8 },
     { path: "/growth-audit", priority: 0.9 },
-    // Legal pages are noindex (kept accessible but not in the sitemap).
-    // /case-studies and /testimonials are noindex until real, approved data exists.
+    { path: "/acceptable-use-and-anti-spam", priority: 0.4 },
+    // Other legal pages are noindex. /testimonials stays noindex until approved quotes exist.
+    ...(caseStudies.some((c) => c.approved && c.nameUseConsent) ? [{ path: "/case-studies", priority: 0.7 }] : []),
   ];
 
   const staticEntries = staticRoutes.map((route) => ({

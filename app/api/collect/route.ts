@@ -1,5 +1,6 @@
 import { readJson, str } from "@/lib/server/api";
 import { databaseConfigured, run } from "@/lib/server/db";
+import { purgeExpired } from "@/lib/server/retention";
 import { parseUserAgent, readRequestInfo, visitorId } from "@/lib/server/request-info";
 
 /**
@@ -82,5 +83,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("[analytics] write failed", err);
   }
+  // Roughly once per 200 page views, delete records past their retention period.
+  if (Math.random() < 0.005) await purgeExpired(now);
   return new Response(null, { status: 204 });
 }

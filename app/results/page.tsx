@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const marketImages: Record<string, string> = {
-  "United States": pexels(36733316),
-  "United Kingdom": pexels(5439481),
-  "United Arab Emirates": pexels(8204363),
-  Asia: pexels(6804071),
+  "United States": pexels(1634276),
+  "United Kingdom": pexels(7245312),
+  "United Arab Emirates": pexels(35665805),
+  Asia: pexels(20768136),
 };
 
 const howCounted = [
@@ -38,7 +38,7 @@ export default function ResultsPage() {
         eyebrow={asOf ? `Results as of ${asOf}` : "Results"}
         title="Results so far — counted honestly."
         lead="What our outbound work has produced for clients across four markets, counted from campaign records the same way we report to clients."
-        image={pexels(36733313)}
+        image={pexels(39204825)}
         imageAlt="A team reviewing campaign results"
       />
 
@@ -97,7 +97,7 @@ export default function ResultsPage() {
             {marketsCovered.map((m) => (
               <li key={m.name} className="overflow-hidden rounded-3xl border border-border-light bg-white">
                 <div className="relative aspect-[4/3]">
-                  <Image src={marketImages[m.name] ?? photos.hero} alt="" fill sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 100vw" className="object-cover" />
+                  <Image src={marketImages[m.name]} alt="" fill sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 100vw" className="object-cover" />
                 </div>
                 <div className="p-6">
                   <p className="font-display text-xl font-bold">{m.name}</p>
@@ -131,7 +131,7 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      <CtaBand title="Want results like these in your market?" lead="Start with a paid 30-day pilot. We plan it with you on a free call." image={photos.dealHandshake} />
+      <CtaBand title="Want results like these in your market?" lead="Start with a paid 30-day pilot. We plan it with you on a free call." />
     </>
   );
 }

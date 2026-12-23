@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Check, X } from "lucide-react";
 import { CtaBand, PhotoHero, SectionHeading } from "@/components/sections/blocks";
 import { whyChooseRdX } from "@/lib/social-proof";
-import { pexels, photos } from "@/lib/photos";
+import { pexels } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Why Choose RDX for B2B Lead Generation",
@@ -30,10 +30,10 @@ const firstMonth = [
 ];
 
 const reasons = [
-  { image: pexels(36733313), ...whyChooseRdX[0] },
-  { image: pexels(8555673), ...whyChooseRdX[1] },
-  { image: pexels(7109243), ...whyChooseRdX[2] },
-  { image: pexels(5668512), ...whyChooseRdX[3] },
+  { image: pexels(39190532), ...whyChooseRdX[0] },
+  { image: pexels(5668492), ...whyChooseRdX[1] },
+  { image: pexels(6476260), ...whyChooseRdX[2] },
+  { image: pexels(6953835), ...whyChooseRdX[3] },
 ];
 
 export default function WhyRdxPage() {
@@ -44,7 +44,7 @@ export default function WhyRdxPage() {
         eyebrow="Why RDX"
         title="Outbound that respects your buyers — and your brand."
         lead="Most companies that tried cold email were burned by volume: bought lists, spam folders, damaged domains. We built RDX to do the opposite."
-        image={photos.hero}
+        image={pexels(39204813)}
         imageAlt="A team reviewing growth results together"
       />
 
@@ -116,7 +116,7 @@ export default function WhyRdxPage() {
         </div>
       </section>
 
-      <CtaBand title="See the difference in 30 days." lead="A paid $500 pilot, no long-term contract. Plan it with us on a free call." image={photos.dealHandshake} />
+      <CtaBand title="See the difference in 30 days." lead="A paid $500 pilot, no long-term contract. Plan it with us on a free call." />
     </>
   );
 }

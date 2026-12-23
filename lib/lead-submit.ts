@@ -10,6 +10,8 @@
  * never lost.
  */
 
+import { sessionId } from "@/components/analytics/Tracker";
+
 export interface LeadSubmitPayload {
   full_name: string;
   work_email: string;
@@ -164,12 +166,7 @@ function formName(payload: LeadSubmitPayload): string {
 /** Save a private copy of the submission in the site's own database. */
 async function storeLead(payload: LeadSubmitPayload, delivered: boolean) {
   try {
-    let sid = "";
-    try {
-      sid = sessionStorage.getItem("rdx_sid") ?? "";
-    } catch {
-      sid = "";
-    }
+    const sid = sessionId();
     await fetch("/api/leads", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

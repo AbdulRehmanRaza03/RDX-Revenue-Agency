@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Radar, Users } from "lucide-react";
 import { industries } from "@/lib/industries";
 import { CheckList, CtaBand, FaqList, PhotoHero, ProblemBand, SectionHeading } from "@/components/sections/blocks";
-import { photos } from "@/lib/photos";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -126,9 +125,6 @@ export default async function IndustryDetailPage({ params }: PageProps) {
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/industries/${o.slug}`} className="group block overflow-hidden rounded-3xl border border-border-light bg-white transition-all hover:-translate-y-1">
-                  <div className="relative aspect-[16/9]">
-                    <Image src={o.image} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
-                  </div>
                   <div className="p-6">
                     <p className="flex items-center justify-between font-display text-xl font-bold group-hover:text-accent">
                       {o.name} <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
@@ -142,7 +138,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <CtaBand title={`Let’s plan your ${industry.shortName} campaign.`} lead="A free 30-minute call to look at your ideal customers and markets. You leave with a plan either way." image={photos.dealHandshake} />
+      <CtaBand title={`Let’s plan your ${industry.shortName} campaign.`} lead="A free 30-minute call to look at your ideal customers and markets. You leave with a plan either way." />
     </>
   );
 }

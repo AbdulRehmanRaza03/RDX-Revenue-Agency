@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { caseStudies, stats } from "@/lib/social-proof";
 import { PhotoHero } from "@/components/sections/blocks";
-import { photos } from "@/lib/photos";
+import { pexels } from "@/lib/photos";
 import { CtaButtons } from "@/components/ui/cta-buttons";
 
 const published = caseStudies.filter((cs) => cs.approved && cs.nameUseConsent);
@@ -27,7 +27,7 @@ export default function CaseStudiesPage() {
         eyebrow="Case studies"
         title="How we build pipeline for B2B companies."
         lead="The challenge, what we did phase by phase, and what changed for the client — told in full, with client details anonymized by agreement."
-        image={photos.softwareTeam}
+        image={pexels(7108454)}
         imageAlt="A software team working on a client project"
       />
 

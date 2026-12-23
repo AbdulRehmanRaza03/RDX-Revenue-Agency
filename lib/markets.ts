@@ -27,9 +27,9 @@ export const markets: Record<"usa" | "uk", MarketContent> = {
     headline: "Book meetings with US decision-makers — from anywhere.",
     intro:
       "The US is the largest B2B market in the world, and the most crowded inbox. We research US accounts, verify every contact and run outreach timed for American business hours, so your team talks to buyers who are ready to listen.",
-    image: pexels(36733316),
+    image: pexels(19342489),
     imageAlt: "A US business team discussing sales strategy in a meeting",
-    storyImage: pexels(8555673),
+    storyImage: pexels(39853100),
     facts: [
       { label: "Time zones covered", value: "EST · CST · MST · PST" },
       { label: "Law we follow", value: "CAN-SPAM Act" },
@@ -78,9 +78,9 @@ export const markets: Record<"usa" | "uk", MarketContent> = {
     headline: "Outbound that works in the UK — polite, relevant and compliant.",
     intro:
       "UK buyers value relevance, restraint and respect for their time — and the data rules are strict. We run research-led outreach that follows UK GDPR and PECR, written in a tone that suits British business.",
-    image: pexels(39204828),
+    image: pexels(34833719),
     imageAlt: "A UK business meeting in a modern office",
-    storyImage: pexels(5439481),
+    storyImage: pexels(8554068),
     facts: [
       { label: "Time zone", value: "GMT / BST" },
       { label: "Rules we follow", value: "UK GDPR · PECR" },

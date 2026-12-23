@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarCheck, FileSearch, Handshake, LineChart, Mail, Search, ShieldCheck, Users } from "lucide-react";
 import { CtaBand, PhotoHero, SectionHeading, VideoBand } from "@/components/sections/blocks";
-import { pexels, photos } from "@/lib/photos";
+import { pexels } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Our B2B Lead Generation Process",
@@ -15,7 +15,7 @@ const phases = [
   {
     phase: "Phase 1 · Plan",
     when: "Week 1",
-    image: pexels(5439481),
+    image: pexels(17724742),
     summary: "We learn your business and decide exactly who to target.",
     stages: [
       { icon: Handshake, title: "Client onboarding", body: "A strategy call about your offer, best customers, deal size and what a qualified meeting means for you.", you: "A 45-minute call and access to your calendar" },
@@ -25,7 +25,7 @@ const phases = [
   {
     phase: "Phase 2 · Build",
     when: "Weeks 1–2",
-    image: pexels(36733313),
+    image: pexels(7947749),
     summary: "We build a clean, verified list — and a safe way to email it.",
     stages: [
       { icon: FileSearch, title: "Company discovery", body: "Matching companies are pulled from several data sources, researched and ranked by fit and signal.", you: "Nothing — we do it" },
@@ -36,7 +36,7 @@ const phases = [
   {
     phase: "Phase 3 · Launch",
     when: "Weeks 3–4",
-    image: pexels(4174742),
+    image: pexels(5386485),
     summary: "Personal messages go out at a pace that protects your reputation.",
     stages: [
       { icon: Mail, title: "Personalized outreach", body: "Sequences written around each prospect’s research, sent in their business hours, followed up over 2–3 weeks.", you: "Approve the messages before launch" },
@@ -46,7 +46,7 @@ const phases = [
   {
     phase: "Phase 4 · Improve",
     when: "Every week",
-    image: pexels(7109243),
+    image: pexels(7876664),
     summary: "We measure, report honestly and make the next week better.",
     stages: [
       { icon: LineChart, title: "Monitoring & reporting", body: "Inbox health checked daily; a weekly report on delivered emails, replies, interest and meetings — with next week’s changes.", you: "Read a 5-minute report" },
@@ -62,7 +62,7 @@ export default function ProcessPage() {
         eyebrow="Our process"
         title="How an RDX campaign runs, from first call to booked meeting."
         lead="Four phases and eight stages, the same for every client. You always know what is happening, what you need to do and what you get."
-        image={photos.hero}
+        image={pexels(39204819)}
         imageAlt="A team planning an outbound campaign"
         chips={["Plan", "Build", "Launch", "Improve"]}
       />
@@ -107,7 +107,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <VideoBand src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4" caption="Research first, outreach second — every single campaign." poster={photos.analytics} />
+      <VideoBand src="https://videos.pexels.com/video-files/8425717/8425717-hd_1920_1080_25fps.mp4" caption="Research first, outreach second — every single campaign." />
 
       <section className="bg-ink py-20 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -128,7 +128,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <CtaBand title="Start phase 1 this week." lead="Book a free 30-minute strategy call. That call is the onboarding step." image={photos.dealHandshake} />
+      <CtaBand title="Start phase 1 this week." lead="Book a free 30-minute strategy call. That call is the onboarding step." />
     </>
   );
 }

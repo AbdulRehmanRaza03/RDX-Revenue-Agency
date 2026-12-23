@@ -16,6 +16,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
+      meta={{ effectiveDate: e.effectiveDate, lastUpdated: e.privacyLastUpdated, website: e.websiteUrl, contact: e.contactEmail }}
       intro={`${e.entityName} (“RDX”, “we”, “our”, or “us”) is committed to protecting the privacy, confidentiality, and security of personal and business information. This Privacy Policy explains how we collect, use, process, store, disclose, and protect information when you visit our website, communicate with us, or use our services.`}
       sections={[
         {
@@ -65,9 +66,8 @@ export default function PrivacyPolicyPage() {
               </ul>
               <P><strong>Technical Information</strong></P>
               <ul className="list-disc pl-6 flex flex-col gap-1.5">
-                <li>IP address and browser information.</li>
-                <li>Device type, operating system, and website usage information.</li>
-                <li>Website interaction and diagnostic information, where applicable.</li>
+                <li>Pages visited, referring website, approximate location (country, region, city), device type, browser, operating system and screen size, collected by our own cookieless statistics (see “Website Visitor Statistics”). Visitors’ IP addresses are not stored.</li>
+                <li>For the site owner’s admin sign-ins only: IP address, browser description and time of each sign-in attempt, kept for security.</li>
               </ul>
               <P>We collect only information that is reasonably relevant to our business activities and service delivery.</P>
             </>
@@ -85,9 +85,47 @@ export default function PrivacyPolicyPage() {
                 <li>Publicly available professional profiles and company websites.</li>
                 <li>Authorized business intelligence and prospect research platforms.</li>
                 <li>Third-party service providers and business databases.</li>
-                <li>Website analytics and similar technologies, where enabled.</li>
+                <li>Our own first-party, cookieless website statistics.</li>
               </ul>
               <P>We do not intentionally seek sensitive personal information for routine B2B prospecting activities.</P>
+            </>
+          ),
+        },
+        {
+          id: "website-analytics",
+          title: "Website Visitor Statistics",
+          body: (
+            <>
+              <P>We run our own simple statistics system to understand which pages are useful. It is hosted with our website and no third-party analytics company receives the data.</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li><strong>What is recorded:</strong> page address and title, referring site, campaign tags (UTM), approximate country, region and city provided by our host Vercel, device type, browser, operating system, screen width, language, time on page, and clicks on key buttons such as “Book a call”.</li>
+                <li><strong>No IP addresses stored:</strong> unique visitors are counted with a one-way code made from the connection address, browser description and a secret that changes every day. It cannot be reversed and cannot follow you across days.</li>
+                <li><strong>No cookies, nothing on your device:</strong> a temporary session number exists only in the page’s memory.</li>
+                <li><strong>Do Not Track respected:</strong> if your browser sends this signal, nothing is recorded. Bots are ignored.</li>
+                <li><strong>Purpose and legal basis:</strong> improving our website, based on our legitimate interest. The statistics are never sold, shared for advertising or combined with other data to identify you.</li>
+              </ul>
+            </>
+          ),
+        },
+        {
+          id: "form-submissions",
+          title: "Form Submissions and Our Database",
+          body: (
+            <>
+              <P>When you use a form on our website (contact, strategy call, growth diagnostic or opt-out), we receive the details you enter, such as your name, work email, company, role, the service you are interested in and your message, together with the page you used and the time.</P>
+              <P>Each submission is emailed to us through Web3Forms and a copy is stored in our private database, hosted with our website provider (Vercel, with a Turso/libSQL database). The copy lets us reply reliably, track the status of your request and honour opt-outs.</P>
+              <P>Only the site owner can read this database, through an admin dashboard protected by a password and an authenticator-app code. Every sign-in, status change, export and deletion is written to an activity log.</P>
+              <P>Our legal basis is taking steps you asked for before a possible contract, and our legitimate interest in answering business enquiries. You can ask us to delete your submission at any time.</P>
+            </>
+          ),
+        },
+        {
+          id: "admin-security",
+          title: "Admin Dashboard Security Records",
+          body: (
+            <>
+              <P>To protect your data, we record each attempt to sign in to our admin dashboard: the email entered, the IP address, the browser description, the time and whether it succeeded. Repeated failures lock the sign-in for 15 minutes.</P>
+              <P>These records concern the site owner and anyone trying to break in, not ordinary visitors. They are used only for security.</P>
             </>
           ),
         },
@@ -199,9 +237,16 @@ export default function PrivacyPolicyPage() {
           title: "Data Retention",
           body: (
             <>
-              <P>We retain personal information only for as long as reasonably necessary to fulfill the purposes for which it was collected, including service delivery, business administration, contractual requirements, and legal obligations.</P>
-              <P>Retention periods may vary depending on the type of information, its purpose, and applicable legal requirements.</P>
-              <P>When information is no longer required, we take reasonable steps to securely delete, anonymize, or otherwise dispose of it.</P>
+              <P>We keep personal information only as long as it is needed:</P>
+              <ul className="list-disc pl-6 flex flex-col gap-1.5">
+                <li><strong>Website visitor statistics:</strong> up to 13 months, then deleted automatically.</li>
+                <li><strong>Form submissions:</strong> while we are talking with you or working together, and then for up to 24 months unless the law requires longer. You can ask us to delete them sooner.</li>
+                <li><strong>Opt-out (suppression) records:</strong> kept for as long as we do outreach, so that we never contact you again. We keep only what is needed for this, usually your email address or domain.</li>
+                <li><strong>Admin sign-in attempts:</strong> 90 days, then deleted automatically.</li>
+                <li><strong>Admin activity log:</strong> 12 months, then deleted automatically.</li>
+                <li><strong>Client and contract records:</strong> as long as required for accounting and legal obligations.</li>
+              </ul>
+              <P>When information is no longer required, we delete or anonymise it securely.</P>
             </>
           ),
         },
@@ -254,9 +299,9 @@ export default function PrivacyPolicyPage() {
           title: "Cookies and Tracking Technologies",
           body: (
             <>
-              <P>Our website may use cookies and similar technologies to support essential functionality, improve website performance, and understand visitor interactions.</P>
-              <P>Non-essential analytics or marketing cookies will be used only where permitted and with consent where required by applicable law.</P>
-              <P>For additional information, please review our separate <a href="/cookie-policy" className="text-accent underline">Cookie Policy</a>.</P>
+              <P>Public visitors receive no cookies from RDX: no advertising, tracking or analytics cookies. Our visitor statistics work without cookies.</P>
+              <P>The only cookies our own code sets are strictly necessary security cookies for the site owner’s admin sign-in. A copy of a form message is kept in your browser’s local storage only if sending fails, so it can be retried.</P>
+              <P>Full details are in our <a href="/cookie-policy" className="text-accent underline">Cookie Policy</a>.</P>
             </>
           ),
         },

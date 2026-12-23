@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { industries } from "@/lib/industries";
 import { CtaBand, PhotoHero, SectionHeading } from "@/components/sections/blocks";
-import { photos } from "@/lib/photos";
+import { pexels } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Industries We Serve",
@@ -21,7 +21,7 @@ export default function IndustriesPage() {
         eyebrow="Industries"
         title="Outbound built around how your industry buys."
         lead="A SaaS demo, an IT contract and a consulting engagement are sold in very different ways. We tailor the targeting, the buying signals and the message to each one."
-        image={photos.softwareTeam}
+        image={pexels(3153207)}
         imageAlt="A technology team working together"
         chips={["SaaS", "IT services", "Software development", "Technology", "B2B services", "Consulting"]}
       />
@@ -52,7 +52,7 @@ export default function IndustriesPage() {
           </ul>
         </div>
       </section>
-      <CtaBand title="Not sure your industry fits?" lead="Tell us what you sell and who buys it. We’ll tell you honestly whether outbound will work." image={photos.dealHandshake} />
+      <CtaBand title="Not sure your industry fits?" lead="Tell us what you sell and who buys it. We’ll tell you honestly whether outbound will work." />
     </>
   );
 }

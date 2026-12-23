@@ -6,7 +6,7 @@ import { CtaBand, SectionHeading } from "@/components/sections/blocks";
 import { founder, journey, rdxResponsibilities } from "@/lib/founder";
 import { siteConfig } from "@/lib/siteConfig";
 import { baseUrl } from "@/lib/seo";
-import { pexels, photos } from "@/lib/photos";
+import { pexels } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: `${founder.name} — Founder of RDX Revenue Agency`,
@@ -115,7 +115,7 @@ export default function FounderPage() {
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-[0_40px_80px_-45px_rgb(8_11_17/0.5)]">
-            <Image src={pexels(5439481)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src={pexels(7675006)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
           <div>
             <SectionHeading title={`What ${founder.name.split(" ")[0]} leads at RDX`} />
@@ -150,7 +150,7 @@ export default function FounderPage() {
         </div>
       </section>
 
-      <CtaBand title={`Talk to ${founder.name.split(" ")[0]} directly.`} lead="Every first call is with the founder. Bring your offer and your target market — leave with a plan." image={photos.dealHandshake} />
+      <CtaBand title={`Talk to ${founder.name.split(" ")[0]} directly.`} lead="Every first call is with the founder. Bring your offer and your target market — leave with a plan." />
     </>
   );
 }

@@ -22,7 +22,7 @@ export default function GrowthAuditPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-ink text-white">
-        <Image src={pexels(7109243)} alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-25" />
+        <Image src={pexels(6801636)} alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-25" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/85 to-ink" />
         <div className="mx-auto max-w-7xl px-4 pb-40 pt-14 sm:px-6 lg:px-8 lg:pt-20">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[14px] font-semibold">Free · 2 minutes · instant result</p>

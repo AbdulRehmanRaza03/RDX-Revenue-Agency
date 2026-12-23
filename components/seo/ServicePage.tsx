@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Target } from "lucide-react";
 import {
@@ -14,7 +13,6 @@ import {
 import { ServiceSample } from "@/components/sections/ServiceSample";
 import { baseUrl } from "@/lib/seo";
 import { serviceContent } from "@/lib/service-content";
-import { photos } from "@/lib/photos";
 
 /**
  * Full service page: photo hero, the problem, how we run it step by step,
@@ -54,7 +52,7 @@ export function ServicePage({ slug }: { slug: string }) {
 
       <StepsTimeline title="How we run it, step by step" lead="The same checked process for every client. You can see what each step hands over to the next." steps={s.steps} />
 
-      {s.video && <VideoBand src={s.video.src} caption={s.video.caption} poster={s.image} />}
+      {s.video && <VideoBand src={s.video.src} caption={s.video.caption} />}
 
       <section className="bg-paper py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
@@ -93,9 +91,6 @@ export function ServicePage({ slug }: { slug: string }) {
             {related.map((r) => (
               <li key={r.slug}>
                 <Link href={`/services/${r.slug}`} className="group block overflow-hidden rounded-3xl border border-border-light bg-white transition-all hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgb(11_95_255/0.5)]">
-                  <div className="relative aspect-[16/9]">
-                    <Image src={r.image} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
-                  </div>
                   <div className="p-6">
                     <p className="flex items-center justify-between font-display text-xl font-bold tracking-tight group-hover:text-accent">
                       {r.title} <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
@@ -109,7 +104,7 @@ export function ServicePage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <CtaBand title={`Start with ${s.title.toLowerCase()} in a 30-day pilot.`} lead="A paid $500 pilot with no long-term contract. We plan it with you on a free 30-minute call." image={photos.dealHandshake} />
+      <CtaBand title={`Start with ${s.title.toLowerCase()} in a 30-day pilot.`} lead="A paid $500 pilot with no long-term contract. We plan it with you on a free 30-minute call." />
     </>
   );
 }

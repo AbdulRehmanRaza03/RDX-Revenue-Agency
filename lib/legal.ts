@@ -19,9 +19,10 @@ export const legalConfig = {
   registeredAddress: "Lahore, Awan Town, Pakistan",
   governingLaw: "[GOVERNING LAW AND JURISDICTION]",
   effectiveDate: "December 4, 2026",
+  privacyLastUpdated: "December 23, 2026",
   // Cookie Policy dates (approved by the owner).
   cookieEffectiveDate: "December 5, 2026",
-  cookieLastUpdated: "December 5, 2026",
+  cookieLastUpdated: "December 23, 2026",
   refundConditions:
     "[REFUND CONDITIONS TO BE FINALIZED BY OWNER/COUNSEL]",
   // Cancellation / refund facts (confirmed).
@@ -34,11 +35,11 @@ export const legalConfig = {
 
 /** Tools actually used (confirmed from the codebase). */
 export const legalTools = {
-  // Leads are delivered by email via Web3Forms; no analytics, advertising, or
-  // tracking scripts exist, and there is no server-side database integration.
-  storage: "an email lead-delivery service (Web3Forms)",
+  // Leads are emailed via Web3Forms and a copy is stored in the site's own
+  // database (Turso/libSQL on Vercel). Analytics are first-party and cookieless.
+  storage: "our private website database (Turso/libSQL, hosted with Vercel)",
   email: "an email delivery and notification provider (Web3Forms)",
-  analytics: null, // No website analytics cookies/trackers are used.
+  analytics: "first-party cookieless visitor statistics (no third-party trackers)",
   crm: null, // No separate CRM integration is present in the codebase.
 } as const;
 

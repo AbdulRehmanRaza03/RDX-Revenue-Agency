@@ -5,20 +5,21 @@ import { usePathname } from "next/navigation";
 
 /**
  * Sends a page-view beacon on every route change and the time spent when the
- * visitor leaves. Uses sessionStorage for a per-tab session id; sets no
- * cookies. Admin pages are never tracked.
+ * visitor leaves. Stores nothing on the visitor's device: no cookies, no
+ * localStorage, no sessionStorage. The session id lives only in memory for
+ * the current tab and is gone on reload. Admin pages are never tracked.
  */
-function sessionId(): string {
-  try {
-    let sid = sessionStorage.getItem("rdx_sid");
-    if (!sid) {
-      sid = crypto.randomUUID().replace(/-/g, "");
-      sessionStorage.setItem("rdx_sid", sid);
+let memorySessionId: string | null = null;
+
+export function sessionId(): string {
+  if (!memorySessionId) {
+    try {
+      memorySessionId = crypto.randomUUID().replace(/-/g, "");
+    } catch {
+      memorySessionId = Math.random().toString(36).slice(2) + Date.now().toString(36);
     }
-    return sid;
-  } catch {
-    return "nosession";
   }
+  return memorySessionId;
 }
 
 function send(data: Record<string, unknown>) {

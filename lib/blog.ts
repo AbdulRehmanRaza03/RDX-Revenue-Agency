@@ -39,7 +39,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-12-15",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/37730212/pexels-photo-37730212.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/7568298/pexels-photo-7568298.jpeg?auto=compress&cs=tinysrgb&w=1600",
     keyTakeaways: [
       "Gmail treats any domain that sends roughly 5,000 messages a day to personal Gmail accounts as a bulk sender — permanently.",
       "Bulk senders need SPF, DKIM and a DMARC record (p=none at minimum), one-click unsubscribe for marketing mail, and a spam rate under 0.3%.",
@@ -63,7 +63,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-12-12",
     readingTime: "9 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/8555673/pexels-photo-8555673.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&cs=tinysrgb&w=1600",
     keyTakeaways: [
       "CAN-SPAM has no business-to-business exception: every commercial email must follow it.",
       "US opt-outs must be honoured within 10 business days, and each violating email can cost up to $53,088.",
@@ -87,7 +87,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-12-08",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/36733316/pexels-photo-36733316.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/6949865/pexels-photo-6949865.jpeg?auto=compress&cs=tinysrgb&w=1600",
     keyTakeaways: [
       "Gartner puts the typical buying group for a complex B2B solution at six to ten decision-makers.",
       "Buying groups that reach consensus are 2.5 times more likely to report a high-quality deal, according to Gartner.",
@@ -110,7 +110,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-05",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/39204830/pexels-photo-39204830.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/3184311/pexels-photo-3184311.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "kJQP7kiw5Fk", // Luis Fonsi - Despacito placeholder? Let's use real educational tech video or standard embed
     youtubeTitle: "B2B Lead Generation System Architecture & Outbound Strategy",
     keyTakeaways: [
@@ -130,7 +130,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-10",
     readingTime: "9 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/37730212/pexels-photo-37730212.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/41389962/pexels-photo-41389962.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "7L_4F6rR5nI",
     youtubeTitle: "How to Set Up SPF, DKIM, and DMARC for Cold Outreach Domains",
     keyTakeaways: [
@@ -150,7 +150,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-12",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/36733316/pexels-photo-36733316.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/7947852/pexels-photo-7947852.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "g6B0uE3KkZw",
     youtubeTitle: "How to Build a High-Intent B2B Lead List Step-by-Step",
     keyTakeaways: [
@@ -170,7 +170,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-15",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/5668512/pexels-photo-5668512.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/7682358/pexels-photo-7682358.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "D8eQ2Q7M_g4",
     youtubeTitle: "In-House Sales Development vs Outbound Agency ROI Analysis",
     keyTakeaways: [
@@ -190,7 +190,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-19",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/6804084/pexels-photo-6804084.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/16323454/pexels-photo-16323454.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "bYg8N7Z7a-w",
     youtubeTitle: "Outbound Lead Generation Playbook for B2B SaaS Founders",
     keyTakeaways: [
@@ -210,7 +210,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-22",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/36733313/pexels-photo-36733313.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/16564260/pexels-photo-16564260.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "s3G9R4w8oXE",
     youtubeTitle: "How to Map Enterprise Buying Committees and Stakeholders",
     keyTakeaways: [
@@ -230,7 +230,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-26",
     readingTime: "5 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/5439481/pexels-photo-5439481.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/19747906/pexels-photo-19747906.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "V_J1b7K_N4k",
     youtubeTitle: "Finding Decision Makers and Verified Business Emails",
     keyTakeaways: [
@@ -250,7 +250,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-30",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/17489151/pexels-photo-17489151.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "2nF2Rj_Ym8g",
     youtubeTitle: "Email Warmup Masterclass: Protect Sender Reputation in 2026",
     keyTakeaways: [
@@ -270,7 +270,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-02",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/4174742/pexels-photo-4174742.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/7439136/pexels-photo-7439136.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "aTqZ_F5U4q8",
     youtubeTitle: "Cold Email Copywriting Frameworks That Actually Convert",
     keyTakeaways: [
@@ -290,7 +290,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-05",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/7989092/pexels-photo-7989092.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/8293635/pexels-photo-8293635.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "rV1v7Z8M_kQ",
     youtubeTitle: "Account Research & Prospect Qualification Checklist",
     keyTakeaways: [
@@ -310,7 +310,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-09",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/4405384/pexels-photo-4405384.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/10680031/pexels-photo-10680031.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "Qp4uJ7_kL8w",
     youtubeTitle: "How to Build an Ideal Customer Profile (ICP) for B2B Outbound",
     keyTakeaways: [
@@ -330,7 +330,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-12",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/4405384/pexels-photo-4405384.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/16675635/pexels-photo-16675635.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "J8aQz9P2k9w",
     youtubeTitle: "How to Stay Out of the Spam Folder in 2026 (Updated Rules)",
     keyTakeaways: [
@@ -350,7 +350,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-16",
     readingTime: "5 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/7109243/pexels-photo-7109243.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/7947669/pexels-photo-7947669.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "b8k_N9kL8pM",
     youtubeTitle: "Deep Prospect Research Methodology for High-Ticket B2B",
     keyTakeaways: [
@@ -370,7 +370,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-20",
     readingTime: "9 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/8555673/pexels-photo-8555673.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/6770610/pexels-photo-6770610.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "e9J8x1_K3rw",
     youtubeTitle: "Apollo vs Clay vs ZoomInfo: Which Outbound Tool Is Best?",
     keyTakeaways: [
@@ -390,7 +390,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-23",
     readingTime: "5 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/7876662/pexels-photo-7876662.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/7698735/pexels-photo-7698735.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "kL9v3_J8a1Q",
     youtubeTitle: "Lead Generation vs Prospecting: What's the Difference?",
     keyTakeaways: [
@@ -410,7 +410,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-27",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/33175648/pexels-photo-33175648.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/5831253/pexels-photo-5831253.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "9qM_kL8w1v4",
     youtubeTitle: "B2B Outbound Pipeline Metrics & KPIs for Founders",
     keyTakeaways: [
@@ -430,7 +430,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-02",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/7640435/pexels-photo-7640435.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/6779570/pexels-photo-6779570.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "v8L2qP9_J1k",
     youtubeTitle: "Top 5 Cold Email Mistakes Costing You Enterprise Deals",
     keyTakeaways: [
@@ -450,7 +450,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-06",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/7792771/pexels-photo-7792771.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/5196810/pexels-photo-5196810.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "L8v2k_P9w1J",
     youtubeTitle: "Cold Email Subject Lines That Get 80%+ Open Rates",
     keyTakeaways: [
@@ -470,7 +470,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-09",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/6804071/pexels-photo-6804071.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/7172825/pexels-photo-7172825.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "J8aQz9P2k9w",
     youtubeTitle: "Building a B2B Lead Database and CRM Pipeline From Scratch",
     keyTakeaways: [
@@ -490,7 +490,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-12",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/8204363/pexels-photo-8204363.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/226579/pexels-photo-226579.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "7L_4F6rR5nI",
     youtubeTitle: "Account-Based Sales (ABM) Playbook for Enterprise B2B",
     keyTakeaways: [
@@ -510,7 +510,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-16",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/7988745/pexels-photo-7988745.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/15873606/pexels-photo-15873606.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "g6B0uE3KkZw",
     youtubeTitle: "Mastering Email Deliverability & Avoiding the Spam Folder",
     keyTakeaways: [
@@ -530,7 +530,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-19",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/8191967/pexels-photo-8191967.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/5387258/pexels-photo-5387258.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "D8eQ2Q7M_g4",
     youtubeTitle: "GDPR & CAN-SPAM Rules for B2B Cold Email Outreach Explained",
     keyTakeaways: [
@@ -550,7 +550,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-23",
     readingTime: "5 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/7109243/pexels-photo-7109243.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/7792749/pexels-photo-7792749.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "s3G9R4w8oXE",
     youtubeTitle: "The Best Cold Email Follow-Up Sequences That Book Meetings",
     keyTakeaways: [
@@ -570,7 +570,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-26",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/8555673/pexels-photo-8555673.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "2nF2Rj_Ym8g",
     youtubeTitle: "How to Use AI in B2B Sales Prospecting Without Sounding Robotic",
     keyTakeaways: [
@@ -590,7 +590,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-30",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.pexels.com/photos/6804071/pexels-photo-6804071.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    image: "https://images.pexels.com/photos/7947846/pexels-photo-7947846.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "aTqZ_F5U4q8",
     youtubeTitle: "Scientific A/B Testing Framework for Cold Email Campaigns",
     keyTakeaways: [

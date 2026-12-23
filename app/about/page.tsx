@@ -5,7 +5,7 @@ import { ArrowRight, BarChart3, FileCheck2, MailCheck, Target } from "lucide-rea
 import { CtaBand, ImageSplit, PhotoHero, SectionHeading } from "@/components/sections/blocks";
 import { founder } from "@/lib/founder";
 import { marketsCovered, stats, teamMembers } from "@/lib/social-proof";
-import { pexels, photos } from "@/lib/photos";
+import { pexels } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "About RDX Revenue Agency",
@@ -32,13 +32,13 @@ const chapters = [
     label: "What we decided to do differently",
     title: "Treat outbound as research, not volume.",
     body: "RDX was built around one idea: if you know exactly who to talk to and why, you need far fewer emails to start real conversations. So every campaign begins with ICP research, verified data and a reason to write — and only then outreach.",
-    image: pexels(5439481),
+    image: pexels(7433850),
   },
   {
     label: "How it works today",
     title: "A small, specialist team running a checked process.",
     body: "Strategy, research, deliverability, campaigns, meeting handling and reporting each have an owner. Work moves from one specialist to the next with a quality check in between, and every client sees the same clear weekly report.",
-    image: pexels(6804084),
+    image: pexels(7653569),
   },
 ];
 
@@ -51,7 +51,7 @@ export default function AboutPage() {
         eyebrow="About RDX"
         title="We help B2B companies talk to the buyers who matter."
         lead="RDX Revenue Agency is a research-first lead generation agency for SaaS, IT and technology companies. We find the right decision-makers, verify their details and start conversations that turn into meetings."
-        image={photos.teamDesk}
+        image={pexels(7643736)}
         imageAlt="The RDX team collaborating around a desk"
         chips={marketsCovered.map((m) => m.name)}
       />
@@ -142,7 +142,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand title="Let’s see if we’re a fit." lead="A free 30-minute call with our founder. Honest advice, whether or not you work with us." image={photos.dealHandshake} />
+      <CtaBand title="Let’s see if we’re a fit." lead="A free 30-minute call with our founder. Honest advice, whether or not you work with us." />
     </>
   );
 }
