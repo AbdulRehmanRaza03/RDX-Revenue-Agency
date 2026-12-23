@@ -171,7 +171,7 @@ export function OperationalPipeline() {
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/5 px-3.5 py-1 text-xs font-bold text-accent">
                 <Sparkles className="h-3.5 w-3.5" />
                 Standard Operating Procedure (SOP)
               </span>
@@ -349,7 +349,7 @@ export function OperationalPipeline() {
               <div>
                 <div className="flex items-center gap-2 text-accent">
                   <Cpu className="h-4 w-4" />
-                  <h4 className="font-display text-xs font-bold uppercase tracking-wider">
+                  <h4 className="font-display text-xs font-bold">
                     Tools &amp; Tech Stack
                   </h4>
                 </div>
@@ -375,7 +375,7 @@ export function OperationalPipeline() {
               <div>
                 <div className="flex items-center gap-2 text-success">
                   <CheckCircle2 className="h-4 w-4" />
-                  <h4 className="font-display text-xs font-bold uppercase tracking-wider">
+                  <h4 className="font-display text-xs font-bold">
                     Internal Quality Checks
                   </h4>
                 </div>
@@ -401,7 +401,7 @@ export function OperationalPipeline() {
               <div>
                 <div className="flex items-center gap-2 text-accent">
                   <Layers className="h-4 w-4" />
-                  <h4 className="font-display text-xs font-bold uppercase tracking-wider">
+                  <h4 className="font-display text-xs font-bold">
                     Client Deliverable
                   </h4>
                 </div>

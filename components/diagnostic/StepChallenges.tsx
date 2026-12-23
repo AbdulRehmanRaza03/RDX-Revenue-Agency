@@ -15,10 +15,10 @@ interface StepChallengesProps {
 export function StepChallenges({ selected, onToggle }: StepChallengesProps) {
   return (
     <div>
-      <h2 className="font-display text-xl font-semibold text-foreground">
+      <h2 className="font-display text-2xl font-bold text-foreground">
         Which outbound challenges are you facing?
       </h2>
-      <p className="mt-2 text-sm text-foreground/70">
+      <p className="mt-2 text-[16px] text-foreground/70">
         Select {MIN_CHALLENGES}–3 that best describe your situation.
       </p>
 
@@ -43,10 +43,10 @@ export function StepChallenges({ selected, onToggle }: StepChallengesProps) {
                 isDisabled && "cursor-not-allowed opacity-50"
               )}
             >
-              <p className="font-display text-base font-semibold text-foreground">
+              <p className="font-display text-[17px] font-semibold text-foreground">
                 {challenge.label}
               </p>
-              <p className="mt-1 text-sm text-foreground/70">
+              <p className="mt-1 text-[15px] text-foreground/70">
                 {challenge.description}
               </p>
             </button>

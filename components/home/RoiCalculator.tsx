@@ -96,33 +96,31 @@ export function RoiCalculator() {
   return (
     <section
       id="roi-calculator"
-      className="border-y border-border-light bg-surface-light py-16 sm:py-24 dark:border-border-dark dark:bg-surface-dark/40"
+      aria-labelledby="calculator-heading"
+      className="bg-paper py-24 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-            Break-Even &amp; Planning Calculator
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 id="calculator-heading" className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl">
             What could outbound be worth to you?
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-foreground/75">
+          <p className="mt-5 text-lg leading-relaxed text-foreground/70 sm:text-xl">
             Enter your numbers. We show the math, and when it pays for itself.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Inputs */}
-          <div className="flex flex-col gap-6 rounded-2xl border border-border-light bg-background p-6 dark:border-border-dark sm:p-8 lg:col-span-6">
+          <div className="flex flex-col gap-7 rounded-3xl border border-border-light bg-white p-7 shadow-[0_30px_60px_-40px_rgb(8_11_17/0.35)] sm:p-9 lg:col-span-6">
             {/* 1. Average first-year deal value */}
             <div>
               <label
                 htmlFor="calc-deal-value"
-                className="block text-base font-semibold text-foreground"
+                className="block text-[18px] font-semibold text-foreground"
               >
                 1. Average first-year deal value (USD)
               </label>
-              <p className="mt-1 text-sm text-foreground/65">
+              <p className="mt-1 text-[15px] text-foreground/65">
                 What one typical new client pays you in year one.
               </p>
 
@@ -169,10 +167,10 @@ export function RoiCalculator() {
 
             {/* 2. Package (3 segmented buttons from lib/pricing.ts) */}
             <div className="border-t border-border-light pt-6 dark:border-border-dark">
-              <span className="block text-base font-semibold text-foreground">
+              <span className="block text-[18px] font-semibold text-foreground">
                 2. Package
               </span>
-              <p className="mt-1 text-sm text-foreground/65">
+              <p className="mt-1 text-[15px] text-foreground/65">
                 Prices and prospect volumes match our{" "}
                 <Link href="/pricing" className="text-accent underline">
                   pricing page
@@ -221,7 +219,7 @@ export function RoiCalculator() {
             {/* 3. Scenarios + Editable Assumptions */}
             <div className="border-t border-border-light pt-6 dark:border-border-dark">
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <span className="text-base font-semibold text-foreground">
+                <span className="text-[18px] font-semibold text-foreground">
                   3. Scenario
                 </span>
                 <span className="text-xs text-foreground/60">
@@ -273,7 +271,7 @@ export function RoiCalculator() {
                 </button>
 
                 {assumptionsOpen && (
-                  <div className="mt-3 grid gap-4 rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark sm:grid-cols-2">
+                  <div className="mt-3 grid gap-4 rounded-2xl bg-paper p-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="calc-meeting-rate"
@@ -325,7 +323,7 @@ export function RoiCalculator() {
             </div>
 
             {/* Honest Neutral Comparison */}
-            <div className="rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark">
+            <div className="rounded-2xl bg-paper p-5">
               <p className="text-sm font-semibold text-foreground">
                 Why outsource to RDX vs hiring an in-house SDR?
               </p>
@@ -340,13 +338,13 @@ export function RoiCalculator() {
           </div>
 
           {/* Right Column: Plain Outputs (sticky on desktop) */}
-          <div className="flex flex-col gap-5 rounded-2xl border border-border-light bg-background p-6 dark:border-border-dark sm:p-8 lg:sticky lg:top-24 lg:col-span-6">
+          <div className="flex flex-col gap-5 overflow-hidden rounded-3xl border-t-[6px] border-accent bg-white p-7 shadow-[0_40px_80px_-40px_rgb(11_95_255/0.45)] sm:p-9 lg:sticky lg:top-28 lg:col-span-6">
             <div className="flex items-center justify-between border-b border-border-light pb-4 dark:border-border-dark">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-foreground/60">
+                <p className="text-[13px] font-medium text-foreground/60">
                   Planning Estimate ({scenarioLabel})
                 </p>
-                <h3 className="mt-0.5 font-display text-xl font-bold text-foreground">
+                <h3 className="mt-0.5 font-display text-2xl font-bold tracking-tight text-foreground">
                   Monthly activity &amp; break-even
                 </h3>
               </div>
@@ -371,11 +369,11 @@ export function RoiCalculator() {
 
             {/* Key Outputs Grid */}
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark">
-                <p className="text-sm text-foreground/70">
+              <div className="rounded-2xl bg-paper p-5">
+                <p className="text-[15px] text-foreground/70">
                   Estimated qualified meetings / month
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-foreground">
+                <p className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground">
                   {result.meetingsPerMonth.toFixed(1)}
                 </p>
                 <p className="mt-1 text-xs text-foreground/60">
@@ -384,11 +382,11 @@ export function RoiCalculator() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark">
-                <p className="text-sm text-foreground/70">
+              <div className="rounded-2xl bg-paper p-5">
+                <p className="text-[15px] text-foreground/70">
                   Estimated new clients / month
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-foreground">
+                <p className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground">
                   {result.clientsPerMonth.toFixed(1)}
                 </p>
                 <p className="mt-1 text-xs text-foreground/60">
@@ -400,11 +398,11 @@ export function RoiCalculator() {
             </div>
 
             {/* 3-Month Revenue Window */}
-            <div className="rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark">
-              <p className="text-sm text-foreground/70">
+            <div className="rounded-2xl bg-paper p-5">
+              <p className="text-[15px] text-foreground/70">
                 Estimated revenue over the following 3 months
               </p>
-              <p className="mt-1 font-display text-2xl font-bold text-foreground">
+              <p className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground">
                 {formatUsd(result.threeMonthRevenue)}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-foreground/65">
@@ -414,8 +412,8 @@ export function RoiCalculator() {
             </div>
 
             {/* Break-Even Card */}
-            <div className="rounded-xl border border-accent/40 bg-accent/5 p-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-accent">
+            <div className="rounded-2xl border border-accent/25 bg-blue-tint p-6">
+              <p className="text-[15px] font-semibold text-accent">
                 Break-even point
               </p>
               {result.breakEvenDeals !== null ? (
@@ -503,7 +501,7 @@ export function RoiCalculator() {
               href={`/contact?plan=${packageId}`}
               className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-hover"
             >
-              <span>Talk through your numbers (20 min)</span>
+              <span>Talk through your numbers on a call</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

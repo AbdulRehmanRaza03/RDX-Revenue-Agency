@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { Clock, ArrowRight, Sparkles } from "lucide-react";
-import { blogPosts, blogCategories } from "@/lib/blog";
+import { Clock, ArrowRight } from "lucide-react";
+import { blogPosts } from "@/lib/blog";
 import { Reveal } from "@/components/ui/reveal";
+import Image from "next/image";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
   title: "B2B Outbound & Lead Generation Insights Blog",
@@ -17,38 +18,13 @@ export default function BlogPage() {
   const remainingPosts = blogPosts.slice(1);
 
   return (
-    <div className="bg-background py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Page Hero */}
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3.5 py-1 text-xs font-semibold text-accent">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Research-Backed Outbound Intelligence</span>
-          </div>
-
-          <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-            B2B Lead Generation &amp; Outbound Engineering Guides
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-foreground/70 sm:text-lg">
-            Practical strategies, technical deliverability frameworks, and actionable checklists to build a predictable outbound revenue engine.
-          </p>
-
-          {/* Categories Pill Bar */}
-          <div className="mt-8 flex flex-wrap justify-center gap-2">
-            <span className="rounded-full bg-accent px-3.5 py-1 text-xs font-semibold text-white">
-              All Articles ({blogPosts.length})
-            </span>
-            {blogCategories.map((cat) => (
-              <span
-                key={cat}
-                className="rounded-full border border-border-light bg-surface-light px-3.5 py-1 text-xs font-medium text-foreground/75 transition-colors hover:border-accent hover:text-accent dark:border-border-dark dark:bg-surface-dark"
-              >
-                {cat}
-              </span>
-            ))}
-          </div>
-        </div>
-
+    <div className="bg-background pb-16 sm:pb-24">
+      <PageHeader
+        crumbs={[{ label: "Blog" }]}
+        title="Guides to B2B lead generation and outbound."
+        lead={`${blogPosts.length} practical guides on ICP research, deliverability, cold email and prospect data — written from the work we do every week.`}
+      />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Featured Post Card */}
         {featuredPost && (
           <div className="mt-14">
@@ -58,16 +34,8 @@ export default function BlogPage() {
                 className="group relative grid gap-8 overflow-hidden rounded-2xl border border-border-light bg-surface-light p-6 transition-all hover:border-accent/40 hover:shadow-xl dark:border-border-dark dark:bg-surface-dark lg:grid-cols-2 lg:p-8"
               >
                 <div className="relative h-64 w-full overflow-hidden rounded-xl sm:h-80 lg:h-full">
-                  <Image
-                    src={featuredPost.image}
-                    alt={featuredPost.title}
-                    fill
-                    priority
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute top-3 left-3 rounded-full bg-accent px-3 py-1 text-[11px] font-bold text-white shadow-sm">
-                    Featured Guide
-                  </div>
+                  <Image src={featuredPost.image} alt="" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-[13px] font-bold text-ink">Featured guide</span>
                 </div>
 
                 <div className="flex flex-col justify-between py-2">
@@ -91,7 +59,7 @@ export default function BlogPage() {
 
                     {featuredPost.keyTakeaways && (
                       <div className="mt-5 space-y-1.5 border-t border-border-light pt-4 dark:border-border-dark">
-                        <p className="text-xs font-bold uppercase tracking-wider text-foreground/60">
+                        <p className="text-xs font-bold text-foreground/60">
                           Inside this guide:
                         </p>
                         {featuredPost.keyTakeaways.slice(0, 2).map((takeaway, idx) => (
@@ -139,15 +107,8 @@ export default function BlogPage() {
                   <div>
                     {/* Post Image Thumbnail */}
                     <div className="relative mb-4 h-44 w-full overflow-hidden rounded-xl">
-                      <Image
-                        src={post.image}
-                        alt={post.title}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute top-2.5 left-2.5 rounded-full bg-background/90 px-2.5 py-0.5 text-[10px] font-bold text-foreground backdrop-blur-xs">
-                        {post.category}
-                      </div>
+                      <Image src={post.image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                      <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-semibold text-ink">{post.category}</span>
                     </div>
 
                     <div className="flex items-center gap-2 text-[11px] text-foreground/55">

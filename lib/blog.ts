@@ -15,6 +15,8 @@ export interface BlogPost {
   youtubeVideoId?: string;
   youtubeTitle?: string;
   keyTakeaways?: string[];
+  /** Primary sources cited in the article. */
+  sources?: { title: string; url: string }[];
   content: string;
 }
 
@@ -29,6 +31,77 @@ export const blogCategories = [
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "gmail-yahoo-outlook-sender-requirements-b2b-cold-email",
+    title: "Gmail, Yahoo and Outlook Sender Requirements: What B2B Cold Email Teams Must Do",
+    description:
+      "Gmail, Yahoo and Microsoft Outlook now enforce authentication, unsubscribe and spam-rate rules. Here is what the thresholds mean for B2B outbound and how to stay in the inbox.",
+    category: "Email Deliverability",
+    publishedAt: "2026-12-15",
+    readingTime: "8 min read",
+    author: "Abdul Rehman Raza",
+    image: "https://images.pexels.com/photos/37730212/pexels-photo-37730212.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    keyTakeaways: [
+      "Gmail treats any domain that sends roughly 5,000 messages a day to personal Gmail accounts as a bulk sender — permanently.",
+      "Bulk senders need SPF, DKIM and a DMARC record (p=none at minimum), one-click unsubscribe for marketing mail, and a spam rate under 0.3%.",
+      "Since 5 May 2025, Outlook routes non-compliant high-volume mail to Junk and may later reject it.",
+      "Even low-volume B2B outreach should meet the same standard — it is now the baseline inbox providers trust.",
+    ],
+    sources: [
+      { title: "Google — Email sender guidelines", url: "https://support.google.com/mail/answer/81126" },
+      { title: "Google — Email sender guidelines FAQ", url: "https://support.google.com/a/answer/14229414" },
+      { title: "Microsoft — Outlook's new requirements for high-volume senders", url: "https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730" },
+    ],
+    content:
+      "In 2024 the largest mailbox providers stopped treating authentication as optional. Google and Yahoo introduced bulk sender rules in February 2024, and Microsoft followed for Outlook.com, Hotmail and Live addresses in May 2025. If your outbound depends on email, these rules decide whether your carefully researched message is read or quietly filtered.\n\n## Who counts as a bulk sender?\n\nGoogle defines a bulk sender as a domain that sends close to **5,000 or more messages to personal Gmail accounts in a 24-hour period**. Every message sent from the same primary domain counts toward that limit, and once a domain crosses it, the status is permanent — sending less later does not reset it.\n\nTwo details matter for B2B teams. First, Google's sender guidelines and enforcement apply to mail sent to personal Gmail accounts, not to Google Workspace business inboxes. Second, Microsoft's rules apply to domains sending more than 5,000 emails a day to its consumer services.\n\n## What Gmail and Yahoo require\n\n- Authenticate every sending domain with SPF and DKIM.\n- Publish a DMARC record — a policy of p=none is the minimum Google accepts.\n- Add one-click unsubscribe to marketing messages using the List-Unsubscribe and List-Unsubscribe-Post headers (the RFC 8058 standard), plus a visible unsubscribe link in the body.\n- Honour unsubscribe requests within 48 hours.\n- Keep the user-reported spam rate in Google Postmaster Tools below 0.3%. Google recommends staying under 0.1%, because rates above that already hurt inbox placement.\n\nSenders who miss these requirements lose access to Google's delivery support and mitigations, and their mail may be rate-limited, sent to spam or rejected.\n\n## What Microsoft Outlook requires\n\nFrom **5 May 2025**, Outlook expects domains sending more than 5,000 messages a day to pass SPF and DKIM and to publish DMARC at p=none or stricter, aligned with SPF or DKIM. Microsoft also asks for a valid From or Reply-To address that can receive replies. Non-compliant mail is first routed to the Junk folder and may eventually be rejected.\n\n## What this means for B2B cold outreach\n\nA well-run cold email programme rarely sends anywhere near 5,000 emails a day from one domain — and it should not. But the thresholds are the wrong thing to focus on. The requirements describe what inbox providers now consider a trustworthy sender, and filters apply that judgement to everyone.\n\nIn practice we recommend every outbound programme meet the bulk-sender standard from day one:\n\n- Send from dedicated secondary domains, never your main company domain, so a reputation problem cannot affect your team's everyday email.\n- Configure SPF, DKIM and DMARC on each sending domain before warm-up begins, and check DMARC alignment rather than just record presence.\n- Keep daily volume per inbox low and increase it gradually.\n- Verify every address before sending. Bounces and spam-trap hits are early signals filters watch closely.\n- Make opting out easy and act on every request quickly — it protects your spam rate and is required by law in the US and UK.\n- Write to fewer, better-researched prospects. Relevance is the most reliable way to keep complaint rates near zero.\n\n## A simple monthly check\n\nOnce a month, confirm that each sending domain still passes SPF, DKIM and DMARC, review bounce and reply rates per inbox, and look at Google Postmaster Tools if your volume to Gmail is meaningful. Problems caught early are cheap to fix; problems found after a domain is blocklisted are not.",
+  },
+  {
+    slug: "is-b2b-cold-email-legal-can-spam-pecr",
+    title: "Is B2B Cold Email Legal? CAN-SPAM (US) and PECR (UK) Explained",
+    description:
+      "What US and UK law actually says about sending cold email to businesses — opt-outs, sender identity, sole traders and the rules agencies cannot contract away.",
+    category: "Cold Email Outreach",
+    publishedAt: "2026-12-12",
+    readingTime: "9 min read",
+    author: "Abdul Rehman Raza",
+    image: "https://images.pexels.com/photos/8555673/pexels-photo-8555673.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    keyTakeaways: [
+      "CAN-SPAM has no business-to-business exception: every commercial email must follow it.",
+      "US opt-outs must be honoured within 10 business days, and each violating email can cost up to $53,088.",
+      "In the UK, PECR's consent rule for email does not apply to limited companies and LLPs — but sole traders and some partnerships are treated as individuals.",
+      "Hiring an agency does not move legal responsibility away from the business being promoted.",
+    ],
+    sources: [
+      { title: "FTC — CAN-SPAM Act: A Compliance Guide for Business", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
+      { title: "ICO — Business-to-business marketing", url: "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/" },
+      { title: "ICO — Electronic mail marketing", url: "https://ico.org.uk/for-organisations/guide-to-pecr/electronic-and-telephone-marketing/electronic-mail-marketing" },
+    ],
+    content:
+      "Cold email to businesses is legal in both the United States and the United Kingdom — but each country sets conditions, and they are not the same. This guide summarises the rules we build every campaign around. It is general information, not legal advice; for a specific campaign, check with a qualified adviser.\n\n## United States: the CAN-SPAM Act\n\nThe CAN-SPAM Act, enforced by the Federal Trade Commission, governs commercial email. A common misunderstanding is that it only covers bulk consumer marketing. The FTC is explicit that the law makes **no exception for business-to-business email**.\n\nCAN-SPAM does not require prior consent. Instead, it sets rules every commercial message must follow:\n\n- Header information — From, To, Reply-To and the originating domain — must be accurate and identify who sent the message.\n- Subject lines must not mislead the recipient about the content.\n- Every message must include a valid physical postal address.\n- Recipients must be told how to opt out, and the opt-out must keep working for at least 30 days after the message is sent.\n- Opt-out requests must be honoured within 10 business days, and you cannot sell or transfer the address afterwards.\n\nThe penalties are significant: each separate email that violates the Act can lead to penalties of up to **$53,088**. The FTC also notes that hiring another company to run your email does not remove your own legal responsibility — both the business promoted and the sender can be held liable.\n\n## United Kingdom: PECR and UK GDPR\n\nIn the UK, electronic marketing is governed by the Privacy and Electronic Communications Regulations (PECR), enforced by the Information Commissioner's Office (ICO). PECR divides recipients into two groups:\n\n- **Corporate subscribers** — bodies with separate legal status, such as limited companies, limited liability partnerships and Scottish partnerships.\n- **Individual subscribers** — people, and also sole traders and some other partnerships.\n\nThe PECR rule requiring consent for marketing by email **does not apply to corporate subscribers**. According to the ICO, you can email a limited company without prior consent, as long as each message makes clear who you are and how to opt out.\n\nSole traders and some partnerships are different: PECR treats them like individuals, so you can only email them with their specific consent or under the soft opt-in for existing customers. That is why classifying each prospect's legal form matters before a UK campaign starts.\n\nPECR is not the only law involved. A named work address such as firstname@company.co.uk is personal data, so UK GDPR also applies — you need a lawful basis (often legitimate interests), a clear privacy notice, and a process for handling objections and data requests.\n\n## A practical checklist for compliant outreach\n\n- Write from a real person at a real, identifiable business, with accurate sender details.\n- Use honest subject lines that match the message.\n- Include your postal address and a simple way to opt out in every email.\n- Keep a suppression list and apply opt-outs across every campaign and sending domain within days, not weeks.\n- For UK lists, separate limited companies from sole traders and partnerships before sending.\n- Keep records of where each contact came from and why it was relevant to them.\n- Send only to people whose role makes your message genuinely relevant. Lawful and relevant outreach is also the outreach that gets replies.\n\n## Why this matters beyond fines\n\nCompliance and deliverability point in the same direction. Clear sender identity, easy opt-outs and relevant targeting keep complaint rates low, which keeps your domains out of spam folders. A campaign built to respect recipients is simply a better campaign.",
+  },
+  {
+    slug: "b2b-buying-committee-who-actually-signs",
+    title: "Who Actually Signs? Understanding the B2B Buying Committee",
+    description:
+      "B2B decisions are made by groups, not individuals. What the research says about buying committees — and how to reach the people who decide.",
+    category: "Prospect Research",
+    publishedAt: "2026-12-08",
+    readingTime: "7 min read",
+    author: "Abdul Rehman Raza",
+    image: "https://images.pexels.com/photos/36733316/pexels-photo-36733316.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    keyTakeaways: [
+      "Gartner puts the typical buying group for a complex B2B solution at six to ten decision-makers.",
+      "Buying groups that reach consensus are 2.5 times more likely to report a high-quality deal, according to Gartner.",
+      "Outreach to a single contact leaves most of the committee untouched — map roles, not just names.",
+    ],
+    sources: [
+      { title: "Gartner — The B2B buying journey", url: "https://www.gartner.com/en/sales/insights/b2b-buying-journey" },
+      { title: "Computer Weekly — Gartner shines light on B2B buyer challenges", url: "https://www.computerweekly.com/microscope/news/366623625/Gartner-shines-light-on-B2B-buyer-challenges" },
+      { title: "Demand Gen Report — Check the date on your buying group stats", url: "https://www.demandgenreport.com/?p=54785" },
+    ],
+    content:
+      "Most outbound campaigns are built around one contact per company. Most B2B purchases are not decided by one person. That gap explains a lot of stalled pipelines: the person who replied liked the idea, but the people who sign the contract never heard of you.\n\n## How big is a buying committee?\n\nGartner's widely used figure is that a buying group for a complex B2B solution typically involves **six to ten decision-makers**. Earlier CEB research put the average group at 5.4 people, rising to 6.8 within two years, and larger enterprise deals involve more. Treat any single number with care — a six-person committee and a sixteen-person one are very different sales motions — but the direction is clear: groups are large and getting larger.\n\n## Buyers do most of the work without you\n\nGartner describes B2B buying as a set of jobs — identifying the problem, exploring solutions, building requirements, selecting suppliers, validating the choice and creating consensus — that buyers loop through in no fixed order. Gartner has also found that buyers spend only a small share of their buying time meeting potential suppliers; most happens in independent research and internal discussion.\n\nFor outbound, that means your message is often forwarded, discussed and judged when you are not in the room.\n\n## Consensus is the real hurdle\n\nCommittee members bring different priorities: a CTO worries about integration, a CFO about cost and payback, an operations lead about disruption. Gartner reports that buying groups which reach consensus are **2.5 times more likely to report a high-quality deal**. Helping a group agree is part of selling.\n\n## How to reach the committee, not just a contact\n\n- **Map roles before names.** For each target account, define who typically owns the budget, who feels the problem day to day, who evaluates technically, and who can block the decision.\n- **Research each role's priorities.** The same offer needs a different first line for a founder, a head of engineering and a finance lead.\n- **Multi-thread carefully.** Reach two or three relevant roles per account with messages that make sense on their own and together — never identical copy sent to everyone.\n- **Give your champion something to share.** A short, specific summary of the problem you solve and the expected outcome is easier to forward than a sales deck.\n- **Qualify the group, not the individual.** A positive reply is a start. Ask early who else will be involved and what they will need to see.\n\n## What this means for prospect research\n\nDecision-maker research is not about finding the most senior title. It is about understanding how a specific company buys and reaching the few people whose agreement turns interest into a signed deal. That is why our prospect databases record designation and buying role, not just a name and an email address.",
+  },
+  {
     slug: "what-is-b2b-lead-generation",
     title: "What Is B2B Lead Generation? A Complete Guide for Businesses",
     description:
@@ -37,7 +110,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-05",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/39204830/pexels-photo-39204830.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "kJQP7kiw5Fk", // Luis Fonsi - Despacito placeholder? Let's use real educational tech video or standard embed
     youtubeTitle: "B2B Lead Generation System Architecture & Outbound Strategy",
     keyTakeaways: [
@@ -57,7 +130,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-10",
     readingTime: "9 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/37730212/pexels-photo-37730212.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "7L_4F6rR5nI",
     youtubeTitle: "How to Set Up SPF, DKIM, and DMARC for Cold Outreach Domains",
     keyTakeaways: [
@@ -77,7 +150,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-12",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/36733316/pexels-photo-36733316.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "g6B0uE3KkZw",
     youtubeTitle: "How to Build a High-Intent B2B Lead List Step-by-Step",
     keyTakeaways: [
@@ -97,7 +170,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-15",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/5668512/pexels-photo-5668512.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "D8eQ2Q7M_g4",
     youtubeTitle: "In-House Sales Development vs Outbound Agency ROI Analysis",
     keyTakeaways: [
@@ -117,7 +190,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-19",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/6804084/pexels-photo-6804084.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "bYg8N7Z7a-w",
     youtubeTitle: "Outbound Lead Generation Playbook for B2B SaaS Founders",
     keyTakeaways: [
@@ -137,7 +210,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-22",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/36733313/pexels-photo-36733313.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "s3G9R4w8oXE",
     youtubeTitle: "How to Map Enterprise Buying Committees and Stakeholders",
     keyTakeaways: [
@@ -157,7 +230,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-26",
     readingTime: "5 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/5439481/pexels-photo-5439481.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "V_J1b7K_N4k",
     youtubeTitle: "Finding Decision Makers and Verified Business Emails",
     keyTakeaways: [
@@ -177,7 +250,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-01-30",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "2nF2Rj_Ym8g",
     youtubeTitle: "Email Warmup Masterclass: Protect Sender Reputation in 2026",
     keyTakeaways: [
@@ -197,7 +270,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-02",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/4174742/pexels-photo-4174742.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "aTqZ_F5U4q8",
     youtubeTitle: "Cold Email Copywriting Frameworks That Actually Convert",
     keyTakeaways: [
@@ -217,7 +290,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-05",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/7989092/pexels-photo-7989092.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "rV1v7Z8M_kQ",
     youtubeTitle: "Account Research & Prospect Qualification Checklist",
     keyTakeaways: [
@@ -237,7 +310,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-09",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/4405384/pexels-photo-4405384.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "Qp4uJ7_kL8w",
     youtubeTitle: "How to Build an Ideal Customer Profile (ICP) for B2B Outbound",
     keyTakeaways: [
@@ -257,7 +330,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-12",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/4405384/pexels-photo-4405384.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "J8aQz9P2k9w",
     youtubeTitle: "How to Stay Out of the Spam Folder in 2026 (Updated Rules)",
     keyTakeaways: [
@@ -277,7 +350,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-16",
     readingTime: "5 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/7109243/pexels-photo-7109243.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "b8k_N9kL8pM",
     youtubeTitle: "Deep Prospect Research Methodology for High-Ticket B2B",
     keyTakeaways: [
@@ -297,7 +370,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-20",
     readingTime: "9 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/8555673/pexels-photo-8555673.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "e9J8x1_K3rw",
     youtubeTitle: "Apollo vs Clay vs ZoomInfo: Which Outbound Tool Is Best?",
     keyTakeaways: [
@@ -317,7 +390,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-23",
     readingTime: "5 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/7876662/pexels-photo-7876662.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "kL9v3_J8a1Q",
     youtubeTitle: "Lead Generation vs Prospecting: What's the Difference?",
     keyTakeaways: [
@@ -337,7 +410,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-02-27",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/33175648/pexels-photo-33175648.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "9qM_kL8w1v4",
     youtubeTitle: "B2B Outbound Pipeline Metrics & KPIs for Founders",
     keyTakeaways: [
@@ -357,7 +430,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-02",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/7640435/pexels-photo-7640435.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "v8L2qP9_J1k",
     youtubeTitle: "Top 5 Cold Email Mistakes Costing You Enterprise Deals",
     keyTakeaways: [
@@ -377,7 +450,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-06",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/7792771/pexels-photo-7792771.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "L8v2k_P9w1J",
     youtubeTitle: "Cold Email Subject Lines That Get 80%+ Open Rates",
     keyTakeaways: [
@@ -397,7 +470,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-09",
     readingTime: "6 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/6804071/pexels-photo-6804071.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "J8aQz9P2k9w",
     youtubeTitle: "Building a B2B Lead Database and CRM Pipeline From Scratch",
     keyTakeaways: [
@@ -417,7 +490,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-12",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/8204363/pexels-photo-8204363.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "7L_4F6rR5nI",
     youtubeTitle: "Account-Based Sales (ABM) Playbook for Enterprise B2B",
     keyTakeaways: [
@@ -437,7 +510,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-16",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/7988745/pexels-photo-7988745.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "g6B0uE3KkZw",
     youtubeTitle: "Mastering Email Deliverability & Avoiding the Spam Folder",
     keyTakeaways: [
@@ -457,7 +530,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-19",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/8191967/pexels-photo-8191967.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "D8eQ2Q7M_g4",
     youtubeTitle: "GDPR & CAN-SPAM Rules for B2B Cold Email Outreach Explained",
     keyTakeaways: [
@@ -477,7 +550,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-23",
     readingTime: "5 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/7109243/pexels-photo-7109243.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "s3G9R4w8oXE",
     youtubeTitle: "The Best Cold Email Follow-Up Sequences That Book Meetings",
     keyTakeaways: [
@@ -497,7 +570,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-26",
     readingTime: "8 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/8555673/pexels-photo-8555673.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "2nF2Rj_Ym8g",
     youtubeTitle: "How to Use AI in B2B Sales Prospecting Without Sounding Robotic",
     keyTakeaways: [
@@ -517,7 +590,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-03-30",
     readingTime: "7 min read",
     author: "Abdul Rehman Raza",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.pexels.com/photos/6804071/pexels-photo-6804071.jpeg?auto=compress&cs=tinysrgb&w=1600",
     youtubeVideoId: "aTqZ_F5U4q8",
     youtubeTitle: "Scientific A/B Testing Framework for Cold Email Campaigns",
     keyTakeaways: [

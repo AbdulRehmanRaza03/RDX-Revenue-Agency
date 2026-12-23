@@ -1,11 +1,34 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, Calendar, User, CheckCircle2, PlayCircle, BookOpen, ArrowRight } from "lucide-react";
 import { blogPosts } from "@/lib/blog";
 import { founder } from "@/lib/founder";
 import { siteConfig } from "@/lib/siteConfig";
+import Image from "next/image";
+
+
+/** Minimal inline formatting for article text: **bold** and [label](https://…). */
+function renderInline(text: string): React.ReactNode[] {
+  const out: React.ReactNode[] = [];
+  const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let k = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[1]) out.push(<strong key={k++} className="font-semibold text-foreground">{m[1]}</strong>);
+    else
+      out.push(
+        <a key={k++} href={m[3]} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">
+          {m[2]}
+        </a>
+      );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -20,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return {};
   return {
-    title: `${post.title} | ${siteConfig.brandName} Blog`,
+    title: post.title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -28,7 +51,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: post.title,
       description: post.description,
       publishedTime: post.publishedAt,
-      images: [{ url: post.image, alt: post.title }],
     },
   };
 }
@@ -48,7 +70,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    image: post.image,
+    image: `${siteConfig.siteUrl}/blog/${post.slug}/opengraph-image`,
     datePublished: post.publishedAt,
     author: {
       "@type": "Person",
@@ -59,7 +81,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       name: siteConfig.brandName,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.siteUrl}/logo.jpeg`,
+        url: `${siteConfig.siteUrl}/logo-full.png`,
       },
     },
     mainEntityOfPage: `${siteConfig.siteUrl}/blog/${post.slug}`,
@@ -135,19 +157,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           <p className="mt-4 text-lg leading-relaxed text-foreground/70">
             {post.description}
           </p>
+          {post.image && (
+            <div className="relative mt-8 aspect-[16/8] overflow-hidden rounded-[1.5rem]">
+              <Image src={post.image} alt="" fill priority sizes="(min-width: 896px) 860px, 100vw" className="object-cover" />
+            </div>
+          )}
         </header>
-
-        {/* Featured Image */}
-        <div className="relative mb-10 overflow-hidden rounded-2xl border border-border-light shadow-md dark:border-border-dark">
-          <Image
-            src={post.image}
-            alt={post.title}
-            width={1200}
-            height={630}
-            priority
-            className="h-80 w-full object-cover sm:h-96 md:h-110"
-          />
-        </div>
 
         {/* Key Takeaways Box */}
         {post.keyTakeaways && post.keyTakeaways.length > 0 && (
@@ -203,7 +218,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               return (
                 <div key={i} className="flex items-start gap-2.5 pl-2 text-foreground/80">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <span>{trimmed.slice(2)}</span>
+                  <span>{renderInline(trimmed.slice(2))}</span>
                 </div>
               );
             }
@@ -212,9 +227,26 @@ export default async function BlogPostPage({ params }: PageProps) {
               return null; // Ignore fence markers for simple view
             }
 
-            return <p key={i} className="leading-relaxed">{trimmed}</p>;
+            return <p key={i} className="leading-relaxed">{renderInline(trimmed)}</p>;
           })}
         </div>
+
+        {post.sources && post.sources.length > 0 && (
+          <section aria-labelledby="sources-heading" className="mt-12 border-t border-border-light pt-8">
+            <h2 id="sources-heading" className="font-display text-xl font-bold text-foreground">
+              Sources
+            </h2>
+            <ol className="mt-4 list-decimal space-y-2 pl-5 text-[15px] text-foreground/75">
+              {post.sources.map((src) => (
+                <li key={src.url}>
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">
+                    {src.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         {/* Practical Implementation Blueprint */}
         {post.keyTakeaways && post.keyTakeaways.length > 0 && (
@@ -263,7 +295,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               AR
             </div>
             <div className="flex-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-accent">
+              <span className="text-xs font-bold text-accent">
                 Article Author &amp; Lead Outbound Strategist
               </span>
               <h3 className="font-display text-lg font-bold text-foreground">
@@ -284,14 +316,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                 Want this outbound system engineered for your business?
               </p>
               <p className="text-xs text-foreground/60">
-                Schedule a 20-minute ICP &amp; deliverability review with Abdul.
+                A free 30-minute ICP and deliverability review with Abdul.
               </p>
             </div>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-accent-hover hover:shadow-md"
             >
-              Book Strategy Session
+              Book a strategy call
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -315,14 +347,9 @@ export default async function BlogPostPage({ params }: PageProps) {
               >
                 <div>
                   <div className="relative mb-3 h-32 w-full overflow-hidden rounded-lg">
-                    <Image
-                      src={related.image}
-                      alt={related.title}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
+                    <Image src={related.image} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
+                  <span className="text-[10px] font-bold text-accent">
                     {related.category}
                   </span>
                   <h4 className="mt-1 font-display text-sm font-bold text-foreground line-clamp-2 group-hover:text-accent transition-colors">

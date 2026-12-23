@@ -2,77 +2,120 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
-import { cn } from "@/lib/utils";
 
 /**
- * Mobile navigation menu (Section 7.1 / TEST-002).
- * Touch-friendly, fully accessible, keyboard operable, focus visible.
+ * Mobile / tablet navigation (below lg).
+ * Full-height panel, locks page scroll while open, closes on Escape and on
+ * navigation, and returns focus to the toggle button.
  */
 export function MobileMenu() {
   const [open, setOpen] = React.useState(false);
+  const pathname = usePathname();
+  const buttonRef = React.useRef<HTMLButtonElement>(null);
+  const [lastPath, setLastPath] = React.useState(pathname);
 
-  // Close on Escape for accessibility.
+  // Close whenever the route changes.
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
   React.useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
+        aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground hover:bg-surface-light dark:hover:bg-surface-dark"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground hover:bg-surface-light"
       >
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
 
-      {open && (
+      {/* Portalled to <body>: the sticky header uses backdrop-filter, which
+          would otherwise become the containing block for this fixed panel. */}
+      {open &&
+        createPortal(
         <nav
-          aria-label="Mobile navigation"
-          className="absolute inset-x-0 top-16 z-50 border-b border-border-light bg-background/95 p-5 shadow-2xl backdrop-blur dark:border-border-dark"
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="fixed inset-x-0 bottom-0 top-[72px] z-50 overflow-y-auto border-t border-border-light bg-white px-5 pb-10 pt-4"
         >
-          <ul className="flex flex-col gap-1.5">
+          <ul className="divide-y divide-border-light">
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "block rounded-lg px-3.5 py-2.5 text-base font-medium text-foreground/85 transition-colors hover:bg-surface-light hover:text-accent dark:hover:bg-surface-dark"
-                  )}
+                  className="flex py-3.5 font-display text-xl font-semibold tracking-tight text-foreground"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
-
-            <li className="mt-4 flex flex-col gap-2 border-t border-border-light pt-4 dark:border-border-dark">
+            <li>
               <Link
-                href={siteConfig.primaryCta.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover"
+                href="/contact"
+                className="flex py-3.5 font-display text-xl font-semibold tracking-tight text-foreground"
               >
-                {siteConfig.primaryCta.label}
-              </Link>
-              <Link
-                href={siteConfig.secondaryCta.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-lg border border-border-light bg-surface-light px-4 py-3 text-center text-sm font-semibold text-foreground transition-colors hover:border-accent dark:border-border-dark dark:bg-surface-dark"
-              >
-                {siteConfig.secondaryCta.label}
+                Contact
               </Link>
             </li>
           </ul>
-        </nav>
-      )}
+
+          <p className="mt-8 text-sm font-semibold text-foreground/50">Services</p>
+          <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
+            {siteConfig.services.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="block rounded-md py-2 text-[15px] text-foreground/80 hover:text-accent"
+                >
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-col gap-2.5">
+            <Link
+              href={siteConfig.primaryCta.href}
+              className="block rounded-md bg-ink px-4 py-3.5 text-center text-[15px] font-semibold text-white"
+            >
+              {siteConfig.primaryCta.label}
+            </Link>
+            <Link
+              href={siteConfig.secondaryCta.href}
+              className="block rounded-md border border-border-light px-4 py-3.5 text-center text-[15px] font-semibold text-foreground"
+            >
+              {siteConfig.secondaryCta.label}
+            </Link>
+          </div>
+        </nav>,
+          document.body
+        )}
     </div>
   );
 }

@@ -27,6 +27,20 @@ export const siteConfig = {
     outreach: "outreach@rdxrevenue.agency",
   },
 
+  // Phone numbers and office address. Leave a value empty ("") to hide it;
+  // the footer, contact page and structured data show only what is filled in.
+  phones: [
+    { label: "USA", number: "" }, // e.g. "+1 (302) 555-0123"
+    { label: "UK", number: "" }, // e.g. "+44 20 7946 0000"
+  ],
+  address: {
+    street: "",
+    city: "",
+    region: "",
+    postalCode: "",
+    country: "",
+  },
+
   // Social profiles (verified)
   social: {
     instagram: "https://www.instagram.com/rdxrevenueagency/",
@@ -68,20 +82,16 @@ export const siteConfig = {
     { label: "Services", href: "/services" },
     { label: "Industries", href: "/industries" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Team", href: "/team" },
-    { label: "Why RDX", href: "/why-rdx" },
-    { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
   ],
 
   // CTAs
   primaryCta: {
-    label: "Book a Meeting",
+    label: "Book a strategy call",
     href: "/contact",
   },
   secondaryCta: {
-    label: "Run Growth Diagnostic",
+    label: "Take the 2-minute diagnostic",
     href: "/growth-audit",
   },
 

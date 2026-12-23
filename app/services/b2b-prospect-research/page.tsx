@@ -9,28 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return (
-    <ServicePage
-      title="B2B Prospect Research"
-      intro="Accurate prospect research is the foundation of every successful outbound campaign. We identify the companies that fit your offer and the specific people within them who can act."
-      deliverables={[
-        "Target company identification & prioritization",
-        "Account mapping by size, stack, and fit",
-        "Decision-maker identification & role mapping",
-        "Company research notes for personalization",
-        "Verified business contact data",
-        "Organized, reusable prospect records",
-      ]}
-      faqs={[
-        {
-          q: "What is B2B prospect research?",
-          a: "It is the process of identifying and qualifying the businesses and individuals most likely to buy from you — before you spend effort reaching out.",
-        },
-        {
-          q: "How do you verify prospect data?",
-          a: "We research accounts and decision-makers, discover business emails, and verify them before any outreach, so your list is clean and deliverable.",
-        },
-      ]}
-    />
-  );
+  return <ServicePage slug="b2b-prospect-research" />;
 }

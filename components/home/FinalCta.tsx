@@ -1,121 +1,94 @@
 import Image from "next/image";
-import { CtaButtons } from "@/components/ui/cta-buttons";
-import { Reveal } from "@/components/ui/reveal";
-import { images } from "@/lib/images";
-import { CheckCircle, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
+import Link from "next/link";
+import { CalendarCheck, Check, Clock, ShieldCheck } from "lucide-react";
+import { siteConfig } from "@/lib/siteConfig";
+import { photos } from "@/lib/photos";
 
-/**
- * Final Conversion CTA:
- * High-impact closing section with enterprise office background,
- * visual campaign metrics teaser, and reassuring risk-reversal guarantees.
- */
+const pilotIncludes = [
+  "A defined ICP and target account list",
+  "Up to 300 researched, verified prospects",
+  "Personalized sequences from separate sending domains",
+  "Weekly reports and an end-of-pilot review",
+];
+
+const callAgenda = [
+  { icon: CalendarCheck, text: "Your ICP and the accounts worth targeting first" },
+  { icon: ShieldCheck, text: "Domain and inbox setup, so nothing hurts your main domain" },
+  { icon: Clock, text: "A realistic 30-day plan — or an honest no if outbound isn't right" },
+];
+
+/** Closing call to action: split card — photo on one side, the offer on the other. */
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden bg-primary-dark py-24 text-white">
-      {/* Background Media */}
-      <div className="absolute inset-0">
-        <Image
-          src={images.heroOffice}
-          alt="RDX Modern Technology Office"
-          fill
-          className="object-cover opacity-25"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/95 to-primary-dark/80" />
-      </div>
-
-      {/* Aurora Ambient Lighting */}
-      <div
-        aria-hidden="true"
-        className="animate-aurora pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-accent/25 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Left Column: Heading & Reassurance */}
-          <div className="lg:col-span-7">
-            <Reveal>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-3.5 py-1 text-xs font-bold text-accent">
-                <Sparkles className="h-3.5 w-3.5" />
-                Start with a paid 30-day pilot
-              </span>
-
-              <h2 className="mt-4 font-display text-3xl font-black tracking-tight text-white sm:text-5xl">
-                Want a steady stream of qualified meetings?
-              </h2>
-
-              <p className="mt-5 text-lg leading-relaxed text-zinc-200">
-                Instead of guessing which accounts to reach, we research your
-                market, find the right decision-makers, and run a focused 30-day
-                pilot. You get real meetings and clear weekly reporting.
-              </p>
-
-              <div className="mt-8">
-                <CtaButtons size="lg" align="left" />
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-300">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-accent" />
-                  <span>30-Day Pilot First</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-success" />
-                  <span>No Long-Term Contracts</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-amber-400" />
-                  <span>Onboarding in about a week</span>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Right Column: What a pilot includes (honest deliverables, no fake metrics) */}
-          <div className="lg:col-span-5">
-            <Reveal delay={0.1}>
-              <div className="rounded-3xl border border-zinc-700/80 bg-zinc-900/85 p-7 shadow-2xl backdrop-blur">
-                <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-success animate-pulse" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-white">
-                      What a Pilot Includes
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-semibold text-accent">
-                    Deliverables
+    <section aria-labelledby="final-cta-heading" className="bg-white px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-accent text-white shadow-[0_60px_120px_-60px_rgb(11_95_255/0.7)] lg:grid-cols-12">
+        <div className="relative min-h-[300px] lg:col-span-5 lg:min-h-full">
+          <Image
+            src={photos.dealHandshake}
+            alt="Two business partners shaking hands across a meeting table"
+            fill
+            quality={88}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="object-cover"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-accent/30" />
+          <div className="absolute inset-x-6 bottom-6 rounded-2xl bg-white p-6 text-foreground shadow-xl sm:inset-x-8 sm:bottom-8">
+            <p className="font-display text-lg font-bold tracking-tight">The $500 pilot includes</p>
+            <ul className="mt-4 space-y-2.5">
+              {pilotIncludes.map((item) => (
+                <li key={item} className="flex gap-2.5 text-[15px] leading-snug text-foreground/80">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-verified">
+                    <Check className="h-3 w-3 text-white" strokeWidth={3} aria-hidden="true" />
                   </span>
-                </div>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
-                <div className="mt-5 flex flex-col gap-3">
-                  <div className="flex items-center justify-between rounded-xl border border-zinc-800 bg-primary-dark/80 p-3.5">
-                    <span className="text-xs text-zinc-300">Defined ICP & target accounts</span>
-                    <CheckCircle className="h-4 w-4 shrink-0 text-success" />
-                  </div>
+        <div className="relative px-7 py-14 sm:px-12 sm:py-16 lg:col-span-7 lg:px-14 lg:py-20">
+          <div aria-hidden="true" className="rdx-grid absolute inset-0 -z-0 opacity-20" />
+          <div className="relative">
+            <h2
+              id="final-cta-heading"
+              className="font-display text-4xl font-extrabold leading-[1.03] tracking-[-0.03em] sm:text-[3.4rem]"
+            >
+              Your next 30 days of outbound, planned on one call.
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">
+              A free 30-minute strategy call with our founder. You leave with a
+              plan you can use — whether or not you work with us.
+            </p>
 
-                  <div className="flex items-center justify-between rounded-xl border border-zinc-800 bg-primary-dark/80 p-3.5">
-                    <span className="text-xs text-zinc-300">Verified decision-maker data</span>
-                    <CheckCircle className="h-4 w-4 shrink-0 text-success" />
-                  </div>
+            <ul className="mt-9 space-y-4">
+              {callAgenda.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="pt-2 text-[17px] leading-snug text-white/90">{text}</span>
+                </li>
+              ))}
+            </ul>
 
-                  <div className="flex items-center justify-between rounded-xl border border-zinc-800 bg-primary-dark/80 p-3.5">
-                    <span className="text-xs text-zinc-300">Personalized outreach sequences</span>
-                    <CheckCircle className="h-4 w-4 shrink-0 text-success" />
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-xl border border-zinc-800 bg-primary-dark/80 p-3.5">
-                    <span className="text-xs text-zinc-300">Honest weekly reporting</span>
-                    <CheckCircle className="h-4 w-4 shrink-0 text-success" />
-                  </div>
-                </div>
-
-                <div className="mt-5 rounded-xl border border-accent/20 bg-accent/10 p-4 text-xs text-zinc-300">
-                  <p>
-                    <strong className="text-white">No long-term lock-in:</strong> We do not ask for long retainers up front. A focused pilot lets you evaluate the process before scaling.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href={siteConfig.primaryCta.href}
+                className="inline-flex h-13 items-center justify-center rounded-md bg-white px-7 text-[16px] font-semibold text-ink transition-colors hover:bg-blue-tint"
+              >
+                {siteConfig.primaryCta.label}
+              </Link>
+              <Link
+                href={siteConfig.secondaryCta.href}
+                className="inline-flex h-13 items-center justify-center rounded-md border border-white/40 px-7 text-[16px] font-semibold text-white transition-colors hover:border-white"
+              >
+                {siteConfig.secondaryCta.label}
+              </Link>
+            </div>
+            <p className="mt-6 text-[15px] text-white/70">
+              Paid pilot, not a free trial. No long-term contract.
+            </p>
           </div>
         </div>
       </div>

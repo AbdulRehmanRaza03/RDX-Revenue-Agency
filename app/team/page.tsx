@@ -1,303 +1,160 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  CheckCircle2,
-  ShieldCheck,
-  Sparkles,
-  Users,
-  Layers,
-  Target,
-  MailCheck,
-  BarChart3,
-  ArrowRight,
-  Award,
-} from "lucide-react";
-import { teamMembers } from "@/lib/social-proof";
-import { Reveal } from "@/components/ui/reveal";
-import { CtaButtons } from "@/components/ui/cta-buttons";
+import { ArrowRight, CalendarCheck, CheckCircle2, LineChart, MailCheck, PenLine, Target } from "lucide-react";
+import { CtaBand, PhotoHero, SectionHeading } from "@/components/sections/blocks";
+import { teamMembers, type TeamMember } from "@/lib/social-proof";
+import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "Meet Our B2B Lead Generation Team | RDX Revenue Agency",
+  title: "Meet the RDX Team",
   description:
-    "Meet the leadership and operations team at RDX Revenue Agency handling ICP research, verified prospect data, deliverability, and campaign reporting.",
+    "The in-house team behind every RDX campaign: strategy, deliverability, campaign operations, meeting handling and client reporting.",
   alternates: { canonical: "/team" },
 };
 
-export default function TeamPage() {
-  const founderMember = teamMembers.find((m) => m.isFounder) ?? teamMembers[0];
-  const executionTeam = teamMembers.filter((m) => !m.isFounder);
+/** The order a campaign moves through the team, and what each person does at that moment. */
+const chapters: { match: string; icon: typeof Target; moment: string; story: string }[] = [
+  {
+    match: "Abdul Rehman Raza",
+    icon: Target,
+    moment: "Day 1 — the strategy call",
+    story: "Your campaign starts with Abdul. On the first call he learns your offer, best customers and target markets, then turns them into an ideal customer profile and a campaign plan.",
+  },
+  {
+    match: "Danish Akram",
+    icon: MailCheck,
+    moment: "Week 1 — the sending setup",
+    story: "Before a single email goes out, Danish sets up separate sending domains and inboxes, configures SPF, DKIM and DMARC and starts warming them up — so your main domain is never at risk.",
+  },
+  {
+    match: "Ayesha Sikandar",
+    icon: PenLine,
+    moment: "Weeks 2–3 — campaigns go live",
+    story: "Ayesha runs the daily campaign: sequences scheduled, sending volumes kept safe, inboxes rotated and every positive reply picked up quickly.",
+  },
+  {
+    match: "Taha Asif",
+    icon: CalendarCheck,
+    moment: "When a prospect says yes",
+    story: "When a prospect says yes, Taha manages the booked meeting, moves interested prospects toward a signed deal and coordinates the hand-off to the delivery team.",
+  },
+  {
+    match: "Bisma Asif",
+    icon: LineChart,
+    moment: "Every Monday — your report",
+    story: "Bisma sends your weekly report, tracks how replies turn into meetings, and runs the review where we decide what to change next.",
+  },
+];
 
-  const workflowPillars = [
-    {
-      icon: Target,
-      title: "1. Strategy & Intelligence",
-      owners: "Abdul Rehman Raza & Faizan Ali",
-      description:
-        "ICP definition, buying-committee mapping, and high-intent account discovery.",
-    },
-    {
-      icon: MailCheck,
-      title: "2. Infrastructure & Data QA",
-      owners: "Danish Akram",
-      description:
-        "Isolated domain setup, SPF/DKIM/DMARC alignment, and email verification.",
-    },
-    {
-      icon: Layers,
-      title: "3. Copy & Daily Execution",
-      owners: "Ayesha Sikandar",
-      description:
-        "Research-backed email sequences, controlled sending cadence, and positive-reply routing.",
-    },
-    {
-      icon: BarChart3,
-      title: "4. Reporting & Client Growth",
-      owners: "Bisma Asif & Leadership",
-      description:
-        "Transparent weekly KPI dossiers, pipeline tracking, and bi-weekly optimization syncs.",
-    },
-  ];
+function Avatar({ m, size = 96 }: { m: TeamMember; size?: number }) {
+  return m.photoUrl ? (
+    <Image src={m.photoUrl} alt={m.name} width={size} height={size} className="rounded-2xl object-cover" style={{ width: size, height: size }} />
+  ) : (
+    <span className="flex items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-hover font-display font-bold text-white" style={{ width: size, height: size, fontSize: size / 3 }}>
+      {m.initials}
+    </span>
+  );
+}
+
+export default function TeamPage() {
+  const ordered = chapters
+    .map((c) => ({ ...c, member: teamMembers.find((m) => m.name === c.match) }))
+    .filter((c): c is typeof c & { member: TeamMember } => Boolean(c.member));
+  const extra = teamMembers.filter((m) => !chapters.some((c) => c.match === m.name));
 
   return (
-    <div className="bg-background">
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        {/* Header */}
-        <Reveal>
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent">
-              <Users className="h-3.5 w-3.5" />
-              Dedicated {teamMembers.length}-Member Execution Team
-            </span>
-            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-              Meet Our Team
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-foreground/75 sm:text-lg">
-              Your outbound pipeline is never handed off to generic freelancers.
-              A structured, specialized team of strategists, researchers,
-              deliverability engineers, and campaign managers handles every
-              stage end-to-end.
-            </p>
-          </div>
-        </Reveal>
+    <>
+      <PhotoHero
+        crumbs={[{ label: "About", href: "/about" }, { label: "Team" }]}
+        eyebrow={`${teamMembers.length} in-house specialists`}
+        title="Meet the people who run your campaign."
+        lead="No anonymous freelancers and no hand-offs to a call center. Each stage of your campaign has one owner — here is who they are, in the order you’ll meet their work."
+        image={photos.teamDesk}
+        imageAlt="The RDX team working together"
+      />
 
-        {/* Featured Founder Leadership Card (No Photo — Clean Monogram Badge) */}
-        <Reveal delay={0.05}>
-          <div className="mt-12 rounded-3xl border border-accent/30 bg-linear-to-br from-accent/10 via-surface-light to-surface-light p-6 shadow-md dark:via-surface-dark dark:bg-surface-dark sm:p-8">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                {/* Founder photograph (circular) */}
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-accent/40 bg-accent/10 shadow-lg shadow-accent/25 ring-2 ring-accent/10">
-                  {founderMember.photoUrl ? (
-                    <Image
-                      src={founderMember.photoUrl}
-                      alt={`${founderMember.name}, ${founderMember.role}`}
-                      fill
-                      className="object-cover object-center"
-                      sizes="80px"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-2xl font-display font-bold text-white">
-                      {founderMember.initials}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="Your campaign, from first call to booked meeting" center lead="Follow a campaign through the team." />
+          <ol className="relative mt-16">
+            <div aria-hidden="true" className="absolute bottom-0 left-[3rem] top-0 hidden w-0.5 bg-gradient-to-b from-accent via-accent/40 to-verified sm:block" />
+            {ordered.map(({ member: m, icon: Icon, moment, story }) => (
+              <li key={m.name} className="relative pb-12 last:pb-0 sm:pl-28">
+                <div className="absolute left-0 top-0 hidden sm:block">
+                  <div className="relative">
+                    <Avatar m={m} />
+                    <span className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-full bg-white text-accent shadow-md ring-1 ring-border-light">
+                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+                <article className="rounded-3xl border border-border-light bg-paper p-7 sm:ml-4 sm:p-8">
+                  <div className="flex items-center gap-4 sm:hidden">
+                    <Avatar m={m} size={64} />
+                  </div>
+                  <p className="mt-4 text-[14px] font-semibold text-accent sm:mt-0">{moment}</p>
+                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight">{m.name}</h3>
+                  <p className="text-[15px] font-medium text-foreground/60">{m.role}</p>
+                  <p className="mt-4 text-[17px] leading-relaxed text-foreground/80">{story}</p>
+                  <div className="mt-6 grid gap-6 border-t border-border-light pt-6 md:grid-cols-2">
+                    <div>
+                      <p className="text-[13px] font-semibold text-foreground/50">Owns</p>
+                      <ul className="mt-2 space-y-2">
+                        {m.responsibilities.map((r) => (
+                          <li key={r} className="flex gap-2 text-[15px] text-foreground/75">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-verified" aria-hidden="true" />
+                            {r}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
+                    <div>
+                      <p className="text-[13px] font-semibold text-foreground/50">Focus</p>
+                      <p className="mt-2 inline-block rounded-full bg-white px-3 py-1.5 text-[14px] font-medium ring-1 ring-border-light">{m.expertise}</p>
+                      <p className="mt-3 text-[15px] leading-relaxed text-foreground/65">{m.bio}</p>
+                    </div>
+                  </div>
+                  {m.isFounder && (
+                    <Link href="/founder" className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-accent">
+                      Read the founder’s story <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   )}
-                </div>
-
-                <div className="max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
-                      <Award className="h-3 w-3" />
-                      Founder
-                    </span>
-                    <span className="rounded-full border border-accent/25 bg-background px-2.5 py-0.5 text-[11px] font-semibold text-accent">
-                      {founderMember.department}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-2.5 font-display text-2xl font-bold text-foreground">
-                    {founderMember.name}
-                  </h2>
-                  <p className="text-sm font-semibold text-accent">
-                    {founderMember.role}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-foreground/75">
-                    {founderMember.bio}
-                  </p>
-                </div>
-              </div>
-
-              {/* Founder Responsibilities Box */}
-              <div className="shrink-0 rounded-2xl border border-border-light bg-background/90 p-5 dark:border-border-dark lg:w-80">
-                <p className="text-xs font-bold uppercase tracking-wider text-foreground/60">
-                  Leadership Ownership
-                </p>
-                <ul className="mt-3 space-y-2">
-                  {founderMember.responsibilities.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-xs text-foreground/80"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/founder"
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:underline"
-                >
-                  Read Founder Profile &amp; Background
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Core Execution Team Grid (6 Specialists — Monogram Badges, Zero Photos) */}
-        <div className="mt-12">
-          <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-foreground">
-                Core Operations &amp; Delivery Specialists
-              </h2>
-              <p className="mt-1 text-sm text-foreground/65">
-                Every specialist owns a dedicated layer of your outbound
-                infrastructure and daily pipeline management.
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success">
-              <ShieldCheck className="h-4 w-4" />
-              In-House Managed Execution
-            </span>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {executionTeam.map((member, i) => (
-              <Reveal key={member.name} delay={i * 0.05}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-border-light bg-surface-light p-6 transition-all duration-200 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg dark:border-border-dark dark:bg-surface-dark">
-                  <div>
-                    {/* Top Row: Initials Badge + Department Pill */}
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10 font-display text-lg font-bold text-accent">
-                        {member.initials}
-                      </div>
-                      <span className="rounded-full border border-border-light bg-background px-3 py-1 text-[11px] font-semibold text-foreground/70 dark:border-border-dark">
-                        {member.department}
-                      </span>
-                    </div>
-
-                    {/* Name & Role */}
-                    <h3 className="mt-4 font-display text-lg font-bold text-foreground">
-                      {member.name}
-                    </h3>
-                    <p className="mt-0.5 text-xs font-semibold text-accent">
-                      {member.role}
-                    </p>
-
-                    {/* Expertise Tag */}
-                    <span className="mt-2.5 inline-block rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent">
-                      {member.expertise}
-                    </span>
-
-                    {/* Bio */}
-                    <p className="mt-3 text-xs leading-relaxed text-foreground/75">
-                      {member.bio}
-                    </p>
-                  </div>
-
-                  {/* Key Responsibilities */}
-                  <div className="mt-5 border-t border-border-light pt-4 dark:border-border-dark">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-foreground/55">
-                      Key Responsibilities
-                    </p>
-                    <ul className="mt-2.5 space-y-1.5">
-                      {member.responsibilities.map((resp) => (
-                        <li
-                          key={resp}
-                          className="flex items-start gap-2 text-xs text-foreground/75"
-                        >
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
-                          <span>{resp}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Reveal>
+                </article>
+              </li>
             ))}
-          </div>
-        </div>
+          </ol>
 
-        {/* End-to-End Team Ownership Matrix */}
-        <Reveal delay={0.1}>
-          <div className="mt-16 rounded-3xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark sm:p-10">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
-                <Sparkles className="h-3.5 w-3.5" />
-                Coordinated Agency Structure
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-bold text-foreground">
-                How Our Team Manages Your Pipeline End-to-End
-              </h2>
-              <p className="mt-2 text-sm text-foreground/70">
-                Instead of one overworked rep guessing every step, four
-                coordinated pods manage your account with clear accountability.
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {workflowPillars.map((pillar) => {
-                const Icon = pillar.icon;
-                return (
-                  <div
-                    key={pillar.title}
-                    className="rounded-2xl border border-border-light bg-background p-5 dark:border-border-dark"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-4 font-display text-sm font-bold text-foreground">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-1 text-[11px] font-semibold text-accent">
-                      {pillar.owners}
-                    </p>
-                    <p className="mt-2 text-xs leading-relaxed text-foreground/70">
-                      {pillar.description}
-                    </p>
+          {extra.length > 0 && (
+            <ul className="mt-12 grid gap-5 sm:grid-cols-2">
+              {extra.map((m) => (
+                <li key={m.name} className="flex gap-5 rounded-3xl border border-border-light bg-paper p-6">
+                  <Avatar m={m} size={72} />
+                  <div>
+                    <p className="font-display text-xl font-bold">{m.name}</p>
+                    <p className="text-[15px] text-accent">{m.role}</p>
+                    <p className="mt-2 text-[15px] text-foreground/70">{m.bio}</p>
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Bottom Founder Link + CTA */}
-        <Reveal delay={0.15}>
-          <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-border-light bg-surface-light p-8 dark:border-border-dark dark:bg-surface-dark sm:flex-row">
-            <div>
-              <h3 className="font-display text-xl font-bold text-foreground">
-                Ready to put our outbound team to work?
-              </h3>
-              <p className="mt-1 text-sm text-foreground/70">
-                Book a 20-minute strategy call to review your ICP, target
-                accounts, and launch timeline.
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="shrink-0 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover"
-            >
-              Book a Meeting →
-            </Link>
-          </div>
-
-          <div className="mt-10">
-            <CtaButtons align="left" />
-          </div>
-        </Reveal>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
-    </div>
+
+      <section className="relative isolate overflow-hidden bg-ink py-20 text-white">
+        <Image src={photos.softwareTeam} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="Why one owner per stage matters" light lead="When something needs fixing, you know exactly who fixes it — and nothing falls between two people." />
+          <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+            {["A quality check between every stage", "One weekly report with everyone’s work in it", "Direct access to the founder on every account"].map((t) => (
+              <li key={t} className="rounded-2xl border border-white/15 bg-white/[0.07] p-6 text-[17px] font-semibold backdrop-blur">{t}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand title="Want this team on your pipeline?" lead="Start with a 30-day pilot and see how the team works before any monthly commitment." image={photos.dealHandshake} />
+    </>
   );
 }

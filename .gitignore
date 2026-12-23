@@ -41,3 +41,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local admin database
+/data/
+
+# deploy script log
+deploy-log.txt

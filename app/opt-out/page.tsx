@@ -33,8 +33,8 @@ export default function OptOutPage() {
 
         <p className="mt-6 text-sm text-foreground/60">
           Opt-out requests are honored promptly and added to our suppression
-          lists. We respond to access and deletion requests within [EXPECTED
-          RESPONSE TIME].
+          lists. We respond to access and deletion requests within 5 business
+          days (and always within statutory timelines).
         </p>
       </div>
     </div>

@@ -23,6 +23,10 @@ export interface Testimonial {
   company: string;
   avatar: string | null;
   avatarInitials: string;
+  /** Star rating the client gave (1–5), as given in their review. */
+  rating?: number;
+  /** Client's country or market, e.g. "USA". */
+  location?: string;
   /** Written consent received from the named individual to publish the quote. */
   writtenConsent: boolean;
   /** Final approval to render publicly. */
@@ -39,6 +43,12 @@ export const testimonials: Testimonial[] = [];
 /* Case studies                                                        */
 /* ------------------------------------------------------------------ */
 
+export interface CaseStudySection {
+  title: string;
+  body: string;
+  points?: string[];
+}
+
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -51,6 +61,15 @@ export interface CaseStudy {
   metrics: { label: string; value: string }[];
   date: string;
   image: string | null;
+  /** Optional richer detail used by the case-study page. */
+  client?: string;
+  markets?: string[];
+  services?: string[];
+  challenges?: CaseStudySection[];
+  phases?: CaseStudySection[];
+  outcomes?: CaseStudySection[];
+  impact?: string[];
+  takeaway?: string;
   /** Consent received to use the client's anonymized details in a named study. */
   nameUseConsent: boolean;
   /** Final approval to render publicly. */
@@ -58,10 +77,139 @@ export interface CaseStudy {
 }
 
 /**
- * Detailed B2B case studies. Empty until real, name-use-consented results are
- * supplied. The /case-studies pages hide themselves while this is empty.
+ * Detailed B2B case studies. Client names are withheld; details are
+ * anonymized with the client's agreement.
  */
-export const caseStudies: CaseStudy[] = [];
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: "software-development-company-usa-uk-lead-generation",
+    title: "Building a targeted B2B lead generation system for a software development company",
+    client: "Software development company (name withheld)",
+    industry: "Software Development & IT Services",
+    markets: ["United States", "United Kingdom"],
+    services: [
+      "Targeted B2B lead generation",
+      "Ideal customer profile research",
+      "Company and industry research",
+      "Decision-maker identification",
+      "Business email research",
+      "LinkedIn prospecting",
+      "Lead database development",
+      "Personalized cold email outreach",
+      "Outbound campaign support",
+    ],
+    summary:
+      "A software development company wanted new clients in the US and UK but could not reliably find relevant businesses or reach the people who make buying decisions. RDX built a targeted research and outreach workflow — from ICP definition to a structured decision-maker database and personalized outreach.",
+    challenge:
+      "Reaching the right businesses and connecting with decision-makers in international markets was the company's main obstacle to new business.",
+    approach:
+      "A five-phase workflow: target market identification, targeted prospect research, decision-maker identification, contact research and database development, and personalized outreach.",
+    result:
+      "A repeatable prospecting workflow, an organized decision-maker database, and new conversations with potential customers in the US and UK.",
+    challenges: [
+      {
+        title: "Finding the right audience",
+        body: "Identifying businesses that genuinely matched its services was time-consuming. General prospect lists were not enough — the company needed businesses with relevant technology requirements.",
+      },
+      {
+        title: "Reaching decision-makers",
+        body: "Founders, CEOs and other decision-makers were hard to find. Writing to general company inboxes rarely reached the people who decide.",
+      },
+      {
+        title: "Unstructured prospect research",
+        body: "Manual research across different platforms made it difficult to keep prospect information consistent and organized.",
+      },
+      {
+        title: "Limited outbound opportunities",
+        body: "Without a structured prospecting strategy, the company was missing opportunities to start conversations in its target markets.",
+      },
+    ],
+    phases: [
+      {
+        title: "Target market identification",
+        body: "We started by understanding the company's services, ideal customer profile and target audience, which narrowed research to the businesses most relevant to its offer.",
+        points: [
+          "Software companies and technology businesses",
+          "Small and medium-sized enterprises",
+          "Companies of roughly 10–100 employees",
+          "Businesses operating in the USA and UK",
+          "Organizations with likely software development and IT needs",
+        ],
+      },
+      {
+        title: "Targeted prospect research",
+        body: "We researched businesses using professional prospecting platforms, business directories and LinkedIn, evaluating each one on relevance, industry, location and business fit. The aim was not to collect company names, but to find businesses that could realistically become customers.",
+      },
+      {
+        title: "Decision-maker identification",
+        body: "For every relevant business we identified the people responsible for buying decisions — and left out unrelated employee contacts.",
+        points: [
+          "Founders and co-founders",
+          "Chief executive officers",
+          "Managing directors",
+          "Business development managers",
+          "Technology decision-makers",
+        ],
+      },
+      {
+        title: "Contact research & database development",
+        body: "All research was organized into a structured prospect database the company's sales team could use straight away.",
+        points: [
+          "Company name, website and industry",
+          "Company location and size",
+          "Decision-maker name and designation",
+          "LinkedIn profile",
+          "Available business email address",
+        ],
+      },
+      {
+        title: "Personalized outreach",
+        body: "With the database in place, we built outreach around each prospect's business and the specific value the company could offer — instead of generic messages — to start meaningful conversations and create opportunities for meetings.",
+      },
+    ],
+    outcomes: [
+      {
+        title: "More relevant prospects",
+        body: "Research focused on businesses matching the company's target industries, locations and company-size requirements.",
+      },
+      {
+        title: "Better access to decision-makers",
+        body: "The process identified the business contacts responsible for important buying decisions.",
+      },
+      {
+        title: "An organized prospect database",
+        body: "The company received structured prospect information to support its ongoing sales and outreach.",
+      },
+      {
+        title: "A structured outbound process",
+        body: "Prospect research, contact identification and personalized outreach now follow a systematic, repeatable workflow.",
+      },
+      {
+        title: "New business development opportunities",
+        body: "Targeted outreach opened conversations with potential customers in international markets.",
+      },
+    ],
+    impact: [
+      "The biggest value of the engagement was a repeatable prospecting workflow, replacing random contact collection and unstructured outreach.",
+      "By combining targeted research, decision-maker identification and personalized communication, RDX gave the company a foundation for focused B2B business development.",
+      "The team now spends less time searching for potential customers and more time in relevant business conversations.",
+    ],
+    takeaway:
+      "Successful B2B lead generation is not about collecting thousands of random contacts. It is about identifying the right businesses, understanding their needs and reaching the people who can make decisions.",
+    deliverables: [
+      "Ideal customer profile and target market definition",
+      "Researched list of relevant US and UK businesses",
+      "Decision-maker contacts with designation and LinkedIn profile",
+      "Structured prospect database",
+      "Personalized outreach messaging",
+    ],
+    metrics: [],
+    date: "2026",
+    image: "/images/case-software-usa-uk.webp",
+    nameUseConsent: true,
+    approved: true,
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /* Team                                                                */
@@ -111,20 +259,6 @@ export const teamMembers: TeamMember[] = [
       "Secondary domain & mailbox provisioning",
       "SPF, DKIM & DMARC technical alignment",
       "Warm-up & inbox placement monitoring",
-    ],
-    photoUrl: null,
-  },
-  {
-    name: "Faizan Ali",
-    role: "Lead B2B Prospect & Market Researcher",
-    department: "Market Intelligence",
-    bio: "Maps target industries, buying committees, and high-intent accounts using firmographic, technographic, and hiring trigger signals.",
-    initials: "FA",
-    expertise: "ICP Mapping & Account Intelligence",
-    responsibilities: [
-      "Target account discovery",
-      "Decision-maker & buying committee mapping",
-      "Intent triggers & company signal research",
     ],
     photoUrl: null,
   },
@@ -219,4 +353,17 @@ export interface Stat {
  * Trust stats strip. Empty until real, verified figures are supplied with an
  * "as of" label. Hidden entirely while this is empty.
  */
-export const stats: Stat[] = [];
+export const stats: Stat[] = [
+  { value: "5,000", suffix: "+", label: "Leads generated", asOf: "December 2026", approved: true },
+  { value: "10", suffix: "+", label: "Qualified meetings booked", asOf: "December 2026", approved: true },
+  { value: "4", suffix: "+", label: "Active client partnerships", asOf: "December 2026", approved: true },
+  { value: "4", label: "Markets covered: USA, UK, UAE and Asia", asOf: "December 2026", approved: true },
+];
+
+/** Markets where RDX currently runs outbound campaigns. */
+export const marketsCovered = [
+  { name: "United States", note: "SaaS, IT services and technology buyers" },
+  { name: "United Kingdom", note: "B2B software and professional services" },
+  { name: "United Arab Emirates", note: "Technology and B2B service companies" },
+  { name: "Asia", note: "Technology and outsourcing markets across the region" },
+];

@@ -81,7 +81,7 @@ export function LegalPage({
           aria-label="Table of contents"
           className="mt-8 rounded-xl border border-border-light bg-surface-light p-5 dark:border-border-dark dark:bg-surface-dark"
         >
-          <h2 className="text-xs font-bold uppercase tracking-wider text-foreground/60">
+          <h2 className="text-xs font-bold text-foreground/60">
             Contents
           </h2>
           <ol className="mt-3 flex flex-col gap-1.5">

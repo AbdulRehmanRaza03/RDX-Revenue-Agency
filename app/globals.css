@@ -1,98 +1,143 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
- * Dark mode is CLASS-BASED (opt-in via `.dark` on <html>).
- * This prevents `dark:` variants from activating via the user's OS
- * `prefers-color-scheme`, which was causing navy backgrounds + dark text
- * (invisible text) on light-mode marketing sections. The site ships as a
- * clean light-mode experience; explicit dark sections (Hero, Diagnostic) use
- * their own dark styling with light text directly.
+ * Dark mode is CLASS-BASED (opt-in via `.dark` on <html>) so the OS
+ * `prefers-color-scheme` never flips light marketing sections. Dark sections
+ * (hero, closing CTA) set their own light text directly.
  * ------------------------------------------------------------------------- */
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
- * RDX Revenue Agency — Design Tokens
- * Single source of truth for color/typography/radius tokens.
- * Tailwind v4 uses CSS-first configuration via @theme.
+ * RDX Revenue Agency — Design tokens
  *
- * IMPORTANT: every color utility (bg-*, text-*, border-*) is generated from
- * a `--color-*` token defined inside @theme. Tokens defined only in :root or
- * :root-level vars are NOT turned into Tailwind utilities.
+ * Palette comes straight from the logo: carbon black + the electric blue of
+ * the "X" stroke. The X's diagonal slash is the brand's one graphic device
+ * (see `.rdx-slash`). Everything else stays quiet.
+ *
+ * Token names are kept stable (primary-dark, accent, surface-light…) so every
+ * page picks up the new system without per-page rewrites.
  * ------------------------------------------------------------------------- */
 
 @theme {
-  /* Brand palette (Section 9.2) */
-  --color-primary-dark: #0b0f19;
-  --color-surface-dark: #111827;
-  --color-surface-light: #f8fafc;
+  /* Core palette */
+  --color-ink: #080b11; /* carbon — logo black, a touch of blue */
+  --color-ink-2: #10151f; /* raised surface on dark */
+  --color-paper: #f3f5f8; /* cool off-white section ground */
+  --color-blue: #0b5fff; /* logo blue */
+  --color-blue-deep: #0047d1;
+  --color-blue-tint: #e8f0ff;
+  --color-verified: #0e9f6e;
 
-  /* Semantic surface tokens (map to brand colors so utilities resolve) */
+  /* Semantic aliases used across the codebase */
+  --color-primary-dark: #080b11;
+  --color-surface-dark: #10151f;
+  --color-surface-light: #f3f5f8;
   --color-background: #ffffff;
-  --color-foreground: #0b0f19;
+  --color-foreground: #0b0f17;
+  --color-accent: #0b5fff;
+  --color-accent-hover: #0047d1;
+  --color-success: #0e9f6e;
+  --color-warning: #e5484d;
+  --color-border-dark: #1d2431;
+  --color-border-light: #e1e5ec;
+  --color-ring: #0b5fff;
 
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
-  --color-success: #10b981;
-  --color-warning: #f43f5e;
-
-  /* Borders (Section 9.2) */
-  --color-border-dark: #1e293b;
-  --color-border-light: #e2e8f0;
-
-  /* Typography (Section 9.3) */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
-    system-ui, sans-serif;
+  /* Type — one family (Archivo) in two widths, plus mono for data only */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
-  /* Radius scale (Section 9.6) */
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  /* Radius: small and consistent; cards 10px, controls 6px */
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
 
-  /* Focus ring (Section 9.9 / A11Y) */
-  --color-ring: #2563eb;
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* ---------------------------------------------------------------------------
- * Dark mode (driven by the `.dark` class on <html>)
- * ------------------------------------------------------------------------- */
-
 .dark {
-  --color-background: #0b0f19;
-  --color-foreground: #f8fafc;
-  --color-surface-light: #111827;
+  --color-background: #080b11;
+  --color-foreground: #f3f5f8;
+  --color-surface-light: #10151f;
 }
 
 /* ---------------------------------------------------------------------------
  * Base
  * ------------------------------------------------------------------------- */
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
 
-/* ---------------------------------------------------------------------------
- * Accessibility — reduced motion (Section 9.7 / A11Y-004)
- * ------------------------------------------------------------------------- */
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "tnum" 0;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  /* Display width: Archivo stretched — echoes the wide RDX wordmark */
+  h1,
+  h2,
+  .font-display {
+    font-stretch: 116%;
+    text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-blue);
+    color: #fff;
   }
 }
 
 /* ---------------------------------------------------------------------------
- * Visible focus (Section 9.9 / A11Y-001)
+ * Brand device: the slash from the "X" in the logo.
+ * Used once per view at most — hero, page headers, closing CTA.
+ * ------------------------------------------------------------------------- */
+
+.rdx-slash {
+  position: absolute;
+  pointer-events: none;
+  background: var(--color-blue);
+  clip-path: polygon(78% 0, 100% 0, 22% 100%, 0 100%);
+}
+
+/* Faint measurement grid used behind dark headers */
+.rdx-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.rdx-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(8 11 17 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(8 11 17 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Accessibility
  * ------------------------------------------------------------------------- */
 
 :focus-visible {
@@ -101,29 +146,151 @@ body {
   border-radius: 4px;
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 6px;
+  background: var(--color-blue);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  transition: top 0.15s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 /* ---------------------------------------------------------------------------
- * Hero aurora animation (premium, subtle; respects reduced-motion)
+ * Hero moment: a prospect record moving through verification.
+ * The only ambient animation on the site. Pure CSS, plays once on load.
  * ------------------------------------------------------------------------- */
 
-@keyframes aurora {
+@keyframes check-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.25) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.verify-step {
+  opacity: 0;
+  animation: check-in 0.45s var(--ease-out-quart) forwards;
+  animation-delay: calc(0.5s + var(--i, 0) * 0.55s);
+}
+
+.verify-bar {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: bar-fill 2.6s var(--ease-out-quart) 0.4s forwards;
+}
+
+.verify-stamp {
+  opacity: 0;
+  animation: stamp 0.5s var(--ease-out-quart) 3.1s forwards;
+}
+
+/* Pipeline: a pulse travelling along the stage connector. */
+@keyframes pipeline-travel {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+
+.pipeline-pulse {
+  animation: pipeline-travel 3.2s ease-in-out infinite;
+}
+
+/* Client review ticker: two rows scrolling in opposite directions. */
+@keyframes review-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.review-marquee {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.review-track {
+  animation: review-scroll 60s linear infinite;
+}
+
+.review-track-reverse {
+  animation-direction: reverse;
+}
+
+.review-marquee:hover .review-track,
+.review-marquee:focus-within .review-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-marquee {
+    mask-image: none;
+  }
+  .review-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: 1rem;
+    animation: none !important;
+  }
+  .review-track > [aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Legacy utilities still referenced by a few inner components */
+@keyframes pulse-dot {
   0%,
   100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.5;
+    opacity: 0.45;
   }
   50% {
-    transform: translate(30px, -20px) scale(1.15);
-    opacity: 0.8;
+    opacity: 1;
   }
 }
 
-.animate-aurora {
-  animation: aurora 12s ease-in-out infinite;
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
 }
-
-/* ---------------------------------------------------------------------------
- * Pipeline flow animation (data moving through pipeline stages)
- * ------------------------------------------------------------------------- */
 
 @keyframes flow {
   0% {
@@ -138,62 +305,20 @@ body {
   animation: flow 3s linear infinite;
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 0.4;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-
-.animate-pulse-dot {
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-
-/* ---------------------------------------------------------------------------
- * Industry ticker (horizontal scroll, pauses on hover, respects reduced-motion)
- * ------------------------------------------------------------------------- */
-
-@keyframes ticker {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-ticker {
-  animation: ticker 30s linear infinite;
-}
-
-/* ---------------------------------------------------------------------------
- * Pipeline simulator summary pulse glow animation
- * ------------------------------------------------------------------------- */
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 16px rgba(37, 99, 235, 0.25), inset 0 0 12px rgba(37, 99, 235, 0.1);
-    border-color: rgba(37, 99, 235, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 28px rgba(37, 99, 235, 0.55), inset 0 0 18px rgba(37, 99, 235, 0.2);
-    border-color: rgba(59, 130, 246, 0.95);
-  }
-}
-
+.animate-aurora,
+.animate-ticker,
 .animate-pulse-glow {
-  animation: pulse-glow 3.5s ease-in-out infinite;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ticker,
-  .animate-pulse-glow {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -82,7 +82,7 @@ export function DiagnosticSection() {
           <div className="lg:col-span-5">
             <Reveal delay={0.1}>
               <div className="rounded-3xl border border-zinc-700/80 bg-zinc-900/80 p-7 shadow-2xl backdrop-blur">
-                <h3 className="font-display text-base font-bold uppercase tracking-wider text-accent">
+                <h3 className="font-display text-base font-bold text-accent">
                   What This Audit Evaluates:
                 </h3>
 

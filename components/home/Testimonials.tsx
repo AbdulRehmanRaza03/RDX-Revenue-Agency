@@ -1,85 +1,92 @@
-import Image from "next/image";
-import Link from "next/link";
-import { testimonials } from "@/lib/social-proof";
-import { Reveal } from "@/components/ui/reveal";
-import { ArrowRight } from "lucide-react";
+import { Star } from "lucide-react";
+import { testimonials, type Testimonial } from "@/lib/social-proof";
 
 /**
- * Testimonials section.
- * Renders only approved testimonials that carry written consent. Hidden entirely
- * when no approved testimonials exist — no empty boxes or placeholder clutter.
+ * Client reviews as two slow, opposite-direction scrolling rows (a "ticker").
+ * Pauses on hover/focus and becomes a static, wrapping grid for visitors who
+ * prefer reduced motion. Renders only approved reviews with written consent;
+ * hidden entirely when there are none.
  */
 export function Testimonials() {
   const approved = testimonials.filter((t) => t.approved && t.writtenConsent);
+  if (approved.length === 0) return null;
 
-  if (approved.length === 0) {
-    return null;
-  }
+  const half = Math.ceil(approved.length / 2);
+  const rows = approved.length > 3 ? [approved.slice(0, half), approved.slice(half)] : [approved];
+  const reviewSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: approved.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Review",
+        reviewBody: t.quote,
+        author: { "@type": "Person", name: t.name },
+        ...(t.rating ? { reviewRating: { "@type": "Rating", ratingValue: t.rating, bestRating: 5 } } : {}),
+      },
+    })),
+  };
 
   return (
-    <section className="bg-background py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <Reveal>
-            <div className="max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                Verified Social Proof &amp; Reviews
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                What founders &amp; sales leaders say
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-foreground/75">
-                Authentic feedback from B2B software, SaaS, and professional
-                services companies scaling their outbound pipeline with RDX.
-              </p>
-            </div>
-          </Reveal>
+    <section aria-labelledby="reviews-heading" className="overflow-hidden bg-paper py-24 sm:py-28">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2
+          id="reviews-heading"
+          className="max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl"
+        >
+          What clients say about working with us.
+        </h2>
+      </div>
 
-          <Reveal delay={0.1}>
-            <Link
-              href="/testimonials"
-              className="inline-flex items-center gap-2 rounded-xl border border-border-light bg-surface-light px-5 py-3 text-xs font-bold text-accent transition-all hover:border-accent hover:shadow-md dark:border-border-dark dark:bg-surface-dark"
+      <div className="mt-14 space-y-5">
+        {rows.map((row, r) => (
+          <div key={r} className="review-marquee group relative">
+            <ul
+              className={`review-track flex w-max gap-5 ${r % 2 ? "review-track-reverse" : ""}`}
             >
-              Explore all reviews &amp; results
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </Reveal>
-        </div>
-
-        {/* Reviews Grid (Top 3 on homepage, with link to all) */}
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {approved.slice(0, 3).map((t, i) => (
-            <Reveal key={t.name + i} delay={i * 0.05}>
-              <figure className="flex h-full flex-col justify-between rounded-2xl border border-border-light bg-surface-light p-6.5 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-xl dark:border-border-dark dark:bg-surface-dark">
-                <blockquote className="mt-4 text-sm leading-relaxed text-foreground/80">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-
-                <figcaption className="mt-6 flex items-center gap-3.5 border-t border-border-light/80 pt-4 dark:border-border-dark/80">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-accent/30 bg-accent/10 font-display text-sm font-bold text-accent">
-                    {t.avatar ? (
-                      <Image
-                        src={t.avatar}
-                        alt={t.name}
-                        fill
-                        className="object-cover"
-                        sizes="48px"
-                      />
-                    ) : (
-                      t.avatarInitials
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-foreground">{t.name}</p>
-                    <p className="truncate text-xs text-foreground/60">{t.role}</p>
-                    <p className="truncate text-xs font-semibold text-accent">{t.company}</p>
-                  </div>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
+              {[...row, ...row].map((t, i) => (
+                <ReviewCard key={`${t.name}-${i}`} t={t} hidden={i >= row.length} />
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
+  );
+}
+
+function ReviewCard({ t, hidden }: { t: Testimonial; hidden: boolean }) {
+  const rating = Math.max(0, Math.min(5, Math.round(t.rating ?? 5)));
+  return (
+    <li
+      aria-hidden={hidden || undefined}
+      className="flex w-[22rem] shrink-0 flex-col rounded-xl border border-border-light bg-white p-6 sm:w-[26rem]"
+    >
+      <div className="flex gap-0.5" aria-label={`${rating} out of 5 stars`} role="img">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star
+            key={i}
+            className={`h-4 w-4 ${i < rating ? "fill-amber-400 text-amber-400" : "text-foreground/15"}`}
+            aria-hidden="true"
+          />
+        ))}
+      </div>
+      <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground/80">{t.quote}</blockquote>
+      <footer className="mt-6 flex items-center gap-3 border-t border-border-light pt-4">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-white">
+          {t.avatarInitials}
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate font-semibold text-foreground">{t.name}</span>
+          <span className="block truncate text-[13px] text-foreground/60">
+            {t.role}
+            {t.company ? `, ${t.company}` : ""}
+            {t.location ? ` · ${t.location}` : ""}
+          </span>
+        </span>
+      </footer>
+    </li>
   );
 }

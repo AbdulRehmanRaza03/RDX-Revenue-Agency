@@ -33,7 +33,7 @@ export interface LeadSubmitResult {
 const SUBMIT_TIMEOUT_MS = 15000;
 const RETRY_KEY = "rdx_failed_lead";
 
-export async function submitLead(
+async function deliverLead(
   payload: LeadSubmitPayload
 ): Promise<LeadSubmitResult> {
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
@@ -150,4 +150,57 @@ export function buildMailtoFallback(payload: LeadSubmitPayload): string {
   return `mailto:${recipient}?subject=${encodeURIComponent(
     subject
   )}&body=${encodeURIComponent(body)}`;
+}
+
+
+/** Which website form a payload came from, for the admin dashboard. */
+function formName(payload: LeadSubmitPayload): string {
+  const offer = payload.selected_offer ?? "";
+  if (/opt-?out/i.test(offer)) return "opt-out";
+  if (/diagnostic/i.test(offer)) return "diagnostic";
+  return "contact";
+}
+
+/** Save a private copy of the submission in the site's own database. */
+async function storeLead(payload: LeadSubmitPayload, delivered: boolean) {
+  try {
+    let sid = "";
+    try {
+      sid = sessionStorage.getItem("rdx_sid") ?? "";
+    } catch {
+      sid = "";
+    }
+    await fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        form: formName(payload),
+        full_name: payload.full_name,
+        email: payload.work_email,
+        company: payload.company_name,
+        role: payload.role,
+        offer: payload.selected_offer,
+        message: payload.message,
+        extra: payload.extra_fields ?? {},
+        source_page:
+          payload.source_page || (typeof window !== "undefined" ? window.location.href : ""),
+        sid,
+        delivered,
+        website: payload.website,
+      }),
+    });
+  } catch {
+    // The email copy is the source of truth; a failed save is not shown to the visitor.
+  }
+}
+
+/**
+ * Submit a lead: email it through Web3Forms and save a copy for the admin
+ * dashboard. Both run every time, so a lead is stored even if email fails.
+ */
+export async function submitLead(payload: LeadSubmitPayload): Promise<LeadSubmitResult> {
+  const result = await deliverLead(payload);
+  await storeLead(payload, result.ok);
+  return result;
 }

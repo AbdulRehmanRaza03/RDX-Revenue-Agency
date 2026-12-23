@@ -10,17 +10,6 @@ const siteUrl = siteConfig.siteUrl;
 
 export const baseUrl = siteUrl;
 
-/** Standard Open Graph / Twitter image.
- * Uses the brand logo as a safe fallback. Replace with a dedicated
- * 1200x630 `public/og-image.png` for optimal social sharing.
- */
-export const defaultOgImage = {
-  url: `${siteUrl}/og-image.jpg`,
-  width: 1200,
-  height: 675,
-  alt: siteConfig.tagline,
-};
-
 /** Default metadata applied site-wide. Pages override title/description. */
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,11 +23,6 @@ export const defaultMetadata: Metadata = {
   creator: siteConfig.brandName,
   alternates: {
     canonical: "/",
-    languages: {
-      "en-US": `${siteUrl}/`,
-      "en-GB": `${siteUrl}/`,
-      "x-default": `${siteUrl}/`,
-    },
   },
   openGraph: {
     type: "website",
@@ -48,14 +32,12 @@ export const defaultMetadata: Metadata = {
     title: "B2B Lead Generation & Cold Email Agency for SaaS & IT",
     description:
       "Research-led B2B lead generation and cold email outreach for SaaS and IT companies. Verified prospect data, personalized campaigns, and appointment setting.",
-    images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "B2B Lead Generation & Cold Email Agency for SaaS & IT",
     description:
       "Research-led B2B lead generation and cold email outreach for SaaS and IT companies. Verified prospect data, personalized campaigns, and appointment setting.",
-    images: [defaultOgImage],
   },
   robots: {
     index: true,
@@ -67,13 +49,6 @@ export const defaultMetadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png", sizes: "32x32" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-  },
 };
 
 /** Organization structured data (JSON-LD). */
@@ -84,7 +59,7 @@ export const organizationJsonLd = {
   name: siteConfig.brandName,
   alternateName: siteConfig.brandFullForm,
   url: siteUrl,
-  logo: `${siteUrl}/icon.png`,
+  logo: `${siteUrl}/logo-full.png`,
   slogan: siteConfig.tagline,
   description:
     "B2B lead generation and prospect research agency offering ICP research, decision-maker identification, verified contact data, personalized cold email outreach, and honest reporting.",
@@ -114,7 +89,7 @@ export const professionalServiceJsonLd = {
   "@id": `${siteUrl}/#professionalservice`,
   name: siteConfig.brandName,
   url: siteUrl,
-  logo: `${siteUrl}/icon.png`,
+  logo: `${siteUrl}/logo-full.png`,
   description:
     "B2B lead generation and cold email outreach agency. ICP research, decision-maker identification, verified contact data, personalized campaigns, and honest reporting.",
   areaServed: [

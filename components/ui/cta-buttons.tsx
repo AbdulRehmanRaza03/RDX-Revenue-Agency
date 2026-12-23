@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { cn } from "@/lib/utils";
 
@@ -7,19 +6,21 @@ interface CtaButtonsProps {
   className?: string;
   align?: "left" | "center";
   size?: "default" | "lg";
+  /** Use on dark backgrounds. */
+  tone?: "light" | "dark";
 }
 
 /**
- * Reusable, consistent CTA buttons (Phase 5).
- * Primary "Book a Discovery Call" + secondary "Run the Growth Diagnostic".
- * Single source of truth for CTA styling across all sections.
+ * The site's two calls to action, styled once.
+ * Primary: book a strategy call. Secondary: take the diagnostic.
  */
 export function CtaButtons({
   className,
   align = "center",
   size = "default",
+  tone = "light",
 }: CtaButtonsProps) {
-  const padding = size === "lg" ? "px-7 py-3.5 text-base" : "px-6 py-3 text-base";
+  const height = size === "lg" ? "h-13 px-7 text-base" : "h-12 px-6 text-[15px]";
 
   return (
     <div
@@ -32,18 +33,20 @@ export function CtaButtons({
       <Link
         href={siteConfig.primaryCta.href}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-md",
-          padding
+          "inline-flex items-center justify-center rounded-md bg-accent font-semibold text-white transition-colors hover:bg-accent-hover",
+          height
         )}
       >
         {siteConfig.primaryCta.label}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
       <Link
         href={siteConfig.secondaryCta.href}
         className={cn(
-          "inline-flex items-center justify-center rounded-lg border border-border-light bg-background font-semibold text-foreground transition-colors hover:border-accent/40 hover:bg-surface-light dark:border-border-dark dark:hover:bg-surface-dark",
-          padding
+          "inline-flex items-center justify-center rounded-md border font-semibold transition-colors",
+          tone === "dark"
+            ? "border-white/25 text-white hover:border-white/60"
+            : "border-border-light bg-white text-foreground hover:border-foreground/40",
+          height
         )}
       >
         {siteConfig.secondaryCta.label}

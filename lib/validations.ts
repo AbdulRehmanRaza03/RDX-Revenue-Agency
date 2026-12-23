@@ -51,9 +51,7 @@ export const leadSchema = z
     recommended_roadmap: z.array(z.string()).min(1),
     lead_source: leadSourceSchema,
     project_notes: z.string().max(2000).optional().or(z.literal("")),
-    consent_given: z.literal(true, {
-      errorMap: () => ({ message: "Consent is required" }),
-    }),
+    consent_given: z.literal(true, { error: "Consent is required" }),
   })
   .refine(
     (data) =>

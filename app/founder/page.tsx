@@ -1,339 +1,156 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Github, Linkedin, ExternalLink } from "lucide-react";
-import { founder, projects, journey, skills, rdxResponsibilities } from "@/lib/founder";
+import Link from "next/link";
+import { GraduationCap, Linkedin, Mail, MapPin } from "lucide-react";
+import { CtaBand, SectionHeading } from "@/components/sections/blocks";
+import { founder, journey, rdxResponsibilities } from "@/lib/founder";
 import { siteConfig } from "@/lib/siteConfig";
-import { Reveal } from "@/components/ui/reveal";
-import { CtaButtons } from "@/components/ui/cta-buttons";
+import { baseUrl } from "@/lib/seo";
+import { pexels, photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "Abdul Rehman Raza | Founder of RDX Revenue Agency",
-  description:
-    "Meet Abdul Rehman Raza, Founder of RDX Revenue Agency. Explore his experience in B2B lead generation, software development, AI automation and entrepreneurship.",
+  title: `${founder.name} — Founder of RDX Revenue Agency`,
+  description: `${founder.name} is the founder of RDX Revenue Agency, a research-first B2B lead generation agency for SaaS, IT and technology companies.`,
   alternates: { canonical: "/founder" },
-  openGraph: {
-    title: "Abdul Rehman Raza | Founder of RDX Revenue Agency",
-    description:
-      "Meet Abdul Rehman Raza, Founder of RDX Revenue Agency. Explore his experience in B2B lead generation, software development, AI automation and entrepreneurship.",
-    type: "profile",
-  },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": `${siteConfig.siteUrl}/founder/#person`,
-  name: founder.name,
-  url: `${siteConfig.siteUrl}/founder`,
-  jobTitle: founder.title,
-  description: founder.headline,
-  knowsAbout: founder.expertise,
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Superior University Lahore",
-  },
-  worksFor: {
-    "@id": `${siteConfig.siteUrl}/#organization`,
-  },
-  sameAs: [
-    founder.social.github,
-    founder.social.portfolio,
-    founder.social.linkedin,
-    founder.social.instagram,
-  ],
-};
+const principles = [
+  { title: "Data before opinions", body: "Decide who to target from patterns in real customers, not gut feeling." },
+  { title: "Build systems, not one-offs", body: "Every campaign should leave the client with a process that keeps working." },
+  { title: "Say it plainly", body: "Clear reports and honest advice — including when outbound is not the right fit." },
+];
 
 export default function FounderPage() {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: founder.name,
+    jobTitle: founder.title,
+    worksFor: { "@type": "Organization", name: siteConfig.brandName, url: baseUrl },
+    description: founder.headline,
+    knowsAbout: founder.expertise,
+    image: `${baseUrl}${founder.photoUrl}`,
+    address: { "@type": "PostalAddress", addressLocality: founder.location.city, addressCountry: founder.location.country },
+    sameAs: [founder.social.linkedin, founder.social.instagram],
+  };
+
   return (
-    <div className="bg-background">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
 
-      {/* ===== Section 01 — Founder Introduction ===== */}
-      <section className="border-b border-border-light bg-surface-light dark:border-border-dark dark:bg-surface-dark">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-          <Reveal>
-            <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-              {/* Founder photograph */}
-              <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-accent/40 bg-accent/10 shadow-md ring-2 ring-accent/10">
-                <Image
-                  src={founder.photoUrl}
-                  alt={`${founder.name}, ${founder.title} at ${siteConfig.brandName}`}
-                  fill
-                  priority
-                  className="object-cover object-center"
-                  sizes="112px"
-                />
-              </div>
-              <div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                  {founder.name}
-                </h1>
-                <p className="mt-1 text-lg font-medium text-accent">
-                  {founder.title}, {siteConfig.brandName}
-                </p>
-                <p className="mt-2 text-sm text-foreground/70">
-                  {founder.positioning}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <a
-                    href={founder.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-light px-3 py-1.5 text-sm font-medium text-foreground/80 hover:border-accent hover:text-foreground dark:border-border-dark"
-                  >
-                    <Github className="h-4 w-4" aria-hidden="true" /> GitHub
-                  </a>
-                  <a
-                    href={founder.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-light px-3 py-1.5 text-sm font-medium text-foreground/80 hover:border-accent hover:text-foreground dark:border-border-dark"
-                  >
-                    <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
-                  </a>
-                  <a
-                    href={founder.social.portfolio}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-light px-3 py-1.5 text-sm font-medium text-foreground/80 hover:border-accent hover:text-foreground dark:border-border-dark"
-                  >
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" /> Portfolio
-                  </a>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ===== Section 02 — About the Founder ===== */}
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-        <Reveal>
-          <h2 className="font-display text-2xl font-bold text-foreground">
-            About the founder
-          </h2>
-          <div className="mt-5 flex flex-col gap-4 text-base leading-relaxed text-foreground/80">
-            {founder.bio.map((paragraph) => (
-              <p key={paragraph.slice(0, 30)}>{paragraph}</p>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* ===== Section 03 — Entrepreneurial Journey ===== */}
-        <Reveal>
-          <h2 className="mt-14 font-display text-2xl font-bold text-foreground">
-            The entrepreneurial journey
-          </h2>
-          <div className="relative mt-6">
-            <div
-              aria-hidden="true"
-              className="absolute left-5 top-2 bottom-2 w-px bg-border-light dark:bg-border-dark"
-            />
-            <ol className="flex flex-col gap-6">
-              {journey.map((step, i) => (
-                <li key={step.title} className="relative flex gap-4">
-                  <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-surface-light font-mono text-xs font-bold text-accent dark:bg-surface-dark">
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-foreground">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-foreground/70">
-                      {step.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ===== Section 04 — Software & Product Portfolio ===== */}
-      <section className="bg-surface-light py-16 dark:bg-surface-dark">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <Reveal>
-            <h2 className="font-display text-2xl font-bold text-foreground">
-              Software & product portfolio
-            </h2>
-          </Reveal>
-          <div className="mt-6 flex flex-col gap-5">
-            {projects
-              .filter((p) => p.published)
-              .map((project, i) => (
-                <Reveal key={project.name} delay={i * 0.05}>
-                  <div className="rounded-xl border border-border-light bg-background p-6 dark:border-border-dark">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h3 className="font-display text-lg font-semibold text-foreground">
-                          {project.name}
-                        </h3>
-                        <p className="mt-0.5 text-sm font-medium text-accent">
-                          {project.tagline}
-                        </p>
-                      </div>
-                      <span className="shrink-0 rounded-full border border-border-light px-2.5 py-1 text-xs font-medium text-foreground/60 dark:border-border-dark">
-                        {project.statusLabel}
-                      </span>
-                    </div>
-                    <p className="mt-3 text-sm leading-relaxed text-foreground/70">
-                      {project.description}
-                    </p>
-                    <div className="mt-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-foreground/50">
-                        Key features
-                      </p>
-                      <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
-                        {project.features.map((f) => (
-                          <li key={f} className="flex items-start gap-2 text-sm text-foreground/80">
-                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                            {f}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="mt-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-foreground/50">
-                        Technology
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {project.technologies.map((t) => (
-                          <span
-                            key={t}
-                            className="rounded-lg border border-border-light bg-surface-light px-2.5 py-1 text-xs text-foreground/70 dark:border-border-dark dark:bg-surface-dark"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    {project.url && (
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent-hover"
-                      >
-                        Visit project
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </Reveal>
-              ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== Section 05 — Technical Expertise ===== */}
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-        <Reveal>
-          <h2 className="font-display text-2xl font-bold text-foreground">
-            Technical expertise
-          </h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {Object.entries(skills).map(([category, items]) => (
-              <div key={category}>
-                <h3 className="font-display text-sm font-semibold text-foreground">
-                  {category}
-                </h3>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-lg border border-border-light bg-surface-light px-2.5 py-1 text-xs text-foreground/70 dark:border-border-dark dark:bg-surface-dark"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ===== Section 06 — RDX Leadership ===== */}
-      <section className="bg-surface-light py-16 dark:bg-surface-dark">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <Reveal>
-            <h2 className="font-display text-2xl font-bold text-foreground">
-              Leadership at {siteConfig.brandName}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-foreground/70">
-              As founder, Abdul leads strategy and operations at RDX Revenue
-              Agency — a B2B lead generation agency targeting SaaS, IT and
-              software businesses in the United States and United Kingdom.
+      <header className="relative isolate overflow-hidden bg-ink text-white">
+        <div aria-hidden="true" className="rdx-grid absolute inset-0 -z-10 opacity-25" />
+        <div aria-hidden="true" className="absolute -right-40 top-0 -z-10 h-[40rem] w-[40rem] rounded-full bg-accent/30 blur-[140px]" />
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24 lg:px-8">
+          <div className="lg:col-span-7">
+            <nav aria-label="Breadcrumb" className="mb-7 text-[14px] text-white/55">
+              <Link href="/" className="hover:text-white">Home</Link> / <Link href="/about" className="hover:text-white">About</Link> / <span className="text-white/85">Founder</span>
+            </nav>
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[14px] font-semibold">Founder, {siteConfig.brandName}</p>
+            <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-6xl">{founder.name}</h1>
+            <p className="mt-6 max-w-xl text-xl leading-relaxed text-white/75">
+              Building outbound the way software is built: with data, clear processes and results you can measure.
             </p>
-            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-              {rdxResponsibilities.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm text-foreground/80">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                  {item}
-                </li>
+            <ul className="mt-8 flex flex-wrap gap-3 text-[15px] text-white/80">
+              <li className="flex items-center gap-2 rounded-full border border-white/15 px-4 py-2"><MapPin className="h-4 w-4" aria-hidden="true" /> {founder.location.city}, {founder.location.country}</li>
+              <li className="flex items-center gap-2 rounded-full border border-white/15 px-4 py-2"><GraduationCap className="h-4 w-4" aria-hidden="true" /> {founder.education.degree}</li>
+            </ul>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href={siteConfig.primaryCta.href} className="inline-flex h-13 items-center rounded-md bg-white px-7 text-[16px] font-semibold text-ink hover:bg-blue-tint">Book a call with {founder.name.split(" ")[0]}</Link>
+              <a href={founder.social.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex h-13 items-center gap-2 rounded-md border border-white/30 px-6 text-[16px] font-semibold hover:border-white">
+                <Linkedin className="h-5 w-5" aria-hidden="true" /> LinkedIn
+              </a>
+              <a href={`mailto:${founder.email}`} className="inline-flex h-13 items-center gap-2 rounded-md border border-white/30 px-6 text-[16px] font-semibold hover:border-white">
+                <Mail className="h-5 w-5" aria-hidden="true" /> Email
+              </a>
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-[2rem] ring-1 ring-white/15">
+              <Image src={founder.photoUrl} alt={`${founder.name}, founder of ${siteConfig.brandName}`} fill priority sizes="(min-width: 1024px) 35vw, 90vw" className="object-cover" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <SectionHeading title="The story" />
+            <div className="mt-8 rounded-3xl bg-blue-tint p-8">
+              <p className="text-[14px] font-semibold text-accent-hover">Focus areas</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {founder.expertise.map((e) => (
+                  <li key={e} className="rounded-full bg-white px-3 py-1.5 text-[14px] font-medium">{e}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="space-y-5 text-[18px] leading-relaxed text-foreground/75 lg:col-span-7">
+            {founder.bio.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-paper py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="The road to RDX" lead="From selling online to building software — and then a lead generation agency." />
+          <ol className="relative mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-0.5 bg-gradient-to-r from-accent/30 via-accent to-verified lg:block" />
+            {journey.map((j, i) => (
+              <li key={j.title} className="relative">
+                <span className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full font-display text-lg font-bold text-white ring-8 ring-paper ${i === journey.length - 1 ? "bg-verified" : "bg-accent"}`}>{i + 1}</span>
+                <div className="mt-5 rounded-2xl border border-border-light bg-white p-6">
+                  <h3 className="font-display text-xl font-bold">{j.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-foreground/70">{j.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-[0_40px_80px_-45px_rgb(8_11_17/0.5)]">
+            <Image src={pexels(5439481)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          </div>
+          <div>
+            <SectionHeading title={`What ${founder.name.split(" ")[0]} leads at RDX`} />
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {rdxResponsibilities.map((r) => (
+                <li key={r} className="rounded-xl border border-border-light bg-paper px-4 py-3 text-[15px] font-medium text-foreground/80">{r}</li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* ===== Section 07 — Education ===== */}
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-        <Reveal>
-          <h2 className="font-display text-2xl font-bold text-foreground">
-            Education
-          </h2>
-          <div className="mt-4 rounded-xl border border-border-light bg-background p-5 dark:border-border-dark">
-            <p className="font-display text-base font-semibold text-foreground">
-              {founder.education.degree}
-            </p>
-            <p className="mt-1 text-sm text-foreground/70">
-              {founder.education.institution} · {founder.education.department} ·{" "}
-              {founder.education.campus}
-            </p>
-            <p className="mt-1 text-sm text-foreground/60">
-              {founder.education.period}
-            </p>
-          </div>
-        </Reveal>
-
-        {/* ===== Section 08 — Business Philosophy & Vision ===== */}
-        <Reveal>
-          <h2 className="mt-12 font-display text-2xl font-bold text-foreground">
-            Business philosophy & vision
-          </h2>
-          <div className="mt-4 rounded-xl border border-accent/30 bg-accent/5 p-5">
-            <p className="text-base leading-relaxed text-foreground/80">
-              Sustainable business growth comes from understanding real
-              problems, executing structured processes and using technology to
-              improve efficiency. At RDX, the approach is built around research
-              before outreach, relevance before volume, and structured
-              execution instead of random prospecting.
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-foreground/80">
-              The long-term direction is to combine software engineering, data,
-              artificial intelligence and entrepreneurship into scalable
-              business ventures.
-            </p>
-          </div>
-        </Reveal>
-
-        {/* ===== Section 10 — CTA ===== */}
-        <Reveal>
-          <div className="mt-14">
-            <h2 className="font-display text-xl font-semibold text-foreground">
-              Interested in working with {siteConfig.brandName}?
-            </h2>
-            <div className="mt-4">
-              <CtaButtons align="left" />
+      <section className="bg-ink py-20 text-white sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="How RDX is run" light />
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {principles.map((p) => (
+              <li key={p.title} className="rounded-2xl border border-white/12 bg-white/[0.05] p-7">
+                <span className="block h-1 w-10 rounded-full bg-[#8db4ff]" aria-hidden="true" />
+                <h3 className="mt-5 font-display text-xl font-bold">{p.title}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-white/70">{p.body}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 flex flex-wrap items-center gap-6 rounded-2xl border border-white/12 p-7">
+            <GraduationCap className="h-10 w-10 text-[#8db4ff]" aria-hidden="true" />
+            <div>
+              <p className="font-display text-xl font-bold">{founder.education.degree}</p>
+              <p className="text-white/65">{founder.education.institution} · {founder.education.period}</p>
             </div>
           </div>
-        </Reveal>
+        </div>
       </section>
-    </div>
+
+      <CtaBand title={`Talk to ${founder.name.split(" ")[0]} directly.`} lead="Every first call is with the founder. Bring your offer and your target market — leave with a plan." image={photos.dealHandshake} />
+    </>
   );
 }

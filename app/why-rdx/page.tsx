@@ -1,158 +1,122 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { whyChooseRdX } from "@/lib/social-proof";
-import { images } from "@/lib/images";
-import { Reveal } from "@/components/ui/reveal";
-import { CtaButtons } from "@/components/ui/cta-buttons";
 import { Check, X } from "lucide-react";
+import { CtaBand, PhotoHero, SectionHeading } from "@/components/sections/blocks";
+import { whyChooseRdX } from "@/lib/social-proof";
+import { pexels, photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "Why Choose RDX for B2B Lead Generation | RDX Revenue Agency",
+  title: "Why Choose RDX for B2B Lead Generation",
   description:
-    "Why choose RDX Revenue Agency for B2B lead generation: research-first outreach, decision-maker precision, and honest reporting.",
+    "Why companies choose RDX Revenue Agency: research-first outreach, decision-maker precision, protected domains, honest weekly reporting and no long-term lock-in.",
   alternates: { canonical: "/why-rdx" },
 };
 
+const compare = [
+  ["Bought or scraped lists, sent as-is", "Accounts researched and verified by hand"],
+  ["Sent from your main domain", "Separate, warmed-up sending domains"],
+  ["“Hi {first_name}” templates", "A specific first line for every prospect"],
+  ["Volume first — thousands of emails", "Relevance first — the right few hundred"],
+  ["Reports full of open rates", "Replies, interested prospects and meetings"],
+  ["3–6 month contracts upfront", "A 30-day pilot, then month to month"],
+];
+
+const firstMonth = [
+  { when: "Days 1–3", title: "Strategy call & ICP", body: "We agree who to target, the offer and what counts as a qualified meeting." },
+  { when: "Week 1", title: "Domains & research", body: "Sending domains set up and warming; researchers build and verify the first list." },
+  { when: "Week 2", title: "Messages approved", body: "You review and approve the sequences before anything is sent." },
+  { when: "Weeks 3–4", title: "Campaign live", body: "Emails go out at safe volumes; replies are sorted daily and meetings booked." },
+  { when: "Day 30", title: "Pilot review", body: "We review results together and decide — honestly — whether to continue." },
+];
+
+const reasons = [
+  { image: pexels(36733313), ...whyChooseRdX[0] },
+  { image: pexels(8555673), ...whyChooseRdX[1] },
+  { image: pexels(7109243), ...whyChooseRdX[2] },
+  { image: pexels(5668512), ...whyChooseRdX[3] },
+];
+
 export default function WhyRdxPage() {
   return (
-    <div className="bg-background">
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <Reveal>
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                Strategic Differentiation
-              </span>
-              <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Why RDX Revenue Agency
-              </h1>
-              <p className="mt-4 text-lg leading-relaxed text-foreground/75">
-                We are not a generic marketing agency that sells vanity clicks or blasts scraped lists. We engineer structured, research-backed outbound acquisition engines tailored to technology companies and B2B providers.
-              </p>
-              <div className="mt-8 flex items-center gap-6 text-sm text-foreground/70">
-                <div>
-                  <p className="font-display text-2xl font-bold text-accent">Verified</p>
-                  <p className="text-xs">Contact data</p>
-                </div>
-                <div className="h-8 w-px bg-border-light dark:bg-border-dark" />
-                <div>
-                  <p className="font-display text-2xl font-bold text-accent">Dedicated</p>
-                  <p className="text-xs">Sending domains</p>
-                </div>
-                <div className="h-8 w-px bg-border-light dark:bg-border-dark" />
-                <div>
-                  <p className="font-display text-2xl font-bold text-accent">Zero</p>
-                  <p className="text-xs">Lock-in contracts</p>
-                </div>
+    <>
+      <PhotoHero
+        crumbs={[{ label: "About", href: "/about" }, { label: "Why RDX" }]}
+        eyebrow="Why RDX"
+        title="Outbound that respects your buyers — and your brand."
+        lead="Most companies that tried cold email were burned by volume: bought lists, spam folders, damaged domains. We built RDX to do the opposite."
+        image={photos.hero}
+        imageAlt="A team reviewing growth results together"
+      />
+
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="Two ways to do outbound" center lead="The difference shows up in your inbox placement, your reply rate and your reputation." />
+          <div className="mt-12 overflow-hidden rounded-3xl border border-border-light">
+            <div className="grid grid-cols-2 bg-paper text-[15px] font-bold">
+              <p className="px-6 py-4 text-foreground/60">Typical volume agency</p>
+              <p className="bg-accent px-6 py-4 text-white">RDX Revenue Agency</p>
+            </div>
+            {compare.map(([a, b]) => (
+              <div key={a} className="grid grid-cols-2 border-t border-border-light text-[16px]">
+                <p className="flex gap-3 px-6 py-4 text-foreground/60">
+                  <X className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" aria-hidden="true" /> {a}
+                </p>
+                <p className="flex gap-3 bg-blue-tint/50 px-6 py-4 font-medium text-foreground">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-verified" strokeWidth={3} aria-hidden="true" /> {b}
+                </p>
               </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="relative overflow-hidden rounded-2xl border border-border-light shadow-md dark:border-border-dark">
-              <Image
-                src={images.strategy}
-                alt="RDX Strategy and Outbound Execution"
-                width={1600}
-                height={1067}
-                className="h-full w-full object-cover"
-                priority
-              />
-            </div>
-          </Reveal>
-        </div>
-
-        {/* 4 Pillars Grid */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-2">
-          {whyChooseRdX.map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.05}>
-              <div className="flex h-full gap-4 rounded-xl border border-border-light bg-surface-light p-6 transition-all hover:border-accent/40 hover:shadow-md dark:border-border-dark dark:bg-surface-dark">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/10 font-display text-lg font-bold text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h2 className="font-display text-lg font-bold text-foreground">
-                    {item.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Side-by-Side Comparison Table */}
-        <Reveal delay={0.1}>
-          <div className="mt-16 overflow-hidden rounded-2xl border border-border-light bg-surface-light dark:border-border-dark dark:bg-surface-dark">
-            <div className="border-b border-border-light p-6 dark:border-border-dark">
-              <h3 className="font-display text-xl font-bold text-foreground">
-                RDX Revenue Agency vs Generic Outbound Agencies
-              </h3>
-              <p className="mt-1 text-sm text-foreground/70">
-                How our methodology protects your brand reputation while generating real pipeline.
-              </p>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="border-b border-border-light bg-background/50 dark:border-border-dark">
-                    <th className="p-4 font-semibold text-foreground">Outbound Metric / Approach</th>
-                    <th className="p-4 font-semibold text-accent">RDX Revenue Agency</th>
-                    <th className="p-4 font-semibold text-foreground/60">Typical Bulk Agency</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border-light dark:divide-border-dark">
-                  <tr>
-                    <td className="p-4 font-medium text-foreground">Data Verification</td>
-                    <td className="p-4 text-foreground/90 flex items-center gap-2">
-                      <Check className="h-4 w-4 text-success" /> Multi-step MX &amp; SMTP ping verification
-                    </td>
-                    <td className="p-4 text-foreground/60 flex items-center gap-2">
-                      <X className="h-4 w-4 text-warning" /> Scraped unchecked lists with high bounce
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-medium text-foreground">Email Deliverability</td>
-                    <td className="p-4 text-foreground/90 flex items-center gap-2">
-                      <Check className="h-4 w-4 text-success" /> Dedicated secondary domains + SPF/DKIM/DMARC
-                    </td>
-                    <td className="p-4 text-foreground/60 flex items-center gap-2">
-                      <X className="h-4 w-4 text-warning" /> Blasts from primary domains risking blacklists
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-medium text-foreground">Personalization Depth</td>
-                    <td className="p-4 text-foreground/90 flex items-center gap-2">
-                      <Check className="h-4 w-4 text-success" /> Company triggers, role challenges &amp; tech stack
-                    </td>
-                    <td className="p-4 text-foreground/60 flex items-center gap-2">
-                      <X className="h-4 w-4 text-warning" /> Generic &quot;Hey [First_Name]&quot; copy templates
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-medium text-foreground">Commitment Terms</td>
-                    <td className="p-4 text-foreground/90 flex items-center gap-2">
-                      <Check className="h-4 w-4 text-success" /> 30-day proof-of-concept pilot first
-                    </td>
-                    <td className="p-4 text-foreground/60 flex items-center gap-2">
-                      <X className="h-4 w-4 text-warning" /> Enforces 3–6 month upfront lock-in
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            ))}
           </div>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <div className="mt-12">
-            <CtaButtons align="left" />
-          </div>
-        </Reveal>
+        </div>
       </section>
-    </div>
+
+      <section className="bg-paper py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="Four reasons clients choose us" />
+          <ul className="mt-12 grid gap-6 md:grid-cols-2">
+            {reasons.map((r) => (
+              <li key={r.title} className="overflow-hidden rounded-3xl border border-border-light bg-white">
+                <div className="relative aspect-[16/8]">
+                  <Image src={r.image} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+                </div>
+                <div className="p-8">
+                  <h3 className="font-display text-2xl font-bold tracking-tight">{r.title}</h3>
+                  <p className="mt-3 text-[17px] leading-relaxed text-foreground/70">{r.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="relative isolate overflow-hidden bg-ink py-20 text-white sm:py-24">
+        <div aria-hidden="true" className="rdx-grid absolute inset-0 -z-10 opacity-25" />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="What your first 30 days look like" light lead="No black box. This is exactly what happens after you sign up for the pilot." />
+          <ol className="mt-12 grid gap-5 md:grid-cols-5">
+            {firstMonth.map((s, i) => (
+              <li key={s.title} className="rounded-2xl border border-white/12 bg-white/[0.05] p-6">
+                <span className={`flex h-10 w-10 items-center justify-center rounded-full font-bold ${i === firstMonth.length - 1 ? "bg-verified" : "bg-accent"}`}>{i + 1}</span>
+                <p className="mt-4 text-[14px] font-semibold text-[#8db4ff]">{s.when}</p>
+                <h3 className="mt-1 font-display text-lg font-bold">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/70">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <SectionHeading title="What we won’t promise" center />
+          <p className="mt-6 text-[18px] leading-relaxed text-foreground/70">
+            We will never guarantee a fixed number of meetings, sales or revenue — no honest agency can, because results depend on your offer, market and timing.
+            What we do promise: careful research, verified data, protected domains, real effort every week and a report that tells you the truth.
+          </p>
+        </div>
+      </section>
+
+      <CtaBand title="See the difference in 30 days." lead="A paid $500 pilot, no long-term contract. Plan it with us on a free call." image={photos.dealHandshake} />
+    </>
   );
 }

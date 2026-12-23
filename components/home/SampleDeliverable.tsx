@@ -2,255 +2,298 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  CheckCircle2,
-  Database,
-  Mail,
-  ShieldCheck,
-  Sparkles,
-  ArrowRight,
-  Lock,
-} from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
+import { BadgeCheck, Database, Mail, Reply, Star } from "lucide-react";
 
-const sampleLeads = [
+/**
+ * "See what you actually receive" — the two things a client gets each cycle,
+ * shown the way they open on screen: a prospect spreadsheet and the first
+ * email of a sequence in an inbox. Company names, people and addresses are
+ * placeholders so no real prospect data is shown.
+ */
+
+const rows = [
   {
-    company: "CloudScale Systems (Anonymized)",
-    industry: "B2B SaaS · 120 Employees",
+    company: "SaaS company A",
+    industry: "B2B SaaS",
+    size: "120",
+    location: "Austin, US",
     role: "VP of Revenue Operations",
-    email: "v.ops@[company].io",
-    status: "SMTP Verified ✓",
-    trigger: "Hiring 3 Account Executives",
+    email: "v••••@company-a.io",
+    signal: "Hiring 3 Account Executives",
   },
   {
-    company: "NorthBridge IT Group (Anonymized)",
-    industry: "IT Services · 85 Employees",
+    company: "IT services firm B",
+    industry: "IT services",
+    size: "85",
+    location: "Manchester, UK",
     role: "Managing Director",
-    email: "m.director@[company].com",
-    status: "SMTP Verified ✓",
-    trigger: "Expanded Cloud Security Practice",
+    email: "m••••@company-b.co.uk",
+    signal: "New cloud security practice",
   },
   {
-    company: "MetricFlow Labs (Anonymized)",
-    industry: "Data SaaS · 60 Employees",
+    company: "Data SaaS company C",
+    industry: "Data SaaS",
+    size: "60",
+    location: "Dubai, UAE",
     role: "Head of Growth",
-    email: "growth@[company].co",
-    status: "SMTP Verified ✓",
-    trigger: "Series A · HubSpot + Snowflake",
+    email: "g••••@company-c.com",
+    signal: "Series A, uses HubSpot",
+  },
+  {
+    company: "Dev agency D",
+    industry: "Software development",
+    size: "40",
+    location: "Denver, US",
+    role: "Founder & CEO",
+    email: "f••••@company-d.dev",
+    signal: "Launched a new AI service",
+  },
+  {
+    company: "Consultancy E",
+    industry: "IT consulting",
+    size: "150",
+    location: "London, UK",
+    role: "Head of Technology",
+    email: "h••••@company-e.com",
+    signal: "Opened a second office",
   },
 ];
 
+const columns = ["Company", "Industry", "Staff", "Location", "Decision-maker", "Verified email", "Buying signal"];
+
 export function SampleDeliverable() {
-  const [activeTab, setActiveTab] = React.useState<"database" | "email">("database");
+  const [tab, setTab] = React.useState<"sheet" | "email">("sheet");
+
+  const onTabKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const next = tab === "sheet" ? "email" : "sheet";
+    setTab(next);
+    document.getElementById(`tab-${next}`)?.focus();
+  };
+
+  const tabClass = (active: boolean) =>
+    `inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-[15px] font-semibold transition-colors ${
+      active ? "bg-ink text-white" : "text-foreground/70 hover:text-foreground"
+    }`;
 
   return (
-    <section className="relative overflow-hidden border-y border-border-light bg-surface-light py-20 dark:border-border-dark dark:bg-surface-dark/60">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent">
-                <Sparkles className="h-3.5 w-3.5" />
-                Live Deliverable Preview
-              </span>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                See What You Actually Receive
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-foreground/75">
-                Instead of generic stock promises, inspect an anonymized sample of
-                our verified B2B prospect data and research-backed cold email
-                copy.
-              </p>
-            </div>
-
-            {/* Interactive Tab Switcher */}
-            <div
-              role="tablist"
-              aria-label="Deliverable preview tabs"
-              className="inline-flex rounded-xl border border-border-light bg-background p-1 shadow-xs dark:border-border-dark"
+    <section aria-labelledby="deliverable-heading" className="bg-paper py-24 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <h2
+              id="deliverable-heading"
+              className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl"
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === "database"}
-                onClick={() => setActiveTab("database")}
-                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === "database"
-                    ? "bg-accent text-white shadow-sm"
-                    : "text-foreground/70 hover:text-foreground"
-                }`}
-              >
-                <Database className="h-3.5 w-3.5" />
-                <span>Sample Prospect Sheet</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === "email"}
-                onClick={() => setActiveTab("email")}
-                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === "email"
-                    ? "bg-accent text-white shadow-sm"
-                    : "text-foreground/70 hover:text-foreground"
-                }`}
-              >
-                <Mail className="h-3.5 w-3.5" />
-                <span>Cold Email Blueprint</span>
-              </button>
-            </div>
+              See what you actually receive.
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-foreground/70 sm:text-xl">
+              A verified prospect sheet and personalized emails, delivered
+              every cycle. This preview uses placeholder companies and masked
+              contact details.
+            </p>
           </div>
-        </Reveal>
 
-        <Reveal delay={0.08}>
-          <div className="mt-10 overflow-hidden rounded-3xl border border-border-light bg-background shadow-xl dark:border-border-dark">
-            {/* Mock Browser / App Top Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-light bg-surface-light px-5 py-3.5 dark:border-border-dark dark:bg-surface-dark">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                <span className="ml-2 font-mono text-xs text-foreground/60">
-                  {activeTab === "database"
-                    ? "rdx-icp-prospect-deliverable-sample.csv"
-                    : "rdx-sequence-step-01-preview.eml"}
-                </span>
-              </div>
-              <div className="flex items-center gap-3 text-[11px] font-semibold text-success">
-                <span className="inline-flex items-center gap-1">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  SPF / DKIM / DMARC Aligned
-                </span>
-              </div>
-            </div>
-
-            {activeTab === "database" ? (
-              <div className="overflow-x-auto p-4 sm:p-6">
-                <table className="w-full min-w-[640px] text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-border-light text-[11px] font-bold uppercase tracking-wider text-foreground/55 dark:border-border-dark">
-                      <th className="pb-3 pr-4">Target Account</th>
-                      <th className="pb-3 pr-4">Decision-Maker</th>
-                      <th className="pb-3 pr-4">Verified Inbox</th>
-                      <th className="pb-3">Buying Signal / Context</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border-light/70 dark:divide-border-dark/70">
-                    {sampleLeads.map((row) => (
-                      <tr key={row.company} className="hover:bg-surface-light/60 dark:hover:bg-surface-dark/40">
-                        <td className="py-4 pr-4">
-                          <p className="font-semibold text-foreground">{row.company}</p>
-                          <p className="text-[11px] text-foreground/55">{row.industry}</p>
-                        </td>
-                        <td className="py-4 pr-4 font-medium text-foreground/85">
-                          {row.role}
-                        </td>
-                        <td className="py-4 pr-4">
-                          <div className="flex flex-col gap-1">
-                            <span className="font-mono text-[11px] text-foreground/80">
-                              {row.email}
-                            </span>
-                            <span className="inline-flex w-fit items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-bold text-success">
-                              <CheckCircle2 className="h-3 w-3" />
-                              {row.status}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="py-4">
-                          <span className="rounded-lg border border-accent/20 bg-accent/5 px-2.5 py-1 text-[11px] font-medium text-accent">
-                            {row.trigger}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-light pt-4 text-xs text-foreground/60 dark:border-border-dark">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Lock className="h-3.5 w-3.5 text-accent" />
-                    Illustrative anonymized format. Client deliverables contain 300–1,000+ researched records per cycle.
-                  </span>
-                  <Link
-                    href="/pricing"
-                    className="inline-flex items-center gap-1 font-bold text-accent hover:underline"
-                  >
-                    Compare Package Volumes
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <div className="p-6 sm:p-8">
-                <div className="grid gap-6 lg:grid-cols-12">
-                  <div className="rounded-2xl border border-border-light bg-surface-light p-5 font-sans text-sm leading-relaxed text-foreground/85 dark:border-border-dark dark:bg-surface-dark lg:col-span-8">
-                    <div className="border-b border-border-light pb-3 text-xs text-foreground/60 dark:border-border-dark">
-                      <p>
-                        <strong className="text-foreground">Subject:</strong> quick question on CloudScale&apos;s AE hiring
-                      </p>
-                      <p className="mt-1">
-                        <strong className="text-foreground">From:</strong> [Client Name] &lt;[authorized-secondary-domain]&gt;
-                      </p>
-                    </div>
-                    <div className="mt-4 space-y-3 text-xs sm:text-sm">
-                      <p>Hi [First Name],</p>
-                      <p>
-                        Noticed CloudScale is adding 3 new Account Executives this
-                        quarter — usually that puts extra pressure on your SDR
-                        team to keep everyone&apos;s calendar full with qualified
-                        mid-market demos.
-                      </p>
-                      <p>
-                        We help B2B SaaS teams build clean, SMTP-verified
-                        decision-maker lists and run low-volume, personalized
-                        outbound from isolated domains so your reps spend time
-                        closing instead of researching.
-                      </p>
-                      <p>
-                        Open to seeing how a 30-day pilot maps out your target
-                        accounts?
-                      </p>
-                      <p className="text-foreground/60">
-                        Best,
-                        <br />
-                        [Your Name]
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col justify-between gap-4 rounded-2xl border border-accent/25 bg-accent/5 p-5 lg:col-span-4">
-                    <div>
-                      <h3 className="font-display text-sm font-bold text-foreground">
-                        Why This Structure Works
-                      </h3>
-                      <ul className="mt-3 space-y-2.5 text-xs text-foreground/80">
-                        <li className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
-                          <span><strong>Trigger-first opener:</strong> Proves real research in the first sentence.</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
-                          <span><strong>Plain-text format:</strong> Zero tracking pixels or heavy HTML that trigger spam filters.</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
-                          <span><strong>Low-friction CTA:</strong> Asks for interest rather than demanding a 30-minute slot cold.</span>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <Link
-                      href="/contact?plan=pilot"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-accent-hover"
-                    >
-                      Start Your 30-Day Pilot
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            )}
+          <div role="tablist" aria-label="Deliverable preview" className="inline-flex self-start rounded-xl border border-border-light bg-white p-1.5 lg:self-auto">
+            <button
+              type="button"
+              role="tab"
+              id="tab-sheet"
+              aria-controls="panel-deliverable"
+              aria-selected={tab === "sheet"}
+              tabIndex={tab === "sheet" ? 0 : -1}
+              onKeyDown={onTabKey}
+              onClick={() => setTab("sheet")}
+              className={tabClass(tab === "sheet")}
+            >
+              <Database className="h-4 w-4" aria-hidden="true" />
+              Prospect sheet
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-email"
+              aria-controls="panel-deliverable"
+              aria-selected={tab === "email"}
+              tabIndex={tab === "email" ? 0 : -1}
+              onKeyDown={onTabKey}
+              onClick={() => setTab("email")}
+              className={tabClass(tab === "email")}
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              First email
+            </button>
           </div>
-        </Reveal>
+        </div>
+
+        <div
+          id="panel-deliverable"
+          role="tabpanel"
+          aria-labelledby={`tab-${tab}`}
+          className="mt-12 overflow-hidden rounded-2xl border border-border-light bg-white shadow-[0_40px_80px_-40px_rgb(8_11_17/0.35)]"
+        >
+          {tab === "sheet" ? <Sheet /> : <EmailPreview />}
+        </div>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          {[
+            ["Hand-verified", "Every title and email checked before delivery — no scraped lists."],
+            ["Buying signals", "Each prospect comes with a reason to write to them now."],
+            ["Ready for your CRM", "Delivered as a clean sheet you can import in minutes."],
+          ].map(([t, d]) => (
+            <div key={t} className="rounded-xl border border-border-light bg-white p-6">
+              <p className="flex items-center gap-2 text-[17px] font-semibold text-foreground">
+                <BadgeCheck className="h-5 w-5 text-accent" aria-hidden="true" />
+                {t}
+              </p>
+              <p className="mt-2 text-[16px] leading-relaxed text-foreground/65">{d}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Link
+            href="/contact"
+            className="inline-flex h-12 items-center rounded-md bg-accent px-6 text-[15px] font-semibold text-white transition-colors hover:bg-accent-hover"
+          >
+            Get a sample for your market
+          </Link>
+          <Link href="/pricing" className="text-[15px] font-semibold text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-accent">
+            Compare package volumes
+          </Link>
+        </div>
       </div>
     </section>
+  );
+}
+
+function Sheet() {
+  return (
+    <div>
+      {/* App bar */}
+      <div className="flex items-center gap-3 border-b border-border-light px-5 py-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-verified text-white">
+          <Database className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-[15px] font-semibold text-foreground">Prospect list — US, UK &amp; UAE — Week 1</p>
+          <p className="text-[12px] text-foreground/55">File · Edit · View · Data</p>
+        </div>
+        <span className="ml-auto hidden rounded-full bg-verified/10 px-3 py-1 text-[13px] font-semibold text-verified sm:inline">
+          5 of 5 verified
+        </span>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[980px] border-collapse text-left text-[15px]">
+          <thead>
+            <tr className="bg-surface-light text-[12px] text-foreground/45">
+              <th className="w-10 border-b border-r border-border-light px-2 py-1 text-center font-normal" />
+              {columns.map((_, i) => (
+                <th key={i} className="border-b border-r border-border-light px-3 py-1 text-center font-normal">
+                  {String.fromCharCode(65 + i)}
+                </th>
+              ))}
+            </tr>
+            <tr className="bg-white">
+              <td className="border-b border-r border-border-light bg-surface-light px-2 py-2.5 text-center text-[12px] text-foreground/45">1</td>
+              {columns.map((c) => (
+                <th key={c} className="border-b border-r border-border-light px-3 py-2.5 text-[14px] font-semibold text-foreground">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={r.company} className="hover:bg-blue-tint/40">
+                <td className="border-b border-r border-border-light bg-surface-light px-2 py-3 text-center text-[12px] text-foreground/45">{i + 2}</td>
+                <td className="border-b border-r border-border-light px-3 py-3 font-medium text-foreground">{r.company}</td>
+                <td className="border-b border-r border-border-light px-3 py-3 text-foreground/75">{r.industry}</td>
+                <td className="border-b border-r border-border-light px-3 py-3 text-foreground/75">{r.size}</td>
+                <td className="border-b border-r border-border-light px-3 py-3 text-foreground/75">{r.location}</td>
+                <td className="border-b border-r border-border-light px-3 py-3 text-foreground">{r.role}</td>
+                <td className="border-b border-r border-border-light px-3 py-3">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-foreground/75">
+                    <BadgeCheck className="h-4 w-4 shrink-0 text-verified" aria-label="Verified" />
+                    {r.email}
+                  </span>
+                </td>
+                <td className="border-b border-border-light px-3 py-3">
+                  <span className="rounded-md bg-blue-tint px-2 py-1 text-[13px] font-medium text-accent-hover">{r.signal}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function EmailPreview() {
+  return (
+    <div className="grid lg:grid-cols-12">
+      {/* Inbox list */}
+      <div className="hidden border-r border-border-light bg-surface-light/60 lg:col-span-4 lg:block">
+        <p className="border-b border-border-light px-5 py-4 text-[15px] font-semibold text-foreground">Sequence — step 1 of 3</p>
+        {rows.slice(0, 4).map((r, i) => (
+          <div
+            key={r.company}
+            className={`border-b border-border-light px-5 py-4 ${i === 0 ? "border-l-4 border-l-accent bg-white" : ""}`}
+          >
+            <p className="text-[15px] font-semibold text-foreground">{r.role}</p>
+            <p className="mt-0.5 truncate text-[14px] text-foreground/60">{r.company} · {r.signal}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Open message */}
+      <div className="p-6 sm:p-9 lg:col-span-8">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="font-display text-2xl font-bold tracking-tight text-foreground">
+              Quick question on [Company]&apos;s AE hiring
+            </p>
+            <p className="mt-2 text-[15px] text-foreground/60">
+              From <span className="font-medium text-foreground/80">[Your name]</span> · to [First name] · sent from a dedicated, authenticated domain
+            </p>
+          </div>
+          <Star className="mt-1 h-5 w-5 shrink-0 text-foreground/25" aria-hidden="true" />
+        </div>
+
+        <div className="mt-7 space-y-4 text-[17px] leading-relaxed text-foreground/85">
+          <p>Hi [First name],</p>
+          <p>
+            Noticed [Company] is adding three Account Executives this quarter —
+            that usually puts pressure on your SDR team to keep every calendar
+            full of qualified demos.
+          </p>
+          <p>
+            We build verified decision-maker lists and run small, personalized
+            outbound campaigns from separate domains, so your reps spend their
+            time closing instead of researching.
+          </p>
+          <p>Open to seeing how a 30-day pilot would map out your target accounts?</p>
+          <p className="text-foreground/65">
+            Best,
+            <br />
+            [Your name]
+          </p>
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-2 border-t border-border-light pt-6">
+          {["Opens with their signal", "Under 90 words", "One clear question", "Plain text, no tracking pixels"].map((t) => (
+            <span key={t} className="rounded-full bg-paper px-3.5 py-1.5 text-[14px] text-foreground/75">
+              {t}
+            </span>
+          ))}
+          <span className="ml-auto inline-flex items-center gap-1.5 text-[14px] font-medium text-accent">
+            <Reply className="h-4 w-4" aria-hidden="true" /> Replies go straight to you
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }

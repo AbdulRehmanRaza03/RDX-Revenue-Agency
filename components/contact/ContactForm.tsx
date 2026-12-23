@@ -4,10 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Lock, ArrowRight } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
 import { planContextMap, type PlanId } from "@/lib/pricing";
 import {
   submitLead,
@@ -46,6 +42,31 @@ export function ContactForm() {
   const formRef = React.useRef<HTMLFormElement>(null);
   const [mountedAt] = React.useState<number>(() => Date.now());
   const [lastSubmittedAt, setLastSubmittedAt] = React.useState<number>(0);
+  const [step, setStep] = React.useState(1);
+  const [stepError, setStepError] = React.useState("");
+
+  /** Check the fields of the current step before moving on. */
+  function validateStep(n: number): boolean {
+    const form = formRef.current;
+    if (!form) return true;
+    const data = new FormData(form);
+    if (n === 2) {
+      const name = String(data.get("full_name") ?? "").trim();
+      const email = String(data.get("work_email") ?? "").trim();
+      if (!name) return fail("Please enter your name.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid work email.");
+    }
+    if (n === 3 && data.get("consent_given") !== "on") return fail("Please accept the Terms and Privacy Policy.");
+    setStepError("");
+    return true;
+  }
+  function fail(msg: string) {
+    setStepError(msg);
+    return false;
+  }
+  function next() {
+    if (validateStep(step)) setStep((s) => Math.min(3, s + 1));
+  }
 
   // Retry a previously failed submission once on load.
   React.useEffect(() => {
@@ -84,6 +105,11 @@ export function ContactForm() {
       subject: `New Lead: Contact Form — RDX (${fullName})`,
       message,
       consent_given: data.get("consent_given") === "on",
+      extra_fields: {
+        company_website: String(data.get("company_website") ?? "").trim(),
+        target_markets: data.getAll("target_markets").map(String).join(", "),
+        team_size: String(data.get("team_size") ?? ""),
+      },
       website: String(data.get("website") ?? ""), // honeypot
       source_page: typeof window !== "undefined" ? window.location.href : "",
     };
@@ -108,6 +134,12 @@ export function ContactForm() {
       statusRef.current?.focus();
       return;
     }
+
+    if (!validateStep(2)) {
+      setStep(2);
+      return;
+    }
+    if (!validateStep(3)) return;
 
     const payload = buildPayload(form);
     setLastSubmittedAt(now);
@@ -138,37 +170,65 @@ export function ContactForm() {
         ref={statusRef}
         tabIndex={-1}
         role="status"
-        className="rounded-2xl border border-success/40 bg-success/10 p-8 text-center outline-none"
+        className="rounded-3xl border border-border-light bg-white p-10 text-center shadow-[0_40px_80px_-40px_rgb(8_11_17/0.35)] outline-none sm:p-14"
       >
-        <CheckCircle2 className="mx-auto h-14 w-14 text-success" aria-hidden="true" />
-        <h2 className="mt-4 font-display text-xl font-semibold text-foreground">
-          Message received — thank you!
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-verified">
+          <CheckCircle2 className="h-9 w-9 text-white" aria-hidden="true" />
+        </span>
+        <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight text-foreground">
+          Thanks — your request is in.
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-          Your inquiry has been received
-          {isPlanId(selectedPlan) ? ` regarding the ${planContextMap[selectedPlan].label}` : ""}.
-          We&apos;ll review it and get back to you by email — usually within 24 hours.
+        <p className="mx-auto mt-3 max-w-md text-[17px] leading-relaxed text-foreground/70">
+          We received your details
+          {isPlanId(selectedPlan) ? ` about the ${planContextMap[selectedPlan].label}` : ""}. We&apos;ll
+          research your market and reply by email within 24 hours to set a time.
         </p>
       </div>
     );
   }
+
+  const services: { value: string; title: string; note: string }[] = [
+    { value: "", title: "Not sure yet", note: "Help me choose" },
+    { value: "pilot", title: "30-day pilot", note: "$500 one time" },
+    { value: "growth", title: "Growth", note: "$900 / month" },
+    { value: "scale", title: "Scale", note: "$1,500 / month" },
+    { value: "agency", title: "White-label", note: "For agencies" },
+    { value: "commission", title: "Commission", note: "Partnership" },
+  ];
+  const markets = ["USA", "UK", "UAE", "Asia", "Europe", "Other"];
+  const fieldClass =
+    "h-12 w-full rounded-xl border border-border-light bg-white px-4 text-[16px] text-foreground placeholder:text-foreground/40 transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15";
+  const labelClass = "text-[15px] font-semibold text-foreground";
 
   return (
     <form
       ref={formRef}
       onSubmit={handleSubmit}
       noValidate
-      className="relative overflow-hidden rounded-2xl border border-accent/15 bg-surface-light p-6 shadow-xl shadow-accent/5 dark:bg-surface-dark sm:p-8"
+      className="rounded-3xl border border-border-light bg-white p-6 shadow-[0_40px_80px_-40px_rgb(8_11_17/0.35)] sm:p-10"
     >
-      {/* Subtle top glow */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r from-accent/0 via-accent to-accent/0" />
-
-      <h2 className="font-display text-xl font-semibold text-foreground">
-        Get My Free Strategy Call
+      <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+        Book your strategy call
       </h2>
-      <p className="mt-1 text-sm text-foreground/60">
-        Tell us a little about your outbound goals and we&apos;ll be in touch.
-      </p>
+      <p className="mt-2 text-[16px] text-foreground/60">Three quick steps — about a minute.</p>
+
+      <ol className="mt-6 grid grid-cols-3 gap-2" aria-label="Form progress">
+        {["Your goal", "Your details", "Final details"].map((t, i) => (
+          <li key={t}>
+            <button
+              type="button"
+              onClick={() => (i + 1 < step ? setStep(i + 1) : undefined)}
+              className="w-full text-left"
+              aria-current={step === i + 1 ? "step" : undefined}
+            >
+              <span className={`block h-1.5 rounded-full transition-colors ${step > i ? "bg-accent" : "bg-border-light"}`} />
+              <span className={`mt-2 block text-[13px] font-semibold ${step === i + 1 ? "text-accent" : "text-foreground/50"}`}>
+                {i + 1}. {t}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
 
       {/* Honeypot field — hidden from users; bots may fill it. */}
       <div className="hidden" aria-hidden="true">
@@ -176,74 +236,117 @@ export function ContactForm() {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-6 flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="contact-plan">
-            What do you need help with?{" "}
-            <span className="text-foreground/50">(optional)</span>
-          </Label>
-          <select
-            id="contact-plan"
-            name="selected_plan"
-            value={selectedPlan}
-            onChange={(e) => handlePlanChange(e.target.value)}
-            className="h-11 w-full rounded-lg border border-border-light bg-background px-3 text-sm text-foreground transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-border-dark dark:bg-surface-dark"
-          >
-            <option value="">General Inquiry / Not sure yet</option>
-            <option value="pilot">30-Day Pilot — $500 (one-time)</option>
-            <option value="growth">Growth Package — $900/month</option>
-            <option value="scale">Scale Package — $1,500/month</option>
-            <option value="commission">Commission-Based Partnership</option>
-            <option value="agency">Agency Partnership / White-Label</option>
+      <div className={step === 1 ? "block" : "hidden"}>
+      <fieldset className="mt-8">
+        <legend className={labelClass}>What are you interested in?</legend>
+        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {services.map((o) => {
+            const checked = selectedPlan === o.value;
+            return (
+              <label
+                key={o.value || "unsure"}
+                className={`cursor-pointer rounded-xl border px-4 py-3 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/20 ${
+                  checked ? "border-accent bg-blue-tint" : "border-border-light hover:border-foreground/30"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="selected_plan"
+                  value={o.value}
+                  checked={checked}
+                  onChange={() => handlePlanChange(o.value)}
+                  className="sr-only"
+                />
+                <span className="block text-[15px] font-semibold text-foreground">{o.title}</span>
+                <span className="block text-[13px] text-foreground/55">{o.note}</span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <fieldset className="mt-7">
+        <legend className={labelClass}>Which markets do you sell into?</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {markets.map((m) => (
+            <label
+              key={m}
+              className="cursor-pointer rounded-full border border-border-light px-4 py-2 text-[15px] text-foreground/80 transition-colors has-[:checked]:border-accent has-[:checked]:bg-blue-tint has-[:checked]:text-foreground has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/20"
+            >
+              <input type="checkbox" name="target_markets" value={m} className="sr-only" />
+              {m}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+        <button type="button" onClick={next} className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[17px] font-semibold text-white hover:bg-accent">
+          Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className={step === 2 ? "block" : "hidden"}>
+      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="contact-name" className={labelClass}>Full name *</label>
+          <input id="contact-name" name="full_name" placeholder="Jane Smith" required autoComplete="name" className={fieldClass} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="contact-email" className={labelClass}>Work email *</label>
+          <input id="contact-email" name="work_email" type="email" placeholder="jane@company.com" required autoComplete="email" className={fieldClass} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="contact-company" className={labelClass}>Company</label>
+          <input id="contact-company" name="company_name" placeholder="Company name" autoComplete="organization" className={fieldClass} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="contact-site" className={labelClass}>Company website</label>
+          <input id="contact-site" name="company_website" placeholder="company.com" autoComplete="url" className={fieldClass} />
+        </div>
+      </div>
+        <button type="button" onClick={next} className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[17px] font-semibold text-white hover:bg-accent">
+          Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className={step === 3 ? "block" : "hidden"}>
+      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="contact-role" className={labelClass}>Your role</label>
+          <input id="contact-role" name="role" placeholder="Founder, Head of Sales…" autoComplete="organization-title" className={fieldClass} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="contact-team" className={labelClass}>Company size</label>
+          <select id="contact-team" name="team_size" defaultValue="" className={fieldClass}>
+            <option value="">Select</option>
+            <option>1–10 employees</option>
+            <option>11–50 employees</option>
+            <option>51–200 employees</option>
+            <option>201–1,000 employees</option>
+            <option>1,000+ employees</option>
           </select>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="contact-name">Full name</Label>
-          <Input id="contact-name" name="full_name" placeholder="Your name" required autoComplete="name" />
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="contact-email">Work email</Label>
-          <Input id="contact-email" name="work_email" type="email" placeholder="you@company.com" required autoComplete="email" />
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="contact-company">
-              Company <span className="text-foreground/50">(optional)</span>
-            </Label>
-            <Input id="contact-company" name="company_name" placeholder="Company name" autoComplete="organization" />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="contact-role">
-              Role <span className="text-foreground/50">(optional)</span>
-            </Label>
-            <Input id="contact-role" name="role" placeholder="e.g. Founder, Head of Sales" />
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="contact-message">
-            Message <span className="text-foreground/50">(optional)</span>
-          </Label>
-          <Textarea
-            id="contact-message"
-            name="project_notes"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Tell us about your outbound goals"
-            rows={4}
-          />
         </div>
       </div>
 
-      <label className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-foreground/70">
+
+      <div className="mt-7 flex flex-col gap-2">
+        <label htmlFor="contact-message" className={labelClass}>What would you like to achieve?</label>
+        <textarea
+          id="contact-message"
+          name="project_notes"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="For example: 10 qualified meetings a month with IT directors in the UK."
+          rows={4}
+          className="w-full rounded-xl border border-border-light bg-white px-4 py-3 text-[16px] text-foreground placeholder:text-foreground/40 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
+        />
+      </div>
+
+      <label className="mt-6 flex items-start gap-3 text-[14px] leading-relaxed text-foreground/70">
         <input
           type="checkbox"
           name="consent_given"
           required
-          className="mt-0.5 h-4 w-4 rounded border-border-light text-accent dark:border-border-dark"
+          className="mt-0.5 h-5 w-5 shrink-0 rounded border-border-light accent-[var(--color-blue)]"
         />
         <span>
           I agree to the{" "}
@@ -254,7 +357,7 @@ export function ContactForm() {
           <Link href="/privacy-policy" className="underline hover:text-foreground">
             Privacy Policy
           </Link>
-          .
+          . *
         </span>
       </label>
 
@@ -263,32 +366,37 @@ export function ContactForm() {
           ref={statusRef}
           tabIndex={-1}
           role="alert"
-          className="mt-3 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm text-warning outline-none"
+          className="mt-4 rounded-xl border border-warning/40 bg-warning/10 p-4 text-[15px] text-warning outline-none"
         >
           <p>{errorMessage}</p>
           {mailtoHref && (
             <a href={mailtoHref} className="mt-1 inline-block font-semibold underline">
-              Email us directly instead →
+              Email us directly instead
             </a>
           )}
         </div>
       )}
 
-      <Button
+      <button
         type="submit"
-        className="mt-5 min-h-11 w-full text-base"
-        loading={status === "submitting"}
         disabled={status === "submitting"}
+        className="mt-7 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-accent text-[17px] font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-70"
       >
         {status === "submitting" ? "Sending…" : (
           <>
-            Get My Free Strategy Call <ArrowRight className="h-4 w-4" />
+            Book my strategy call <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </>
         )}
-      </Button>
+      </button>
 
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-foreground/50">
-        <Lock className="h-3 w-3" />
+      </div>
+
+      {stepError && (
+        <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-700">{stepError}</p>
+      )}
+
+      <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[14px] text-foreground/55">
+        <Lock className="h-3.5 w-3.5" aria-hidden="true" />
         No spam. We reply within 24 hours.
       </p>
     </form>

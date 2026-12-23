@@ -1,328 +1,148 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ShieldCheck,
-  CheckCircle2,
-  Users,
-  Target,
-  BarChart3,
-  Sparkles,
-  ArrowRight,
-  FileCheck2,
-  Cpu,
-  MailCheck,
-} from "lucide-react";
-import { siteConfig } from "@/lib/siteConfig";
-import { images } from "@/lib/images";
+import { ArrowRight, BarChart3, FileCheck2, MailCheck, Target } from "lucide-react";
+import { CtaBand, ImageSplit, PhotoHero, SectionHeading } from "@/components/sections/blocks";
 import { founder } from "@/lib/founder";
+import { marketsCovered, stats, teamMembers } from "@/lib/social-proof";
+import { pexels, photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "About RDX Revenue Agency — B2B Lead Gen Agency",
+  title: "About RDX Revenue Agency",
   description:
-    "A research-first B2B lead generation agency for SaaS and IT. Meet our team, methodology, and the outbound infrastructure behind every campaign.",
+    "RDX Revenue Agency is a research-first B2B lead generation agency helping SaaS, IT and technology companies book meetings with decision-makers in the USA, UK, UAE and Asia.",
   alternates: { canonical: "/about" },
 };
 
+const values = [
+  { icon: Target, title: "Research before outreach", body: "No bought lists, no blasting. Every account is checked for fit before anyone writes to it." },
+  { icon: MailCheck, title: "Protect the client’s name", body: "Separate sending domains, proper authentication and safe volumes — your main domain is never at risk." },
+  { icon: FileCheck2, title: "Verified, not guessed", body: "Every email is verified and every decision-maker confirmed in role before a message goes out." },
+  { icon: BarChart3, title: "Honest numbers", body: "Weekly reports show real replies and meetings — and say plainly when something isn’t working." },
+];
+
+const chapters = [
+  {
+    label: "The problem we kept seeing",
+    title: "Good companies with empty calendars.",
+    body: "Software houses, SaaS teams and IT firms with strong products — and a pipeline that depended on referrals and luck. When they tried outbound, they bought lists, sent generic emails, damaged their domains and concluded that “cold email doesn’t work”.",
+    image: pexels(7792771),
+  },
+  {
+    label: "What we decided to do differently",
+    title: "Treat outbound as research, not volume.",
+    body: "RDX was built around one idea: if you know exactly who to talk to and why, you need far fewer emails to start real conversations. So every campaign begins with ICP research, verified data and a reason to write — and only then outreach.",
+    image: pexels(5439481),
+  },
+  {
+    label: "How it works today",
+    title: "A small, specialist team running a checked process.",
+    body: "Strategy, research, deliverability, campaigns, meeting handling and reporting each have an owner. Work moves from one specialist to the next with a quality check in between, and every client sees the same clear weekly report.",
+    image: pexels(6804084),
+  },
+];
+
 export default function AboutPage() {
-  const pillars = [
-    {
-      icon: Target,
-      title: "Focused ICP Research",
-      description:
-        "We never buy or blast generic mass lists. Every target account is checked for company size, market fit, and actual buying relevance.",
-    },
-    {
-      icon: MailCheck,
-      title: "Separate Sending Domains",
-      description:
-        "We set up separate secondary domains with proper SPF, DKIM, and DMARC records so your main company domain stays protected.",
-    },
-    {
-      icon: FileCheck2,
-      title: "Verified Contact Lists",
-      description:
-        "Every email address is checked and deduplicated before outreach so your campaigns reach real decision-makers instead of bouncing.",
-    },
-    {
-      icon: BarChart3,
-      title: "Clear Weekly Reporting",
-      description:
-        "No inflated vanity metrics. You see real reply numbers, booked meetings, and clear next steps every single week.",
-    },
-  ];
-
-  const milestones = [
-    {
-      year: "Phase 1: Research & Setup",
-      title: "ICP & Market Mapping",
-      description:
-        "We review your offer with you, define your ideal customer profile, and map the target companies most likely to benefit.",
-    },
-    {
-      year: "Phase 2: Domain Setup",
-      title: "Inbox & DNS Configuration",
-      description:
-        "Authorized sending inboxes are configured with SPF, DKIM, and DMARC authentication and warmed up gradually before launch.",
-    },
-    {
-      year: "Phase 3: Prospecting",
-      title: "Decision-Maker Verification",
-      description:
-        "We identify the right founders, VPs, or directors inside each account and verify direct work emails before any message goes out.",
-    },
-    {
-      year: "Phase 4: Outreach & Reporting",
-      title: "Personalized Campaigns & Handoff",
-      description:
-        "Human-written email and LinkedIn sequences run on a controlled schedule, passing interested replies directly to your calendar.",
-    },
-  ];
-
+  const results = stats.filter((s) => s.approved);
   return (
-    <div className="bg-background py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Hero Section */}
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3 py-1 text-xs font-semibold text-accent">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>How RDX Operates</span>
-          </div>
+    <>
+      <PhotoHero
+        crumbs={[{ label: "About" }]}
+        eyebrow="About RDX"
+        title="We help B2B companies talk to the buyers who matter."
+        lead="RDX Revenue Agency is a research-first lead generation agency for SaaS, IT and technology companies. We find the right decision-makers, verify their details and start conversations that turn into meetings."
+        image={photos.teamDesk}
+        imageAlt="The RDX team collaborating around a desk"
+        chips={marketsCovered.map((m) => m.name)}
+      />
 
-          <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-            We replace outbound guesswork with a clear, repeatable process
-          </h1>
-
-          <p className="mt-5 text-base leading-relaxed text-foreground/75 sm:text-lg">
-            {siteConfig.brandName} is a B2B lead generation agency for SaaS and IT companies. We research your market, find the right decision-makers, verify their contact details, and run personalized cold email and LinkedIn outreach that books meetings.
-          </p>
-        </div>
-
-        {/* Visual Gallery Grid */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="relative h-64 overflow-hidden rounded-2xl border border-border-light shadow-sm dark:border-border-dark sm:h-72">
-            <Image
-              src={images.meeting}
-              alt="Strategy session and prospect mapping"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-primary-dark/80 via-transparent to-transparent" />
-            <p className="absolute bottom-4 left-4 text-xs font-semibold text-white">
-              Strategic ICP Mapping
-            </p>
-          </div>
-
-          <div className="relative h-64 overflow-hidden rounded-2xl border border-border-light shadow-sm dark:border-border-dark sm:h-72">
-            <Image
-              src={images.analytics}
-              alt="Real-time deliverability monitoring"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-primary-dark/80 via-transparent to-transparent" />
-            <p className="absolute bottom-4 left-4 text-xs font-semibold text-white">
-              Data &amp; Deliverability Telemetry
-            </p>
-          </div>
-
-          <div className="relative h-64 overflow-hidden rounded-2xl border border-border-light shadow-sm dark:border-border-dark sm:h-72 sm:col-span-2 lg:col-span-1">
-            <Image
-              src={images.strategy}
-              alt="Executive consultative execution"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-primary-dark/80 via-transparent to-transparent" />
-            <p className="absolute bottom-4 left-4 text-xs font-semibold text-white">
-              Executive-Level Personalization
-            </p>
-          </div>
-        </div>
-
-        {/* Core Methodology Pillars */}
-        <div className="mt-20">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-              Our Core Operational Pillars
-            </h2>
-            <p className="mt-2 text-sm text-foreground/65">
-              The fundamental engineering principles that separate our outbound systems from generic spam agencies.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={pillar.title}
-                  className="rounded-2xl border border-border-light bg-surface-light p-6 transition-all hover:border-accent/40 hover:shadow-md dark:border-border-dark dark:bg-surface-dark"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-4 font-display text-base font-bold text-foreground">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-foreground/70">
-                    {pillar.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Agency Timeline & Workflow */}
-        <div className="mt-20 rounded-3xl border border-border-light bg-surface-light p-8 dark:border-border-dark dark:bg-surface-dark sm:p-12">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent">
-              How we deliver
-            </span>
-            <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
-              Our four-step process
-            </h2>
-            <p className="mt-2 text-sm text-foreground/65">
-              A simple, repeatable process we follow for every engagement.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {milestones.map((milestone) => (
-              <div
-                key={milestone.year}
-                className="relative flex flex-col justify-between rounded-xl border border-border-light bg-background/80 p-5 dark:border-border-dark"
-              >
-                <div>
-                  <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-                    {milestone.year}
-                  </span>
-                  <h3 className="mt-3 font-display text-base font-bold text-foreground">
-                    {milestone.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-foreground/70">
-                    {milestone.description}
-                  </p>
-                </div>
-                <div className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-emerald-500">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>Part of the process</span>
-                </div>
+      {results.length > 0 && (
+        <section className="border-b border-border-light bg-paper">
+          <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
+            {results.map((s) => (
+              <div key={s.label} className="border-l-2 border-accent pl-5">
+                <dd className="font-display text-4xl font-extrabold tracking-tight">{s.value}{s.suffix ?? ""}</dd>
+                <dt className="mt-1 text-[15px] text-foreground/60">{s.label}</dt>
               </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="Our story, in three chapters" center />
+          <div className="mt-16 space-y-20">
+            {chapters.map((c, i) => (
+              <article key={c.title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                <div className={`relative aspect-[16/11] overflow-hidden rounded-[1.75rem] shadow-[0_40px_80px_-45px_rgb(8_11_17/0.5)] ${i % 2 ? "lg:order-2" : ""}`}>
+                  <Image src={c.image} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" quality={85} className="object-cover" />
+                </div>
+                <div>
+                  <p className="flex items-center gap-3 text-[15px] font-semibold text-accent">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-[14px] text-white">{i + 1}</span>
+                    {c.label}
+                  </p>
+                  <h3 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{c.title}</h3>
+                  <p className="mt-5 text-[18px] leading-relaxed text-foreground/70">{c.body}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* Compliance, Brand Safety & What We Never Do */}
-        <div className="mt-20 grid gap-8 lg:grid-cols-2">
-          <div className="rounded-2xl border border-border-light bg-surface-light p-8 dark:border-border-dark dark:bg-surface-dark">
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-6 w-6 text-accent" />
-              <h2 className="font-display text-xl font-bold text-foreground">
-                Brand Safety &amp; Legal Compliance
-              </h2>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/75">
-              We take reputation protection seriously. Every campaign we launch adheres to strict regulatory and technical standards:
-            </p>
-            <ul className="mt-4 space-y-2.5 text-xs text-foreground/75">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>Compliance-aware outreach:</strong> Business context, verified corporate emails, a physical address, and a clear opt-out.</span>
+      <section className="relative isolate overflow-hidden bg-ink py-20 text-white sm:py-24">
+        <div aria-hidden="true" className="rdx-grid absolute inset-0 -z-10 opacity-25" />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="What we stand for" lead="Four rules every campaign follows — no exceptions." light />
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="rounded-2xl border border-white/12 bg-white/[0.05] p-7">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent"><Icon className="h-6 w-6" aria-hidden="true" /></span>
+                <h3 className="mt-5 font-display text-xl font-bold">{title}</h3>
+                <p className="mt-2.5 text-[16px] leading-relaxed text-white/70">{body}</p>
               </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>Separate sending domains:</strong> We don&apos;t send cold email from your main company domain.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>Disciplined Sending Volume:</strong> Sending volume is kept controlled per inbox to protect deliverability and placement.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="rounded-2xl border border-border-light bg-surface-light p-8 dark:border-border-dark dark:bg-surface-dark">
-            <div className="flex items-center gap-2.5">
-              <Cpu className="h-6 w-6 text-foreground/70" />
-              <h2 className="font-display text-xl font-bold text-foreground">
-                What We Do Not Do
-              </h2>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/75">
-              Trust is built on boundaries. We explicitly do not offer or claim:
-            </p>
-            <ul className="mt-4 space-y-2.5 text-xs text-foreground/75">
-              <li className="flex items-start gap-2">
-                <span className="font-bold text-red-500 shrink-0">✕</span>
-                <span>We do not send spray-and-pray blasts to 50,000 unverified email addresses.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="font-bold text-red-500 shrink-0">✕</span>
-                <span>We do not use uncalibrated AI to generate robotic, embarrassing sales pitches.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="font-bold text-red-500 shrink-0">✕</span>
-                <span>We do not claim services outside our core focus (e.g., paid Meta ads or SEO link farms).</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="font-bold text-red-500 shrink-0">✕</span>
-                <span>We do not lock clients into predatory 12-month retainers without performance validation.</span>
-              </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
         </div>
+      </section>
 
-        {/* Leadership & Team CTA Banner */}
-        <div className="mt-20 rounded-3xl border border-accent/20 bg-linear-to-r from-accent/10 via-surface-light to-surface-light p-8 sm:p-12 dark:via-surface-dark">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-accent">
-                Meet the Practitioners
-              </span>
-              <h2 className="mt-1 font-display text-2xl font-bold text-foreground sm:text-3xl">
-                Led by Founder {founder.name} &amp; Specialist Engineers
-              </h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/75">
-                Learn more about our core delivery team, our founder&apos;s background in outbound systems, and why clients choose RDX over generic sales agencies.
-              </p>
-            </div>
+      <ImageSplit image={founder.photoUrl} alt={founder.name} title="Founder-led, from the first call">
+        <p>
+          RDX was founded by <strong className="text-foreground">{founder.name}</strong> in {founder.location.city}, {founder.location.country}. He leads strategy on every engagement and joins every first call himself.
+        </p>
+        <p>His background in data science and software development shapes how RDX works: structured research, clean data and workflows that can be measured.</p>
+        <Link href="/founder" className="inline-flex items-center gap-2 font-semibold text-accent">
+          Meet the founder <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </ImageSplit>
 
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/team"
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-accent-hover hover:shadow-md"
-              >
-                <Users className="h-4 w-4" />
-                View Team Members
-              </Link>
-              <Link
-                href="/why-rdx"
-                className="inline-flex items-center gap-2 rounded-xl border border-border-light bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition-all hover:bg-surface-light dark:border-border-dark dark:hover:bg-surface-dark"
-              >
-                Why Choose RDX →
-              </Link>
-            </div>
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading title="The people behind every campaign" lead={`${teamMembers.length} in-house specialists. No anonymous freelancers.`} />
+            <Link href="/team" className="inline-flex h-12 items-center rounded-md bg-ink px-6 text-[16px] font-semibold text-white hover:bg-accent">Meet the team</Link>
           </div>
+          <ul className="mt-10 flex flex-wrap gap-4">
+            {teamMembers.map((m) => (
+              <li key={m.name} className="flex items-center gap-3 rounded-full border border-border-light bg-paper py-2 pl-2 pr-5">
+                {m.photoUrl ? (
+                  <Image src={m.photoUrl} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
+                ) : (
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-[14px] font-bold text-white">{m.initials}</span>
+                )}
+                <span>
+                  <span className="block text-[15px] font-semibold">{m.name}</span>
+                  <span className="block text-[13px] text-foreground/55">{m.role}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
+      </section>
 
-        {/* Final CTA Buttons */}
-        <div className="mt-14 flex flex-col gap-4 sm:flex-row sm:items-center justify-center">
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-base font-semibold text-white shadow-md transition-all hover:bg-accent-hover"
-          >
-            Schedule Strategy Consultation
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/case-studies"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-light bg-surface-light px-8 py-3.5 text-base font-semibold text-foreground transition-all hover:bg-background dark:border-border-dark dark:bg-surface-dark"
-          >
-            Review Verified Case Studies
-          </Link>
-        </div>
-      </div>
-    </div>
+      <CtaBand title="Let’s see if we’re a fit." lead="A free 30-minute call with our founder. Honest advice, whether or not you work with us." image={photos.dealHandshake} />
+    </>
   );
 }

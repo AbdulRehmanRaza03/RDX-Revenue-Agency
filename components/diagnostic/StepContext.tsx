@@ -25,7 +25,7 @@ export function StepContext({
 }: StepContextProps) {
   return (
     <div>
-      <h2 className="font-display text-xl font-semibold text-foreground">
+      <h2 className="font-display text-2xl font-bold text-foreground">
         Tell us about your company
       </h2>
 

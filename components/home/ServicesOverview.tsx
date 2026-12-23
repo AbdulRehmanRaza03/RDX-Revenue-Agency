@@ -1,126 +1,112 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BarChart3, CheckCircle2, Database, Mail, Search, ShieldCheck, Users } from "lucide-react";
+import {
+  ArrowUpRight,
+  BarChart3,
+  Database,
+  Mail,
+  Search,
+  Target,
+  UserCheck,
+  type LucideIcon,
+} from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
-import { images } from "@/lib/images";
-import { Reveal } from "@/components/ui/reveal";
+import { photos } from "@/lib/photos";
 
-const serviceIcons = [
-  Search, // ICP & Market Research
-  Users, // B2B Prospect Research
-  Database, // Contact Discovery & Email Verification
-  Mail, // Personalized Cold Email Outreach
-  ShieldCheck, // Decision-Maker Research
-  BarChart3, // Monitoring & Reporting
-];
+const serviceIcons: Record<string, LucideIcon> = {
+  "b2b-lead-generation": Target,
+  "b2b-prospect-research": Search,
+  "lead-database-building": Database,
+  "cold-email-outreach": Mail,
+  "decision-maker-research": UserCheck,
+  "monitoring-reporting": BarChart3,
+};
 
 /**
- * Service Overview:
- * Human, agency-grade presentation with metrics badges, deliverable highlights,
- * and direct links to service detail pages.
+ * Services overview: a photo-led intro, then six service cards. Each card
+ * names the service, says what it does and lists what you receive.
  */
 export function ServicesOverview() {
   return (
-    <section className="bg-background py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <Reveal>
-            <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-              What we actually do
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Outbound lead generation, done carefully
+    <section aria-labelledby="services-heading" className="bg-paper py-24 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-6">
+            <h2
+              id="services-heading"
+              className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[3.4rem]"
+            >
+              Six services. One outbound system.
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-foreground/75">
-              We research your market, find the people who can buy, verify
-              their contact details, and send personalized emails that start
-              real conversations — then report the results honestly.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/70 sm:text-xl">
+              Take the full system — research, data, outreach, calling and
+              reporting — or plug in only the part your team is missing. Every
+              piece hands clean, checked work to the next.
             </p>
-            <div className="mt-6 flex items-center gap-4">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 text-sm font-bold text-accent transition-colors hover:text-accent-hover"
+                className="inline-flex h-12 items-center rounded-md bg-ink px-6 text-[16px] font-semibold text-white transition-colors hover:bg-accent"
               >
-                Explore detailed service specifications
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Compare all services
+              </Link>
+              <Link
+                href="/pricing"
+                className="inline-flex h-12 items-center rounded-md border border-foreground/20 bg-white px-6 text-[16px] font-semibold text-foreground transition-colors hover:border-foreground/50"
+              >
+                See packages
               </Link>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="relative overflow-hidden rounded-2xl border border-border-light shadow-md dark:border-border-dark">
+          </div>
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] shadow-[0_40px_80px_-40px_rgb(8_11_17/0.5)]">
               <Image
-                src={images.businessTeam}
-                alt="RDX Revenue Agency strategic team collaborating on outbound pipeline research"
-                width={1600}
-                height={1067}
-                className="h-full w-full object-cover transition-transform duration-500 hover:scale-102"
+                src={photos.sdrCall}
+                alt="A sales development representative on a prospect call at her desk"
+                fill
+                quality={88}
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover"
               />
-              <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/20 bg-primary-dark/85 p-4 text-white backdrop-blur">
-                <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                  Outbound Delivery Standard
-                </p>
-                <p className="mt-1 text-xs text-zinc-300">
-                  Every account is manually mapped, validated, and scrubbed against dead domains before copy delivery.
-                </p>
-              </div>
             </div>
-          </Reveal>
+          </div>
         </div>
 
-        {/* 6 Structured Service Cards */}
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {siteConfig.services.map((service, i) => {
-            const Icon = serviceIcons[i] ?? Search;
+        <ul className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {siteConfig.services.map((service) => {
+            const Icon = serviceIcons[service.slug] ?? Target;
             return (
-              <Reveal key={service.title} delay={i * 0.05}>
+              <li key={service.slug}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="group relative flex h-full flex-col justify-between rounded-2xl border border-border-light bg-surface-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl dark:border-border-dark dark:bg-surface-dark"
+                  className="group flex h-full flex-col rounded-3xl border border-border-light bg-white p-8 transition-all hover:-translate-y-1 hover:border-accent hover:shadow-[0_30px_60px_-35px_rgb(11_95_255/0.55)]"
                 >
-                  <div>
-                    {/* Top Icon & Metric Badge */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
-                      </div>
-                      <span className="rounded-full border border-border-light bg-background/80 px-2.5 py-1 text-[11px] font-bold text-accent dark:border-border-dark">
-                        {service.metric}
-                      </span>
-                    </div>
-
-                    <div className="mt-5">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-accent">
-                        {service.tag}
-                      </span>
-                      <h3 className="mt-1 font-display text-lg font-bold text-foreground transition-colors group-hover:text-accent">
-                        {service.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-foreground/75">
-                        {service.description}
-                      </p>
-                    </div>
-
-                    {/* Deliverable Highlights */}
-                    <ul className="mt-4 flex flex-col gap-1.5 border-t border-border-light/80 pt-4 text-xs text-foreground/70 dark:border-border-dark/80">
-                      {service.deliverables.slice(0, 2).map((d) => (
-                        <li key={d} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
-                          <span className="line-clamp-1">{d}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="flex items-start justify-between">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-white">
+                      <Icon className="h-7 w-7" aria-hidden="true" />
+                    </span>
+                    <ArrowUpRight
+                      className="h-6 w-6 text-foreground/30 transition-colors group-hover:text-accent"
+                      aria-hidden="true"
+                    />
                   </div>
-
-                  <div className="mt-6 flex items-center gap-1.5 text-xs font-semibold text-accent transition-transform group-hover:translate-x-1">
-                    <span>View deliverables &amp; process</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </div>
+                  <h3 className="mt-6 font-display text-[1.55rem] font-bold leading-tight tracking-tight text-foreground transition-colors group-hover:text-accent">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 text-[17px] leading-relaxed text-foreground/70">{service.description}</p>
+                  <ul className="mt-6 flex-1 space-y-2.5 border-t border-border-light pt-5">
+                    {service.deliverables.map((d) => (
+                      <li key={d} className="flex gap-2.5 text-[15.5px] text-foreground/80">
+                        <span aria-hidden="true" className="mt-[0.5em] h-2 w-2 shrink-0 rounded-full bg-accent" />
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
                 </Link>
-              </Reveal>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

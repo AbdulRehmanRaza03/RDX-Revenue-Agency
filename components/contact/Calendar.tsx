@@ -42,7 +42,7 @@ export function Calendar() {
               </span>
             </div>
             <p className="text-xs text-foreground/65">
-              Direct 1-on-1 strategy call · 20 minutes
+              Direct 1-on-1 strategy call, 30 minutes
             </p>
           </div>
         </div>
@@ -98,7 +98,7 @@ export function Calendar() {
 
         {/* What Happens On The Call Checklist */}
         <div className="rounded-xl border border-border-light bg-background/60 p-4 dark:border-border-dark">
-          <p className="text-xs font-bold uppercase tracking-wider text-foreground">
+          <p className="text-xs font-bold text-foreground">
             What You Get in 20 Minutes:
           </p>
           <ul className="mt-2.5 space-y-2 text-xs text-foreground/75">

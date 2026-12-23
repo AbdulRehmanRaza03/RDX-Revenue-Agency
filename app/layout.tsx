@@ -1,29 +1,37 @@
-import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Suspense } from "react";
+import { PublicOnly } from "@/components/layout/PublicOnly";
+import { Tracker } from "@/components/analytics/Tracker";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { defaultMetadata, organizationJsonLd, professionalServiceJsonLd } from "@/lib/seo";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+/* Fonts are self-hosted (no build-time call to Google Fonts, no third-party
+ * request for visitors). Archivo is a variable font with width + weight axes. */
+const archivo = localFont({
+  src: "./fonts/archivo-var.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-var.woff2",
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
+  weight: "100 800",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = defaultMetadata;
+
+export const viewport: Viewport = {
+  themeColor: "#080b11",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export default function RootLayout({
   children,
@@ -33,9 +41,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         {/* Structured data (JSON-LD) for SEO rich snippets */}
         <script
           type="application/ld+json"
@@ -47,9 +58,18 @@ export default function RootLayout({
             __html: JSON.stringify(professionalServiceJsonLd),
           }}
         />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <PublicOnly>
+          <Navbar />
+        </PublicOnly>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <PublicOnly>
+          <Footer />
+        </PublicOnly>
+        <Suspense fallback={null}>
+          <Tracker />
+        </Suspense>
       </body>
     </html>
   );

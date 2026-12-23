@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
-    root: ".",
+    root: process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
@@ -14,16 +14,19 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Native database driver: load from node_modules at runtime, not bundled.
+  serverExternalPackages: ["@libsql/client", "libsql"],
   images: {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "images.unsplash.com",
+        hostname: "images.pexels.com",
       },
     ],
   },
   async redirects() {
     return [
+      { source: "/industries/software-development", destination: "/industries/software-development-agencies", permanent: true },
       // Old Vercel preview domains -> canonical
       {
         source: "/:path*",

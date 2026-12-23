@@ -1,105 +1,159 @@
 import Image from "next/image";
-import { metrics } from "@/lib/content";
-import { images } from "@/lib/images";
-import { Reveal } from "@/components/ui/reveal";
-import { BarChart3, Inbox, MessagesSquare, UserCheck, ShieldCheck } from "lucide-react";
-
-const metricIcons = [Inbox, MessagesSquare, UserCheck, BarChart3];
+import { ArrowRight, BarChart3, CalendarCheck, Inbox, Mail, MailCheck, MessageSquareReply, Sparkles } from "lucide-react";
+import { principles } from "@/lib/content";
+import { photos } from "@/lib/photos";
 
 /**
- * "What We Measure" — Transparent Campaign Analytics.
- * Rich data-dashboard background visual with high-contrast metric cards.
+ * Weekly reporting. Shows the report as it arrives — an email in the
+ * client's inbox — with the flow that produces it above. Figures in the
+ * report are labelled as an example.
  */
+const flow = [
+  { icon: BarChart3, label: "Campaign data" },
+  { icon: Mail, label: "Weekly report" },
+  { icon: Inbox, label: "Your inbox" },
+];
+
+const kpis = [
+  { label: "Emails delivered", value: "1,180", icon: MailCheck, tone: "bg-blue-50 text-blue-700" },
+  { label: "Replies", value: "41", icon: MessageSquareReply, tone: "bg-violet-50 text-violet-700" },
+  { label: "Interested", value: "14", icon: Sparkles, tone: "bg-amber-50 text-amber-700" },
+  { label: "Meetings booked", value: "5", icon: CalendarCheck, tone: "bg-emerald-50 text-emerald-700" },
+];
+
+/** Example meetings per week, weeks 1–6, for the mini chart. */
+const weekly = [0, 1, 2, 3, 4, 5];
+
+const replies = [
+  { label: "Interested", pct: 34, color: "bg-verified" },
+  { label: "Not now", pct: 41, color: "bg-accent" },
+  { label: "Not a fit", pct: 25, color: "bg-foreground/25" },
+];
+
 export function Metrics() {
   return (
-    <section className="relative overflow-hidden bg-primary-dark py-24 text-white">
-      {/* Background Analytics Image */}
-      <div className="absolute inset-0">
-        <Image
-          src={images.dataDashboard}
-          alt="B2B Campaign Performance Dashboard"
-          fill
-          className="object-cover opacity-25"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-primary-dark/95 via-primary-dark/85 to-primary-dark/95" />
-      </div>
+    <section
+      aria-labelledby="report-heading"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-blue-tint/70 via-white to-white py-24 sm:py-28"
+    >
+      <div aria-hidden="true" className="rdx-grid-light absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+      <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="lg:col-span-5">
+          <h2
+            id="report-heading"
+            className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl"
+          >
+            A weekly report you can forward to your CEO.
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-foreground/70 sm:text-xl">
+            No vanity open rates. Every week you see what reached the inbox,
+            who replied, what they said and which meetings came from it.
+          </p>
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/20 px-3 py-1 text-xs font-semibold text-accent">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Transparent Executive KPI Tracking
-              </span>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                What we measure in your outbound engine
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-zinc-300">
-                We reject vanity open-rate tracking. Every report breaks down
-                real inbox placement, verified reply sentiment, and qualified sales
-                conversations.
-              </p>
+          <dl className="mt-10 space-y-6">
+            {principles.map((p) => (
+              <div key={p.title} className="flex gap-4">
+                <span aria-hidden="true" className="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-accent" />
+                <div>
+                  <dt className="text-[18px] font-semibold text-foreground">{p.title}</dt>
+                  <dd className="mt-1 text-[16px] leading-relaxed text-foreground/65">{p.description}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="lg:col-span-7">
+          {/* Workflow */}
+          <ol className="mb-6 flex flex-wrap items-center gap-3">
+            {flow.map((f, i) => (
+              <li key={f.label} className="flex items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-border-light bg-white px-4 py-2 text-[15px] font-semibold text-foreground shadow-sm">
+                  <f.icon className="h-4 w-4 text-accent" aria-hidden="true" />
+                  {f.label}
+                </span>
+                {i < flow.length - 1 && <ArrowRight className="h-4 w-4 text-foreground/35" aria-hidden="true" />}
+              </li>
+            ))}
+          </ol>
+
+          {/* Email, over a photo panel */}
+          <div className="relative rounded-[2rem] p-4 sm:p-8">
+          <div className="absolute inset-0 -z-10 overflow-hidden rounded-[2rem]">
+            <Image src={photos.analytics} alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" quality={80} className="object-cover" />
+            <div className="absolute inset-0 bg-ink/45" aria-hidden="true" />
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-border-light bg-white shadow-[0_40px_80px_-40px_rgb(8_11_17/0.35)]">
+            <div className="border-b border-border-light px-6 py-5 sm:px-8">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-display text-xl font-bold tracking-tight text-foreground">
+                  Weekly campaign report — Week 6
+                </p>
+                <span className="rounded-full bg-paper px-3 py-1 text-[12px] font-medium text-foreground/55">Example report</span>
+              </div>
+              <p className="mt-1.5 text-[15px] text-foreground/60">From RDX Revenue Agency · to you and your sales lead</p>
             </div>
 
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 backdrop-blur">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                Honest Reporting Standard
-              </p>
-              <p className="mt-1 text-xs text-zinc-400">
-                Real numbers tracked per campaign — no inflated or vanity metrics.
-              </p>
+            <div className="px-6 py-7 sm:px-8">
+              <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {kpis.map((k) => (
+                  <div key={k.label} className={`rounded-xl p-4 ${k.tone}`}>
+                    <dt className="flex items-center gap-1.5 text-[14px] font-medium">
+                      <k.icon className="h-4 w-4" aria-hidden="true" />
+                      {k.label}
+                    </dt>
+                    <dd className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground">{k.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-7">
+                <p className="text-[16px] font-semibold text-foreground">Meetings booked by week</p>
+                <div className="mt-3 flex h-28 items-end gap-3 rounded-xl bg-paper px-4 pb-3 pt-4">
+                  {weekly.map((v, i) => (
+                    <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
+                      <span className="text-[12px] font-semibold text-foreground/60">{v}</span>
+                      <span
+                        className={`w-full rounded-md ${i === weekly.length - 1 ? "bg-accent" : "bg-accent/35"}`}
+                        style={{ height: `${Math.max(v, 0.3) * 12}px` }}
+                      />
+                      <span className="text-[12px] text-foreground/50">W{i + 1}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-7">
+                <p className="flex items-center gap-2 text-[16px] font-semibold text-foreground">
+                  <MessageSquareReply className="h-4 w-4 text-accent" aria-hidden="true" />
+                  Every reply, sorted
+                </p>
+                <div className="mt-3 flex h-3 overflow-hidden rounded-full">
+                  {replies.map((r) => (
+                    <span key={r.label} className={r.color} style={{ width: `${r.pct}%` }} />
+                  ))}
+                </div>
+                <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[14px] text-foreground/70">
+                  {replies.map((r) => (
+                    <li key={r.label} className="flex items-center gap-2">
+                      <span className={`h-2.5 w-2.5 rounded-full ${r.color}`} aria-hidden="true" />
+                      {r.label} {r.pct}%
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-7 rounded-xl border border-border-light p-5">
+                <p className="text-[16px] font-semibold text-foreground">Next week</p>
+                <ul className="mt-2 space-y-1.5 text-[15px] text-foreground/70">
+                  <li>Follow up with 9 &ldquo;not now&rdquo; replies in 30 days</li>
+                  <li>Test a new first line for IT services prospects</li>
+                  <li>Add 150 verified prospects in the UK segment</li>
+                </ul>
+              </div>
             </div>
           </div>
-        </Reveal>
-
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {metrics.map((metric, i) => {
-            const Icon = metricIcons[i] ?? BarChart3;
-            return (
-              <Reveal key={metric.key} delay={i * 0.06}>
-                <div className="group relative flex h-full flex-col justify-between rounded-2xl border border-zinc-700/60 bg-surface-dark/90 p-6 shadow-xl backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-accent/10">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/20 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <span className="text-[11px] font-semibold text-zinc-400">
-                        Target Metric
-                      </span>
-                    </div>
-
-                    <div className="mt-6 font-display text-3xl font-extrabold tracking-tight text-white">
-                      {metric.value ? (
-                        <span>
-                          {metric.value}
-                          <span className="text-accent">{metric.suffix}</span>
-                        </span>
-                      ) : (
-                        <span className="text-lg font-bold text-accent">
-                          Tracked per campaign
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-2 font-display text-base font-bold text-white">
-                      {metric.label}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-300">
-                      {metric.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 border-t border-zinc-800 pt-3">
-                    <span className="text-[10px] font-medium uppercase tracking-wider text-accent">
-                      Reported weekly per campaign
-                    </span>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
+          </div>
         </div>
       </div>
     </section>

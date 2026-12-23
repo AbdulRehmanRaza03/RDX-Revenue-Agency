@@ -23,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/appointment-setting", priority: 0.8 },
     { path: "/services/sdr-outsourcing", priority: 0.8 },
     { path: "/pricing", priority: 0.8 },
+    { path: "/results", priority: 0.8 },
+    { path: "/roi-calculator", priority: 0.8 },
     { path: "/usa", priority: 0.8 },
     { path: "/uk", priority: 0.8 },
     { path: "/team", priority: 0.6 },
