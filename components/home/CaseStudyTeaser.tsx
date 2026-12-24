@@ -34,11 +34,11 @@ export function CaseStudyTeaser() {
           </div>
           <dl className="absolute -bottom-6 left-6 right-6 grid grid-cols-2 gap-4 rounded-2xl border border-border-light bg-white p-5 shadow-[0_24px_48px_-24px_rgb(8_11_17/0.4)] sm:right-auto sm:w-[26rem]">
             <div>
-              <dt className="text-[13px] text-foreground/55">Client</dt>
+              <dt className="text-[13px] text-foreground/65">Client</dt>
               <dd className="mt-1 text-[16px] font-semibold text-foreground">Software development company</dd>
             </div>
             <div>
-              <dt className="text-[13px] text-foreground/55">Markets</dt>
+              <dt className="text-[13px] text-foreground/65">Markets</dt>
               <dd className="mt-1 text-[16px] font-semibold text-foreground">{cs.markets?.join(" & ")}</dd>
             </div>
           </dl>

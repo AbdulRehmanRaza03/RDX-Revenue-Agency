@@ -50,11 +50,11 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
         action={country ? <Link href={`/admin/visitors?range=${days}`} className="text-[14px] font-semibold text-accent">Clear filter</Link> : null}
       >
         {sessions.length === 0 ? (
-          <p className="py-10 text-center text-[14px] text-foreground/45">No visits in this period yet.</p>
+          <p className="py-10 text-center text-[14px] text-foreground/65">No visits in this period yet.</p>
         ) : (
           <div className="-mx-6 overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-[14px]">
-              <thead className="border-y border-border-light bg-paper text-[12px] font-semibold uppercase text-foreground/50">
+              <thead className="border-y border-border-light bg-paper text-[12px] font-semibold uppercase text-foreground/65">
                 <tr>
                   <th className="px-6 py-3">When</th>
                   <th className="px-3 py-3">Location</th>
@@ -71,11 +71,11 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                     <td className="whitespace-nowrap px-6 py-3 text-foreground/70">{formatTime(s.started)}</td>
                     <td className="px-3 py-3">
                       <Country code={s.country} />
-                      {(s.city || s.region) && <span className="block text-[13px] text-foreground/50">{[s.city, s.region].filter(Boolean).join(", ")}</span>}
+                      {(s.city || s.region) && <span className="block text-[13px] text-foreground/65">{[s.city, s.region].filter(Boolean).join(", ")}</span>}
                     </td>
                     <td className="px-3 py-3 text-foreground/70">
                       {s.device}
-                      <span className="block text-[13px] text-foreground/50">{s.browser} · {s.os}</span>
+                      <span className="block text-[13px] text-foreground/65">{s.browser} · {s.os}</span>
                     </td>
                     <td className="px-3 py-3 text-foreground/70">
                       {s.referrer_host ?? "Direct"}
@@ -83,7 +83,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                     </td>
                     <td className="max-w-[340px] px-3 py-3">
                       <span className="font-semibold">{s.pages}</span>
-                      <span className="block break-words text-[13px] text-foreground/55">{s.journey}</span>
+                      <span className="block break-words text-[13px] text-foreground/65">{s.journey}</span>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-foreground/70">{duration(s.duration_ms)}</td>
                     <td className="px-6 py-3">
@@ -102,7 +102,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
           </div>
         )}
       </Card>
-      <p className="mt-4 text-[13px] text-foreground/45">
+      <p className="mt-4 text-[13px] text-foreground/65">
         Visitors are counted without cookies and IP addresses are not stored. A visitor is identified by an anonymous id that changes every day.
       </p>
     </>

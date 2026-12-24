@@ -100,7 +100,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
       </form>
 
       {views.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border-light bg-white py-16 text-center text-foreground/50">
+        <div className="rounded-2xl border border-dashed border-border-light bg-white py-16 text-center text-foreground/65">
           No submissions here yet. When someone fills a form on the website it appears here instantly.
         </div>
       ) : (

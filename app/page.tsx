@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { IndustryTicker } from "@/components/home/IndustryTicker";
@@ -43,7 +44,9 @@ export default function Home() {
       <RoiSection />
       <TeamRoles />
       <EngagementModel />
-      <Testimonials />
+      <Suspense fallback={null}>
+        <Testimonials />
+      </Suspense>
       <Faq />
       <FinalCta />
     </>

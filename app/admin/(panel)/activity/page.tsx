@@ -46,11 +46,11 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
       </div>
       <Card>
         {rows.length === 0 ? (
-          <p className="py-10 text-center text-[14px] text-foreground/45">No activity yet.</p>
+          <p className="py-10 text-center text-[14px] text-foreground/65">No activity yet.</p>
         ) : (
           <div className="-mx-6 overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-[14px]">
-              <thead className="border-b border-border-light text-[12px] font-semibold uppercase text-foreground/50">
+              <thead className="border-b border-border-light text-[12px] font-semibold uppercase text-foreground/65">
                 <tr>
                   <th className="px-6 py-3">When</th>
                   <th className="px-3 py-3">What</th>
@@ -70,7 +70,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                       <td className="px-3 py-3 text-foreground/65">{r.detail ?? "—"}</td>
                       <td className="px-6 py-3 text-foreground/65">
                         <Country code={r.country} />
-                        {r.ip && <span className="block text-[12px] text-foreground/40">{r.ip}</span>}
+                        {r.ip && <span className="block text-[12px] text-foreground/65">{r.ip}</span>}
                       </td>
                     </tr>
                   );

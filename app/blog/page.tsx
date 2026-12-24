@@ -72,7 +72,7 @@ export default function BlogPage() {
                   </div>
 
                   <div className="mt-6 flex items-center justify-between border-t border-border-light pt-4 text-xs dark:border-border-dark">
-                    <span className="text-foreground/50">
+                    <span className="text-foreground/65">
                       By {featuredPost.author} · {featuredPost.publishedAt}
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-accent group-hover:translate-x-1 transition-transform">
@@ -92,7 +92,7 @@ export default function BlogPage() {
             <h2 className="font-display text-2xl font-bold text-foreground">
               All Outbound Strategy Guides
             </h2>
-            <span className="text-xs text-foreground/50">
+            <span className="text-xs text-foreground/65">
               Showing {remainingPosts.length} in-depth articles
             </span>
           </div>
@@ -111,7 +111,7 @@ export default function BlogPage() {
                       <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-semibold text-ink">{post.category}</span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-[11px] text-foreground/55">
+                    <div className="flex items-center gap-2 text-[11px] text-foreground/65">
                       <Clock className="h-3 w-3" />
                       <span>{post.readingTime}</span>
                       <span>·</span>
@@ -128,7 +128,7 @@ export default function BlogPage() {
                   </div>
 
                   <div className="mt-5 flex items-center justify-between border-t border-border-light pt-3.5 text-xs dark:border-border-dark">
-                    <span className="text-[11px] text-foreground/50">
+                    <span className="text-[11px] text-foreground/65">
                       {post.author}
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-accent group-hover:translate-x-0.5 transition-transform">

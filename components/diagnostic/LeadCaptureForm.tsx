@@ -140,7 +140,7 @@ export function LeadCaptureForm({
 
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="diag-company">
-          Company <span className="text-foreground/50">(optional)</span>
+          Company <span className="text-foreground/65">(optional)</span>
         </Label>
         <Input
           id="diag-company"

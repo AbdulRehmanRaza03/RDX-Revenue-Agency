@@ -99,7 +99,7 @@ export default function TeamPage() {
                   <p className="mt-4 text-[17px] leading-relaxed text-foreground/80">{story}</p>
                   <div className="mt-6 grid gap-6 border-t border-border-light pt-6 md:grid-cols-2">
                     <div>
-                      <p className="text-[13px] font-semibold text-foreground/50">Owns</p>
+                      <p className="text-[13px] font-semibold text-foreground/65">Owns</p>
                       <ul className="mt-2 space-y-2">
                         {m.responsibilities.map((r) => (
                           <li key={r} className="flex gap-2 text-[15px] text-foreground/75">
@@ -110,7 +110,7 @@ export default function TeamPage() {
                       </ul>
                     </div>
                     <div>
-                      <p className="text-[13px] font-semibold text-foreground/50">Focus</p>
+                      <p className="text-[13px] font-semibold text-foreground/65">Focus</p>
                       <p className="mt-2 inline-block rounded-full bg-white px-3 py-1.5 text-[14px] font-medium ring-1 ring-border-light">{m.expertise}</p>
                       <p className="mt-3 text-[15px] leading-relaxed text-foreground/65">{m.bio}</p>
                     </div>

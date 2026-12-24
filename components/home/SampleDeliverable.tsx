@@ -178,7 +178,7 @@ function Sheet() {
         </span>
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold text-foreground">Prospect list — US, UK &amp; UAE — Week 1</p>
-          <p className="text-[12px] text-foreground/55">File · Edit · View · Data</p>
+          <p className="text-[12px] text-foreground/65">File · Edit · View · Data</p>
         </div>
         <span className="ml-auto hidden rounded-full bg-verified/10 px-3 py-1 text-[13px] font-semibold text-verified sm:inline">
           5 of 5 verified
@@ -188,7 +188,7 @@ function Sheet() {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[980px] border-collapse text-left text-[15px]">
           <thead>
-            <tr className="bg-surface-light text-[12px] text-foreground/45">
+            <tr aria-hidden="true" className="bg-surface-light text-[12px] text-foreground/70">
               <th className="w-10 border-b border-r border-border-light px-2 py-1 text-center font-normal" />
               {columns.map((_, i) => (
                 <th key={i} className="border-b border-r border-border-light px-3 py-1 text-center font-normal">
@@ -197,9 +197,11 @@ function Sheet() {
               ))}
             </tr>
             <tr className="bg-white">
-              <td className="border-b border-r border-border-light bg-surface-light px-2 py-2.5 text-center text-[12px] text-foreground/45">1</td>
+              <th scope="col" className="border-b border-r border-border-light bg-surface-light px-2 py-2.5 text-center text-[12px] font-normal text-foreground/70">
+                <span className="sr-only">Row</span>1
+              </th>
               {columns.map((c) => (
-                <th key={c} className="border-b border-r border-border-light px-3 py-2.5 text-[14px] font-semibold text-foreground">
+                <th key={c} scope="col" className="border-b border-r border-border-light px-3 py-2.5 text-[14px] font-semibold text-foreground">
                   {c}
                 </th>
               ))}
@@ -208,7 +210,7 @@ function Sheet() {
           <tbody>
             {rows.map((r, i) => (
               <tr key={r.company} className="hover:bg-blue-tint/40">
-                <td className="border-b border-r border-border-light bg-surface-light px-2 py-3 text-center text-[12px] text-foreground/45">{i + 2}</td>
+                <th scope="row" className="border-b border-r border-border-light bg-surface-light px-2 py-3 text-center text-[12px] font-normal text-foreground/70">{i + 2}</th>
                 <td className="border-b border-r border-border-light px-3 py-3 font-medium text-foreground">{r.company}</td>
                 <td className="border-b border-r border-border-light px-3 py-3 text-foreground/75">{r.industry}</td>
                 <td className="border-b border-r border-border-light px-3 py-3 text-foreground/75">{r.size}</td>

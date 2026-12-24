@@ -64,18 +64,18 @@ export function Stat({ label, value, hint, tone = "default" }: { label: string; 
         tone === "default" && "border-border-light bg-white"
       )}
     >
-      <p className={cn("flex items-center gap-2 text-[13px] font-semibold", tone === "blue" ? "text-white/75" : "text-foreground/55")}>
+      <p className={cn("flex items-center gap-2 text-[13px] font-semibold", tone === "blue" ? "text-white/75" : "text-foreground/65")}>
         {tone === "live" && <span className="h-2 w-2 animate-pulse rounded-full bg-verified" aria-hidden="true" />}
         {label}
       </p>
       <p className="mt-2 font-display text-3xl font-extrabold tracking-tight">{value}</p>
-      {hint && <p className={cn("mt-1 text-[13px]", tone === "blue" ? "text-white/70" : "text-foreground/50")}>{hint}</p>}
+      {hint && <p className={cn("mt-1 text-[13px]", tone === "blue" ? "text-white/70" : "text-foreground/65")}>{hint}</p>}
     </div>
   );
 }
 
 export function BarList({ rows, format = (l) => l ?? "Unknown", empty = "No data yet." }: { rows: { label: string | null; visitors: number; views?: number }[]; format?: (l: string | null) => React.ReactNode; empty?: string }) {
-  if (rows.length === 0) return <p className="py-6 text-center text-[14px] text-foreground/45">{empty}</p>;
+  if (rows.length === 0) return <p className="py-6 text-center text-[14px] text-foreground/65">{empty}</p>;
   const max = Math.max(...rows.map((r) => r.visitors), 1);
   return (
     <ul className="space-y-2">
@@ -86,7 +86,7 @@ export function BarList({ rows, format = (l) => l ?? "Unknown", empty = "No data
             <span className="truncate">{format(r.label)}</span>
             <span className="shrink-0 font-semibold tabular-nums">
               {r.visitors}
-              {r.views !== undefined && <span className="ml-2 font-normal text-foreground/45">{r.views} views</span>}
+              {r.views !== undefined && <span className="ml-2 font-normal text-foreground/65">{r.views} views</span>}
             </span>
           </span>
         </li>
@@ -144,7 +144,7 @@ export function DailyChart({ data }: { data: { day: string; visitors: number; pa
           </div>
         ))}
       </div>
-      <div className="mt-2 flex justify-between text-[12px] text-foreground/45">
+      <div className="mt-2 flex justify-between text-[12px] text-foreground/65">
         <span>{data[0]?.day}</span>
         <span>{data[data.length - 1]?.day}</span>
       </div>
@@ -158,5 +158,5 @@ export function DailyChart({ data }: { data: { day: string; visitors: number; pa
 }
 
 export function Loading() {
-  return <div className="py-20 text-center text-foreground/45">Loading…</div>;
+  return <div className="py-20 text-center text-foreground/65">Loading…</div>;
 }

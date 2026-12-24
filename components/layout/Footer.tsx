@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
-import { caseStudies, testimonials } from "@/lib/social-proof";
+import { caseStudies } from "@/lib/social-proof";
 import { getAddressLines, getPhones } from "@/lib/contact-info";
 import { Logo } from "./Logo";
 
@@ -21,7 +21,6 @@ const industries = [
  * they hold approved entries.
  */
 export function Footer() {
-  const hasTestimonials = testimonials.some((t) => t.approved && t.writtenConsent);
   const hasCaseStudies = caseStudies.some((c) => c.approved && c.nameUseConsent);
   const phones = getPhones();
   const address = getAddressLines();
@@ -32,8 +31,9 @@ export function Footer() {
     { label: "Team", href: "/team" },
     { label: "Why RDX", href: "/why-rdx" },
     { label: "Results", href: "/results" },
+    { label: "Portfolio and sample leads", href: "/portfolio" },
     ...(hasCaseStudies ? [{ label: "Case studies", href: "/case-studies" }] : []),
-    ...(hasTestimonials ? [{ label: "Testimonials", href: "/testimonials" }] : []),
+    { label: "Client reviews", href: "/testimonials" },
   ];
 
   const resources = [
@@ -56,7 +56,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Brand + contact */}
         <div className="lg:col-span-4">
-          <Link href="/" aria-label={`${siteConfig.brandName} — home`}>
+          <Link href="/">
             <Logo variant="white" />
           </Link>
           <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-white/65">
@@ -78,7 +78,7 @@ export function Footer() {
                 <a href={p.tel} className="text-white/85 hover:text-white">
                   {p.number}
                 </a>
-                <span className="text-white/45">{p.label}</span>
+                <span className="text-white/65">{p.label}</span>
               </li>
             ))}
             {address && (
@@ -175,7 +175,7 @@ function FooterColumn({
 }) {
   return (
     <div className={className}>
-      <h2 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-white/45" style={{ fontStretch: "100%" }}>
+      <h2 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-white/65" style={{ fontStretch: "100%" }}>
         {title}
       </h2>
       <ul className="mt-5 flex flex-col gap-3">{children}</ul>

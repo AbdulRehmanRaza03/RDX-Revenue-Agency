@@ -55,10 +55,10 @@ export function LeadCard({ lead }: { lead: LeadView }) {
         <span className={cn("rounded-full px-2.5 py-1 text-[12px] font-bold", st.cls)}>{st.label}</span>
         <span className="min-w-0 flex-1">
           <span className="font-semibold">{lead.full_name ?? "No name"}</span>
-          <span className="text-foreground/55"> · {lead.company ?? "—"}</span>
-          <span className="block truncate text-[13px] text-foreground/50">{lead.email}</span>
+          <span className="text-foreground/65"> · {lead.company ?? "—"}</span>
+          <span className="block truncate text-[13px] text-foreground/65">{lead.email}</span>
         </span>
-        <span className="text-right text-[13px] text-foreground/50">
+        <span className="text-right text-[13px] text-foreground/65">
           <span className="block font-medium capitalize text-foreground/70">{lead.form} form</span>
           {lead.when}
         </span>
@@ -78,30 +78,30 @@ export function LeadCard({ lead }: { lead: LeadView }) {
                 ["Email delivery", lead.delivered === 1 ? "Sent to your inbox" : lead.delivered === 0 ? "Email failed — saved here only" : "—"],
               ].map(([k, v]) => (
                 <div key={String(k)}>
-                  <dt className="text-[12px] font-semibold uppercase text-foreground/45">{k}</dt>
+                  <dt className="text-[12px] font-semibold uppercase text-foreground/65">{k}</dt>
                   <dd className="mt-0.5 break-words">{v || "—"}</dd>
                 </div>
               ))}
               {extras.map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-[12px] font-semibold uppercase text-foreground/45">{k.replace(/_/g, " ")}</dt>
+                  <dt className="text-[12px] font-semibold uppercase text-foreground/65">{k.replace(/_/g, " ")}</dt>
                   <dd className="mt-0.5 break-words">{v}</dd>
                 </div>
               ))}
             </dl>
             {lead.message && (
               <div>
-                <p className="text-[12px] font-semibold uppercase text-foreground/45">Message</p>
+                <p className="text-[12px] font-semibold uppercase text-foreground/65">Message</p>
                 <p className="mt-1 whitespace-pre-wrap rounded-xl bg-paper p-4 text-[14px] leading-relaxed">{lead.message}</p>
               </div>
             )}
             {lead.journey.length > 0 && (
               <div>
-                <p className="text-[12px] font-semibold uppercase text-foreground/45">Pages they viewed before submitting</p>
+                <p className="text-[12px] font-semibold uppercase text-foreground/65">Pages they viewed before submitting</p>
                 <ol className="mt-2 flex flex-wrap gap-2 text-[13px]">
                   {lead.journey.map((j, i) => (
                     <li key={i} className="rounded-full bg-blue-tint px-3 py-1">
-                      {j.path} <span className="text-foreground/45">{j.time}</span>
+                      {j.path} <span className="text-foreground/65">{j.time}</span>
                     </li>
                   ))}
                 </ol>
@@ -111,7 +111,7 @@ export function LeadCard({ lead }: { lead: LeadView }) {
 
           <div className="space-y-4">
             <div>
-              <label className="text-[12px] font-semibold uppercase text-foreground/45" htmlFor={`st-${lead.id}`}>Status</label>
+              <label className="text-[12px] font-semibold uppercase text-foreground/65" htmlFor={`st-${lead.id}`}>Status</label>
               <select
                 id={`st-${lead.id}`}
                 value={status}
@@ -127,10 +127,10 @@ export function LeadCard({ lead }: { lead: LeadView }) {
               </select>
             </div>
             <div>
-              <label className="text-[12px] font-semibold uppercase text-foreground/45" htmlFor={`nt-${lead.id}`}>Private notes</label>
+              <label className="text-[12px] font-semibold uppercase text-foreground/65" htmlFor={`nt-${lead.id}`}>Private notes</label>
               <textarea id={`nt-${lead.id}`} rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} className="mt-1 w-full rounded-xl border border-border-light p-3 text-[14px]" placeholder="Call notes, next step…" />
               <button onClick={() => patch({ notes })} className="mt-2 h-10 w-full rounded-xl bg-ink text-[14px] font-semibold text-white hover:bg-accent">Save notes</button>
-              {saved && <p className="mt-1 text-center text-[13px] text-foreground/55">{saved}</p>}
+              {saved && <p className="mt-1 text-center text-[13px] text-foreground/65">{saved}</p>}
             </div>
             <button onClick={remove} className="inline-flex items-center gap-1.5 text-[13px] font-medium text-red-600 hover:text-red-700">
               <Trash2 className="h-4 w-4" aria-hidden="true" /> Delete submission

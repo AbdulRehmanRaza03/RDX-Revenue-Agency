@@ -1,142 +1,105 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { testimonials } from "@/lib/social-proof";
-import { Reveal } from "@/components/ui/reveal";
+import { Suspense } from "react";
+import { ChevronRight, PenLine, ShieldCheck } from "lucide-react";
+import { ReviewCard } from "@/components/home/Testimonials";
 import { CtaButtons } from "@/components/ui/cta-buttons";
-import { ShieldCheck, ChevronRight, MessageSquareQuote } from "lucide-react";
+import { publishedReviews } from "@/lib/server/reviews";
 import { baseUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Client Reviews & Outbound Outcomes",
+  title: "Client Reviews",
   description:
-    "Read genuine reviews from B2B SaaS, IT services, and software development founders who partner with RDX Revenue Agency.",
+    "Reviews from B2B companies that worked with RDX Revenue Agency on lead generation, cold email and appointment setting. Every review is checked before it is published.",
   alternates: { canonical: "/testimonials" },
-  robots: { index: false, follow: true },
 };
 
-export default function TestimonialsPage() {
-  const approved = testimonials.filter((t) => t.approved && t.writtenConsent);
+async function ReviewList() {
+  const reviews = await publishedReviews();
+  if (reviews.length === 0) {
+    return (
+      <div className="mt-12 rounded-2xl border border-border-light bg-paper p-8 text-center">
+        <p className="text-[17px] text-foreground/75">
+          We publish reviews only with each client’s written permission. The first ones will appear here soon.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {reviews.map((r) => (
+        <li key={r.id}>
+          <ReviewCard t={r} as="div" />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
+export default function TestimonialsPage() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: baseUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Reviews & Testimonials",
-        item: `${baseUrl}/testimonials`,
-      },
+      { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+      { "@type": "ListItem", position: 2, name: "Client reviews", item: `${baseUrl}/testimonials` },
     ],
   };
 
   return (
     <div className="bg-background">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        {/* Breadcrumb */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center gap-1 text-sm text-foreground/60">
+          <ol className="flex items-center gap-1 text-[15px] text-foreground/70">
             <li>
               <Link href="/" className="hover:text-foreground">
                 Home
               </Link>
             </li>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <li aria-hidden="true">
+              <ChevronRight className="h-4 w-4" />
+            </li>
             <li aria-current="page" className="text-foreground">
-              Reviews &amp; Social Proof
+              Client reviews
             </li>
           </ol>
         </nav>
 
-        {/* Header */}
-        <Reveal>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3.5 py-1 text-xs font-bold text-accent">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Verified Client Feedback
-            </span>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-              What B2B founders &amp; commercial leaders say about RDX
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-blue-tint px-3.5 py-1 text-[14px] font-bold text-accent">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Checked before publishing
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+              What our clients say
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-foreground/75">
-              Read how our research-first cold outreach and transparent
-              reporting help technology companies generate consistent executive
-              pipeline without damaging domain deliverability.
+            <p className="mt-4 text-[18px] leading-relaxed text-foreground/75">
+              These reviews come from the people we worked with. We publish a review only after the client gives permission, and we
+              never edit what they said.
             </p>
           </div>
-        </Reveal>
+          <Link
+            href="/reviews/submit"
+            className="inline-flex items-center gap-2 self-start rounded-full border border-ink px-5 py-3 text-[16px] font-semibold text-foreground hover:bg-ink hover:text-white lg:self-auto"
+          >
+            <PenLine className="h-4 w-4" aria-hidden="true" /> Worked with us? Leave a review
+          </Link>
+        </div>
 
-        {/* All Reviews Grid */}
-        {approved.length > 0 ? (
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {approved.map((t, i) => (
-              <Reveal key={t.name + i} delay={i * 0.04}>
-                <figure className="flex h-full flex-col justify-between rounded-2xl border border-border-light bg-surface-light p-6.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg dark:border-border-dark dark:bg-surface-dark">
-                  <blockquote className="mt-4 text-sm leading-relaxed text-foreground/80">
-                    &ldquo;{t.quote}&rdquo;
-                  </blockquote>
+        <Suspense fallback={<div className="mt-12 h-40 animate-pulse rounded-2xl bg-paper" />}>
+          <ReviewList />
+        </Suspense>
 
-                  <figcaption className="mt-6 flex items-center gap-3.5 border-t border-border-light/80 pt-4 dark:border-border-dark/80">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-accent/30 text-accent font-display text-sm font-bold shadow-sm">
-                      {t.avatar ? (
-                        <Image
-                          src={t.avatar}
-                          alt={t.name}
-                          fill
-                          className="object-cover"
-                          sizes="48px"
-                        />
-                      ) : (
-                        t.avatarInitials
-                      )}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-foreground">{t.name}</p>
-                      <p className="truncate text-xs text-foreground/60">{t.role}</p>
-                      <p className="truncate text-xs font-semibold text-accent">{t.company}</p>
-                    </div>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
+        <div className="mt-16 rounded-3xl bg-ink p-8 text-center text-white sm:p-12">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Want results you can review too?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-[16px] leading-relaxed text-white/75">
+            Start with a 30-day pilot: verified prospects, personal outreach and a clear weekly report.
+          </p>
+          <div className="mt-8 flex justify-center">
+            <CtaButtons />
           </div>
-        ) : (
-          <Reveal>
-            <div className="mt-14 rounded-2xl border border-border-light bg-surface-light p-8 text-center dark:border-border-dark dark:bg-surface-dark">
-              <p className="text-foreground/70">
-                Verified client reviews are published once written consent has been received.
-              </p>
-            </div>
-          </Reveal>
-        )}
-
-        {/* CTA Banner */}
-        <Reveal delay={0.1}>
-          <div className="mt-16 rounded-3xl border border-border-light bg-surface-light p-8 text-center dark:border-border-dark dark:bg-surface-dark sm:p-12">
-            <MessageSquareQuote className="mx-auto h-10 w-10 text-accent" />
-            <h2 className="mt-4 font-display text-2xl font-bold text-foreground sm:text-3xl">
-              Ready to experience these outbound results firsthand?
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-foreground/70">
-              Start with a focused 30-day outbound pilot to test messaging angles, verify decision-maker data, and book qualified executive meetings.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <CtaButtons />
-            </div>
-          </div>
-        </Reveal>
+        </div>
       </section>
     </div>
   );

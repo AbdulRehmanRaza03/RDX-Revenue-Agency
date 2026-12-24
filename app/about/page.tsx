@@ -134,7 +134,7 @@ export default function AboutPage() {
                 )}
                 <span>
                   <span className="block text-[15px] font-semibold">{m.name}</span>
-                  <span className="block text-[13px] text-foreground/55">{m.role}</span>
+                  <span className="block text-[13px] text-foreground/65">{m.role}</span>
                 </span>
               </li>
             ))}

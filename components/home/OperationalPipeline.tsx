@@ -221,7 +221,7 @@ export function OperationalPipeline() {
           </div>
 
           {/* Step Markers along the pipeline */}
-          <div className="mt-3 hidden sm:flex justify-between text-[11px] font-mono font-semibold text-foreground/50">
+          <div className="mt-3 hidden sm:flex justify-between text-[11px] font-mono font-semibold text-foreground/65">
             {operationalPipeline.map((_, i) => (
               <span
                 key={i}
@@ -230,7 +230,7 @@ export function OperationalPipeline() {
                     ? "font-bold text-accent scale-110"
                     : i < activeStage
                       ? "text-success"
-                      : "text-foreground/40"
+                      : "text-foreground/65"
                 }`}
               >
                 Stage 0{i + 1}
@@ -266,14 +266,14 @@ export function OperationalPipeline() {
                           ? "bg-accent text-white shadow-xs"
                           : isDone
                             ? "bg-accent/10 text-accent"
-                            : "bg-surface-light text-foreground/50 dark:bg-surface-dark"
+                            : "bg-surface-light text-foreground/65 dark:bg-surface-dark"
                       }`}
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span
                       className={`font-mono text-xs font-bold ${
-                        isActive ? "text-accent" : "text-foreground/50"
+                        isActive ? "text-accent" : "text-foreground/65"
                       }`}
                     >
                       0{i + 1}
@@ -299,12 +299,12 @@ export function OperationalPipeline() {
                         ? "text-accent"
                         : isDone
                           ? "text-success"
-                          : "text-foreground/40"
+                          : "text-foreground/65"
                     }`}
                   >
                     {isActive ? "Active Inspection" : isDone ? "Passed QA ✓" : "Queued"}
                   </span>
-                  <span className="text-foreground/45 font-medium">
+                  <span className="text-foreground/65 font-medium">
                     {detailedStages[i].timing}
                   </span>
                 </div>
@@ -365,7 +365,7 @@ export function OperationalPipeline() {
                   ))}
                 </ul>
               </div>
-              <div className="mt-4 pt-3 border-t border-border-light/60 dark:border-border-dark/60 text-[11px] text-foreground/50">
+              <div className="mt-4 pt-3 border-t border-border-light/60 dark:border-border-dark/60 text-[11px] text-foreground/65">
                 Workflow Demonstration
               </div>
             </div>
@@ -391,7 +391,7 @@ export function OperationalPipeline() {
                   ))}
                 </ul>
               </div>
-              <div className="mt-4 pt-3 border-t border-border-light/60 dark:border-border-dark/60 text-[11px] text-foreground/50">
+              <div className="mt-4 pt-3 border-t border-border-light/60 dark:border-border-dark/60 text-[11px] text-foreground/65">
                 Internal Quality Standard
               </div>
             </div>
@@ -460,7 +460,7 @@ export function OperationalPipeline() {
                 <button
                   type="button"
                   onClick={() => setIsSopOpen(false)}
-                  className="rounded-lg p-1.5 text-foreground/50 hover:bg-background hover:text-foreground transition-colors"
+                  className="rounded-lg p-1.5 text-foreground/65 hover:bg-background hover:text-foreground transition-colors"
                   aria-label="Close SOP details"
                 >
                   <X className="h-4 w-4" />

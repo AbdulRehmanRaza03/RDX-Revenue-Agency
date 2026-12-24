@@ -117,6 +117,25 @@ const SCHEMA = [
     country TEXT
   )`,
   `CREATE INDEX IF NOT EXISTS idx_audit_time ON audit_log(created_at)`,
+  `CREATE TABLE IF NOT EXISTS reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at INTEGER NOT NULL,
+    source TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending',
+    full_name TEXT NOT NULL,
+    role TEXT,
+    company TEXT,
+    country TEXT,
+    rating INTEGER,
+    quote TEXT NOT NULL,
+    email TEXT,
+    service TEXT,
+    consent INTEGER NOT NULL DEFAULT 0,
+    featured INTEGER NOT NULL DEFAULT 0,
+    visitor_id TEXT,
+    approved_at INTEGER
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_reviews_status ON reviews(status, created_at)`,
 ];
 
 let clientPromise: Promise<Client> | null = null;

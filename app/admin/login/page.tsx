@@ -11,7 +11,7 @@ export default function AdminLoginPage() {
   return (
     <AuthCard title="Sign in" lead="Enter your email and password, then the code from your authenticator app.">
       {databaseConfigured() ? <LoginForm /> : <DbMissing />}
-      <p className="mt-6 text-center text-[13px] text-foreground/50">
+      <p className="mt-6 text-center text-[13px] text-foreground/65">
         First time here? <Link href="/admin/setup" className="font-semibold text-accent">Set up the admin account</Link>
       </p>
     </AuthCard>

@@ -53,7 +53,7 @@ async function Body() {
                 <span>
                   <span className="font-semibold">{ua.browser} on {ua.os}</span>
                   {s.id === sessionId && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[12px] font-bold text-emerald-700">This device</span>}
-                  <span className="block text-foreground/55">
+                  <span className="block text-foreground/65">
                     <Country code={s.country} /> · {s.ip} · signed in {formatTime(Number(s.created_at))} · active {timeAgo(Number(s.last_seen_at))}
                   </span>
                 </span>
@@ -71,7 +71,7 @@ async function Body() {
               <span className={r.action === "login_failed" || r.action === "setup_token_rejected" ? "font-semibold text-red-600" : ""}>
                 {r.action.replace(/_/g, " ")} {r.detail ? `— ${r.detail}` : ""}
               </span>
-              <span className="text-foreground/50">
+              <span className="text-foreground/65">
                 {r.ip} · {formatTime(r.created_at)}
               </span>
             </li>

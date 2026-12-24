@@ -19,10 +19,10 @@ export const legalConfig = {
   registeredAddress: "Lahore, Awan Town, Pakistan",
   governingLaw: "[GOVERNING LAW AND JURISDICTION]",
   effectiveDate: "December 4, 2026",
-  privacyLastUpdated: "December 23, 2026",
+  privacyLastUpdated: "December 25, 2026",
   // Cookie Policy dates (approved by the owner).
   cookieEffectiveDate: "December 5, 2026",
-  cookieLastUpdated: "December 23, 2026",
+  cookieLastUpdated: "December 25, 2026",
   refundConditions:
     "[REFUND CONDITIONS TO BE FINALIZED BY OWNER/COUNSEL]",
   // Cancellation / refund facts (confirmed).
@@ -39,7 +39,7 @@ export const legalTools = {
   // database (Turso/libSQL on Vercel). Analytics are first-party and cookieless.
   storage: "our private website database (Turso/libSQL, hosted with Vercel)",
   email: "an email delivery and notification provider (Web3Forms)",
-  analytics: "first-party cookieless visitor statistics (no third-party trackers)",
+  analytics: "first-party cookieless visitor statistics and Vercel Web Analytics (no cookies)",
   crm: null, // No separate CRM integration is present in the codebase.
 } as const;
 

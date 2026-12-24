@@ -45,7 +45,7 @@ export function PhotoHero({
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8 lg:pb-20 lg:pt-14">
         <div className="lg:col-span-6">
           <nav aria-label="Breadcrumb" className="mb-7">
-            <ol className="flex flex-wrap items-center gap-1.5 text-[14px] text-foreground/55">
+            <ol className="flex flex-wrap items-center gap-1.5 text-[14px] text-foreground/65">
               {trail.map((c, i) => (
                 <li key={`${c.label}-${i}`} className="flex items-center gap-1.5">
                   {i > 0 && <span aria-hidden="true">/</span>}

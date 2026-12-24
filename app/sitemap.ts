@@ -37,7 +37,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", priority: 0.8 },
     { path: "/growth-audit", priority: 0.9 },
     { path: "/acceptable-use-and-anti-spam", priority: 0.4 },
-    // Other legal pages are noindex. /testimonials stays noindex until approved quotes exist.
+    { path: "/testimonials", priority: 0.6 },
+    { path: "/portfolio", priority: 0.8 },
+    // Other legal pages are noindex.
     ...(caseStudies.some((c) => c.approved && c.nameUseConsent) ? [{ path: "/case-studies", priority: 0.7 }] : []),
   ];
 

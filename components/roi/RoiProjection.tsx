@@ -97,7 +97,7 @@ export function RoiProjection() {
         <StepCard n={2} title="Your deals" hint="Rough numbers are fine.">
           <label htmlFor="roi-deal" className={label}>Average deal value (USD, first year)</label>
           <div className="relative mt-3">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[18px] font-semibold text-foreground/50">$</span>
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[18px] font-semibold text-foreground/65">$</span>
             <input
               id="roi-deal"
               type="number"
@@ -123,7 +123,7 @@ export function RoiProjection() {
               <span className="rounded-lg bg-blue-tint px-2.5 py-1 text-[16px] font-bold text-accent">{closeRate}%</span>
             </div>
             <input id="roi-close" type="range" min={5} max={50} step={1} value={closeRate} onChange={(e) => setCloseRate(Number(e.target.value))} className="mt-3 w-full accent-[var(--color-blue)]" />
-            <div className="flex justify-between text-[12px] text-foreground/45"><span>5%</span><span>50%</span></div>
+            <div className="flex justify-between text-[12px] text-foreground/65"><span>5%</span><span>50%</span></div>
           </div>
 
           <div className="mt-5">
@@ -134,7 +134,7 @@ export function RoiProjection() {
               </span>
             </div>
             <input id="roi-cycle" type="range" min={1} max={12} step={1} value={salesCycle} onChange={(e) => setSalesCycle(Number(e.target.value))} className="mt-3 w-full accent-[var(--color-blue)]" />
-            <div className="flex justify-between text-[12px] text-foreground/45"><span>1 month</span><span>12 months</span></div>
+            <div className="flex justify-between text-[12px] text-foreground/65"><span>1 month</span><span>12 months</span></div>
           </div>
         </StepCard>
 
@@ -159,7 +159,7 @@ export function RoiProjection() {
                 <span className="text-[12px] font-bold text-accent">{p.tag}</span>
                 <span className="mt-1 block font-display text-xl font-bold text-foreground">{p.name}</span>
                 <span className="block text-[15px] font-semibold text-foreground/80">{p.price}</span>
-                <span className="block text-[13px] text-foreground/55">{p.vol}</span>
+                <span className="block text-[13px] text-foreground/65">{p.vol}</span>
               </button>
             ))}
           </div>
@@ -188,17 +188,17 @@ export function RoiProjection() {
           <div className="rounded-2xl border border-border-light bg-white p-6">
             <p className="text-[14px] text-foreground/60">Yearly investment</p>
             <p className="mt-1 font-display text-3xl font-extrabold tracking-tight">{formatMoneyShort(r.yearlyInvestment)}</p>
-            <p className="mt-1 text-[13px] text-foreground/55">{formatMoneyShort(r.monthlyPrice)} a month</p>
+            <p className="mt-1 text-[13px] text-foreground/65">{formatMoneyShort(r.monthlyPrice)} a month</p>
           </div>
           <div className="rounded-2xl border border-border-light bg-white p-6">
             <p className="text-[14px] text-foreground/60">Meetings in year 1</p>
             <p className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground">{Math.round(r.years[0].meetings)}</p>
-            <p className="mt-1 text-[13px] text-foreground/55">{formatMoneyShort(r.years[0].costPerMeeting)} per meeting</p>
+            <p className="mt-1 text-[13px] text-foreground/65">{formatMoneyShort(r.years[0].costPerMeeting)} per meeting</p>
           </div>
           <div className="rounded-2xl border border-border-light bg-white p-6">
             <p className="text-[14px] text-foreground/60">Pipeline in year 1</p>
             <p className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground">{formatMoneyShort(r.years[0].pipeline)}</p>
-            <p className="mt-1 text-[13px] text-foreground/55">meetings × deal value</p>
+            <p className="mt-1 text-[13px] text-foreground/65">meetings × deal value</p>
           </div>
         </div>
 
@@ -225,7 +225,7 @@ export function RoiProjection() {
           <div className="mt-6 grid grid-cols-3 gap-4 sm:gap-6">
             {r.years.map((y, yi) => (
               <div key={yi}>
-                <p className="text-[14px] text-foreground/55">Year {yi + 1}</p>
+                <p className="text-[14px] text-foreground/65">Year {yi + 1}</p>
                 <p className="font-display text-2xl font-extrabold tracking-tight text-foreground">
                   {metric === "costPerMeeting" ? formatMoneyShort(yearTotal(y)) : fmt(yearTotal(y))}
                 </p>
@@ -244,7 +244,7 @@ export function RoiProjection() {
                     );
                   })}
                 </div>
-                <div className="mt-1.5 flex gap-1.5 text-center text-[12px] text-foreground/50">
+                <div className="mt-1.5 flex gap-1.5 text-center text-[12px] text-foreground/65">
                   {[1, 2, 3, 4].map((n) => (
                     <span key={n} className="flex-1">Q{n}</span>
                   ))}
@@ -261,7 +261,7 @@ export function RoiProjection() {
               <p className={cn("mt-1 font-display text-3xl font-extrabold tracking-tight", y.roiPercent >= 0 ? "text-verified" : "text-warning")}>
                 {Math.round(y.roiPercent)}%
               </p>
-              <p className="mt-1 text-[13px] text-foreground/55">{formatMoneyShort(y.revenue)} revenue</p>
+              <p className="mt-1 text-[13px] text-foreground/65">{formatMoneyShort(y.revenue)} revenue</p>
             </div>
           ))}
         </div>
@@ -292,7 +292,7 @@ function StepCard({ n, title, hint, children }: { n: number; title: string; hint
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent font-display text-[15px] font-bold text-white">{n}</span>
         <div>
           <p className="font-display text-xl font-bold leading-tight text-foreground">{title}</p>
-          <p className="text-[14px] text-foreground/55">{hint}</p>
+          <p className="text-[14px] text-foreground/65">{hint}</p>
         </div>
       </div>
       {children}

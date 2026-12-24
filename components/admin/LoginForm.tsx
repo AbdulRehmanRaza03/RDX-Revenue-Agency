@@ -75,7 +75,7 @@ export function LoginForm() {
           onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ""))}
           className={`${inputClass} text-center font-mono text-2xl tracking-[0.4em]`}
         />
-        <p className="mt-2 text-[13px] text-foreground/55">Open your authenticator app and enter the 6-digit code for RDX Admin.</p>
+        <p className="mt-2 text-[13px] text-foreground/65">Open your authenticator app and enter the 6-digit code for RDX Admin.</p>
       </div>
       {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-700">{error}</p>}
       <button type="submit" disabled={busy} className={buttonClass}>{busy ? "Verifying…" : "Sign in"}</button>

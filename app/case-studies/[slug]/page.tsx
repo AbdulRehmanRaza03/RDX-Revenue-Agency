@@ -184,7 +184,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
             <div className="overflow-x-auto bg-white">
               <table className="w-full min-w-[760px] text-left text-[13px]">
                 <thead>
-                  <tr className="border-b border-border-light text-foreground/55">
+                  <tr className="border-b border-border-light text-foreground/65">
                     {["Company", "Industry", "Location", "Size", "Decision-maker", "Designation", "LinkedIn", "Business email"].map((h) => (
                       <th key={h} className="px-4 py-3 font-semibold">{h}</th>
                     ))}
@@ -272,7 +272,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
               <p className="font-display text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl">
                 {cs.takeaway}
               </p>
-              <footer className="mt-5 text-[15px] text-foreground/55">Key takeaway</footer>
+              <footer className="mt-5 text-[15px] text-foreground/65">Key takeaway</footer>
             </blockquote>
           )}
         </div>

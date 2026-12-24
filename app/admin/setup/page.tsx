@@ -32,7 +32,7 @@ async function SetupBody() {
 export default function AdminSetupPage() {
   return (
     <AuthCard title="Set up the admin account" lead="One-time setup. Only someone with the setup token from your computer can do this.">
-      <Suspense fallback={<p className="text-foreground/50">Loading…</p>}>
+      <Suspense fallback={<p className="text-foreground/65">Loading…</p>}>
         <SetupBody />
       </Suspense>
     </AuthCard>

@@ -70,7 +70,7 @@ export function EngagementModel() {
                   <p className={cn("mt-2 text-[16px] leading-relaxed", featured ? "text-white/70" : "text-foreground/65")}>{planLines[pkg.id] ?? pkg.shortLine}</p>
                   <p className="mt-7 flex items-baseline gap-2">
                     <span className={cn("font-display font-extrabold tracking-tight", featured ? "text-7xl text-white" : "text-6xl text-foreground")}>{pkg.price}</span>
-                    <span className={cn("text-[16px]", featured ? "text-white/60" : "text-foreground/55")}>{pkg.isOneTime ? "one time" : "/ month"}</span>
+                    <span className={cn("text-[16px]", featured ? "text-white/60" : "text-foreground/65")}>{pkg.isOneTime ? "one time" : "/ month"}</span>
                   </p>
                   <p className={cn("mt-2 text-[16px] font-medium", featured ? "text-white/85" : "text-foreground/75")}>
                     Up to {pkg.prospectVolume.toLocaleString("en-US")} researched prospects
@@ -167,7 +167,7 @@ export function EngagementModel() {
                     ))}
                   </dl>
 
-                  <p className={cn("mt-7 text-[14px] font-semibold", tone === "dark" ? "text-white/60" : "text-foreground/55")}>What you get</p>
+                  <p className={cn("mt-7 text-[14px] font-semibold", tone === "dark" ? "text-white/60" : "text-foreground/65")}>What you get</p>
                   <ul className="mt-3 flex flex-1 flex-wrap content-start gap-2">
                     {model.features.slice(0, 7).map((f) => (
                       <li

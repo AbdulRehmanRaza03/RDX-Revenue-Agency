@@ -356,7 +356,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     {related.title}
                   </h4>
                 </div>
-                <div className="mt-4 flex items-center justify-between text-[11px] text-foreground/50">
+                <div className="mt-4 flex items-center justify-between text-[11px] text-foreground/65">
                   <span>{related.readingTime}</span>
                   <span className="font-semibold text-accent group-hover:translate-x-0.5 transition-transform">
                     Read →

@@ -11,14 +11,11 @@ export default function manifest(): MetadataRoute.Manifest {
     description: siteConfig.tagline,
     start_url: "/",
     display: "standalone",
-    background_color: "#0b0f19",
-    theme_color: "#2563eb",
+    background_color: "#080b11",
+    theme_color: "#080b11",
     icons: [
-      {
-        src: "/logo.jpeg",
-        sizes: "1284x849",
-        type: "image/jpeg",
-      },
+      { src: "/logo-circle-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/logo-circle.png", sizes: "512x512", type: "image/png" },
     ],
   };
 }

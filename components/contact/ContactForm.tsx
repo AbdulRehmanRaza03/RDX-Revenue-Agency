@@ -222,7 +222,7 @@ export function ContactForm() {
               aria-current={step === i + 1 ? "step" : undefined}
             >
               <span className={`block h-1.5 rounded-full transition-colors ${step > i ? "bg-accent" : "bg-border-light"}`} />
-              <span className={`mt-2 block text-[13px] font-semibold ${step === i + 1 ? "text-accent" : "text-foreground/50"}`}>
+              <span className={`mt-2 block text-[13px] font-semibold ${step === i + 1 ? "text-accent" : "text-foreground/65"}`}>
                 {i + 1}. {t}
               </span>
             </button>
@@ -258,7 +258,7 @@ export function ContactForm() {
                   className="sr-only"
                 />
                 <span className="block text-[15px] font-semibold text-foreground">{o.title}</span>
-                <span className="block text-[13px] text-foreground/55">{o.note}</span>
+                <span className="block text-[13px] text-foreground/65">{o.note}</span>
               </label>
             );
           })}
@@ -395,7 +395,7 @@ export function ContactForm() {
         <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-700">{stepError}</p>
       )}
 
-      <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[14px] text-foreground/55">
+      <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[14px] text-foreground/65">
         <Lock className="h-3.5 w-3.5" aria-hidden="true" />
         No spam. We reply within 24 hours.
       </p>

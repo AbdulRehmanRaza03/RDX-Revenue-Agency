@@ -96,7 +96,7 @@ export default function PrivacyPolicyPage() {
           title: "Website Visitor Statistics",
           body: (
             <>
-              <P>We run our own simple statistics system to understand which pages are useful. It is hosted with our website and no third-party analytics company receives the data.</P>
+              <P>We run our own simple statistics system to understand which pages are useful. It is hosted with our website. We also use Vercel Web Analytics, provided by our hosting company Vercel, which counts page views in aggregate without cookies and without storing IP addresses.</P>
               <ul className="list-disc pl-6 flex flex-col gap-1.5">
                 <li><strong>What is recorded:</strong> page address and title, referring site, campaign tags (UTM), approximate country, region and city provided by our host Vercel, device type, browser, operating system, screen width, language, time on page, and clicks on key buttons such as “Book a call”.</li>
                 <li><strong>No IP addresses stored:</strong> unique visitors are counted with a one-way code made from the connection address, browser description and a secret that changes every day. It cannot be reversed and cannot follow you across days.</li>
@@ -116,6 +116,16 @@ export default function PrivacyPolicyPage() {
               <P>Each submission is emailed to us through Web3Forms and a copy is stored in our private database, hosted with our website provider (Vercel, with a Turso/libSQL database). The copy lets us reply reliably, track the status of your request and honour opt-outs.</P>
               <P>Only the site owner can read this database, through an admin dashboard protected by a password and an authenticator-app code. Every sign-in, status change, export and deletion is written to an activity log.</P>
               <P>Our legal basis is taking steps you asked for before a possible contract, and our legitimate interest in answering business enquiries. You can ask us to delete your submission at any time.</P>
+            </>
+          ),
+        },
+        {
+          id: "reviews",
+          title: "Client Reviews",
+          body: (
+            <>
+              <P>Clients can leave a review on our website. We store the name, job title, company, country, rating, review text and email address they enter. The email is used only to confirm the review is genuine and is never published.</P>
+              <P>A review appears on our website only after the client agrees to publication and we approve it. You can ask us to edit or remove your review at any time by writing to us.</P>
             </>
           ),
         },

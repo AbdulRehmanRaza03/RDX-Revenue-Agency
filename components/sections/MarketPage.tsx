@@ -20,7 +20,7 @@ export function MarketPage({ slug }: { slug: "usa" | "uk" }) {
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
           {m.facts.map((f) => (
             <div key={f.label} className="border-l-2 border-accent pl-4">
-              <dt className="text-[14px] text-foreground/55">{f.label}</dt>
+              <dt className="text-[14px] text-foreground/65">{f.label}</dt>
               <dd className="mt-1 font-display text-xl font-bold">{f.value}</dd>
             </div>
           ))}

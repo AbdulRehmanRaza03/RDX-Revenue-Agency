@@ -28,15 +28,15 @@ export function Hero() {
 
           <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border-light pt-6">
             <div>
-              <dt className="text-[14px] text-foreground/55">Start with</dt>
+              <dt className="text-[14px] text-foreground/65">Start with</dt>
               <dd className="mt-1 text-[17px] font-semibold text-foreground">30-day pilot</dd>
             </div>
             <div>
-              <dt className="text-[14px] text-foreground/55">Pilot price</dt>
+              <dt className="text-[14px] text-foreground/65">Pilot price</dt>
               <dd className="mt-1 text-[17px] font-semibold text-foreground">$500 one time</dd>
             </div>
             <div>
-              <dt className="text-[14px] text-foreground/55">Contract</dt>
+              <dt className="text-[14px] text-foreground/65">Contract</dt>
               <dd className="mt-1 text-[17px] font-semibold text-foreground">No lock-in</dd>
             </div>
           </dl>

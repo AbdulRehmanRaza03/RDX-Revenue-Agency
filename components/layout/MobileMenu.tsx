@@ -85,7 +85,7 @@ export function MobileMenu() {
             </li>
           </ul>
 
-          <p className="mt-8 text-sm font-semibold text-foreground/50">Services</p>
+          <p className="mt-8 text-sm font-semibold text-foreground/65">Services</p>
           <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
             {siteConfig.services.map((s) => (
               <li key={s.slug}>

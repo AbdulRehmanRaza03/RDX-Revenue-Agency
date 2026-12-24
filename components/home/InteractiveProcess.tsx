@@ -65,7 +65,7 @@ export function InteractiveProcess() {
                 >
                   <SIcon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-xs font-semibold text-foreground/50">
+                <span className="font-mono text-xs font-semibold text-foreground/65">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="font-display text-xs font-semibold text-foreground">

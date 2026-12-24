@@ -78,7 +78,7 @@ export function SetupForm() {
       <div>
         <label htmlFor="token" className={labelClass}>Setup token</label>
         <input id="token" required value={token} onChange={(e) => setToken(e.target.value)} className={`${inputClass} font-mono text-[14px]`} autoComplete="off" />
-        <p className="mt-1.5 text-[13px] text-foreground/55">Open the website folder → data → ADMIN-SETUP-TOKEN.txt and copy the text inside.</p>
+        <p className="mt-1.5 text-[13px] text-foreground/65">Open the website folder → data → ADMIN-SETUP-TOKEN.txt and copy the text inside.</p>
       </div>
       <div>
         <label htmlFor="email" className={labelClass}>Your email</label>
@@ -87,7 +87,7 @@ export function SetupForm() {
       <div>
         <label htmlFor="password" className={labelClass}>Password</label>
         <input id="password" type="password" autoComplete="new-password" required minLength={12} value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
-        <p className="mt-1.5 text-[13px] text-foreground/55">At least 12 characters with upper and lower case, a number and a symbol.</p>
+        <p className="mt-1.5 text-[13px] text-foreground/65">At least 12 characters with upper and lower case, a number and a symbol.</p>
       </div>
       <div>
         <label htmlFor="confirm" className={labelClass}>Confirm password</label>

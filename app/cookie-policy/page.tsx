@@ -123,6 +123,7 @@ export default function CookiePolicyPage() {
               <P><strong>How we count visitors without cookies:</strong> to tell unique visitors apart, our server creates a one-way scrambled code (a “hash”) from the connection address, the browser description and a secret value that changes every day. The code cannot be turned back into an IP address, and because the secret changes daily, the same visitor cannot be followed from one day to the next. <strong>We do not store visitors’ IP addresses.</strong></P>
               <P><strong>Nothing is saved on your device.</strong> A temporary session number is kept only in the page’s memory and disappears when you reload or close the tab.</P>
               <P><strong>Your choice is respected:</strong> if your browser sends a “Do Not Track” signal, no statistics are recorded. Known bots and crawlers are ignored.</P>
+              <P>We also use Vercel Web Analytics from our hosting provider. It works the same way: no cookies, no IP addresses stored, only aggregated page counts.</P>
               <P>Because this system does not store or read information on your device and cannot identify you, it does not require a cookie banner. We use the statistics only to understand which pages are useful and to improve the website. They are never sold or used for advertising.</P>
             </>
           ),

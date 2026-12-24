@@ -98,7 +98,7 @@ export default function ContactPage() {
                   <a href={p.tel} className="font-medium text-foreground hover:text-accent">
                     {p.number}
                   </a>
-                  <span className="text-foreground/50">{p.label}</span>
+                  <span className="text-foreground/65">{p.label}</span>
                 </li>
               ))}
               {address && (
@@ -129,7 +129,7 @@ export default function ContactPage() {
             >
               <ContactForm />
             </React.Suspense>
-            <p className="mt-5 flex items-center justify-center gap-2 text-[14px] text-foreground/55">
+            <p className="mt-5 flex items-center justify-center gap-2 text-[14px] text-foreground/65">
               <ShieldCheck className="h-4 w-4 text-verified" aria-hidden="true" />
               Your details are used only to reply to you. We never share or sell them.
             </p>

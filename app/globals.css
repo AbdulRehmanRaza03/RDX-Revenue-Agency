@@ -27,7 +27,7 @@
   --color-blue: #0b5fff; /* logo blue */
   --color-blue-deep: #0047d1;
   --color-blue-tint: #e8f0ff;
-  --color-verified: #0e9f6e;
+  --color-verified: #047857;
 
   /* Semantic aliases used across the codebase */
   --color-primary-dark: #080b11;
@@ -35,9 +35,9 @@
   --color-surface-light: #f3f5f8;
   --color-background: #ffffff;
   --color-foreground: #0b0f17;
-  --color-accent: #0b5fff;
-  --color-accent-hover: #0047d1;
-  --color-success: #0e9f6e;
+  --color-accent: #0050e6;
+  --color-accent-hover: #003fb8;
+  --color-success: #047857;
   --color-warning: #e5484d;
   --color-border-dark: #1d2431;
   --color-border-light: #e1e5ec;

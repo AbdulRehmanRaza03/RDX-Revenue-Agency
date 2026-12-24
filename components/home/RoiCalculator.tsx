@@ -127,7 +127,7 @@ export function RoiCalculator() {
               <div className="relative mt-3">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-semibold text-foreground/55"
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-semibold text-foreground/65"
                 >
                   $
                 </span>

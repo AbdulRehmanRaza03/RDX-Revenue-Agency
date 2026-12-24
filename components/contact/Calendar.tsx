@@ -52,14 +52,14 @@ export function Calendar() {
           <div className="flex items-center gap-2 rounded-xl border border-border-light bg-background/90 p-3 dark:border-border-dark">
             <Clock className="h-4 w-4 text-accent" />
             <div>
-              <p className="text-[10px] text-foreground/50 uppercase font-semibold">Duration</p>
+              <p className="text-[10px] text-foreground/65 uppercase font-semibold">Duration</p>
               <p className="font-medium text-foreground">20 Minutes</p>
             </div>
           </div>
           <div className="flex items-center gap-2 rounded-xl border border-border-light bg-background/90 p-3 dark:border-border-dark">
             <Video className="h-4 w-4 text-accent" />
             <div>
-              <p className="text-[10px] text-foreground/50 uppercase font-semibold">Location</p>
+              <p className="text-[10px] text-foreground/65 uppercase font-semibold">Location</p>
               <p className="font-medium text-foreground">Google Meet</p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export function Calendar() {
               );
             })}
           </div>
-          <p className="mt-2 text-[11px] text-foreground/55 italic">
+          <p className="mt-2 text-[11px] text-foreground/65 italic">
             * Selected: {selectedSlot}. Confirm via the quick form on the right.
           </p>
         </div>
@@ -160,7 +160,7 @@ export function CalendarNote() {
   if (siteConfig.calendarUrl) return null;
 
   return (
-    <div className="mt-3 flex items-center gap-2 text-[11px] text-foreground/55">
+    <div className="mt-3 flex items-center gap-2 text-[11px] text-foreground/65">
       <Sparkles className="h-3 w-3 text-accent" />
       <span>We respond by email to schedule a call at a time that works for you.</span>
     </div>

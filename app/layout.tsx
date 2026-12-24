@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { PublicOnly } from "@/components/layout/PublicOnly";
 import { Tracker } from "@/components/analytics/Tracker";
+import { VercelInsights } from "@/components/analytics/VercelInsights";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -69,6 +70,7 @@ export default function RootLayout({
         </PublicOnly>
         <Suspense fallback={null}>
           <Tracker />
+          <VercelInsights />
         </Suspense>
       </body>
     </html>

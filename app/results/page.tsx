@@ -124,7 +124,7 @@ export default function ResultsPage() {
                 </div>
               </li>
             ))}
-            <li className="px-2 text-[15px] text-foreground/55">
+            <li className="px-2 text-[15px] text-foreground/65">
               Results depend on each client’s market and offer, so we never promise a fixed number. <Link href="/process" className="font-semibold text-accent">See our full process</Link>.
             </li>
           </ul>

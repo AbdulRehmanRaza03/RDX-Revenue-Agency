@@ -52,12 +52,12 @@ export function Metrics() {
 
           <dl className="mt-10 space-y-6">
             {principles.map((p) => (
-              <div key={p.title} className="flex gap-4">
-                <span aria-hidden="true" className="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-accent" />
-                <div>
-                  <dt className="text-[18px] font-semibold text-foreground">{p.title}</dt>
-                  <dd className="mt-1 text-[16px] leading-relaxed text-foreground/65">{p.description}</dd>
-                </div>
+              <div key={p.title} className="relative pl-7">
+                <dt className="text-[18px] font-semibold text-foreground">
+                  <span aria-hidden="true" className="absolute left-0 top-2 h-3 w-3 rounded-full bg-accent" />
+                  {p.title}
+                </dt>
+                <dd className="mt-1 text-[16px] leading-relaxed text-foreground/70">{p.description}</dd>
               </div>
             ))}
           </dl>
@@ -89,7 +89,7 @@ export function Metrics() {
                 <p className="font-display text-xl font-bold tracking-tight text-foreground">
                   Weekly campaign report — Week 6
                 </p>
-                <span className="rounded-full bg-paper px-3 py-1 text-[12px] font-medium text-foreground/55">Example report</span>
+                <span className="rounded-full bg-paper px-3 py-1 text-[12px] font-medium text-foreground/65">Example report</span>
               </div>
               <p className="mt-1.5 text-[15px] text-foreground/60">From RDX Revenue Agency · to you and your sales lead</p>
             </div>
@@ -117,7 +117,7 @@ export function Metrics() {
                         className={`w-full rounded-md ${i === weekly.length - 1 ? "bg-accent" : "bg-accent/35"}`}
                         style={{ height: `${Math.max(v, 0.3) * 12}px` }}
                       />
-                      <span className="text-[12px] text-foreground/50">W{i + 1}</span>
+                      <span className="text-[12px] text-foreground/65">W{i + 1}</span>
                     </div>
                   ))}
                 </div>

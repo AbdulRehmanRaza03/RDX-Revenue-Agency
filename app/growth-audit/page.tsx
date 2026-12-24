@@ -49,7 +49,7 @@ export default function GrowthAuditPage() {
                 </div>
               </div>
             ))}
-            <p className="flex items-center gap-2 px-1 text-[13px] text-foreground/55">
+            <p className="flex items-center gap-2 px-1 text-[13px] text-foreground/65">
               <Lock className="h-4 w-4" aria-hidden="true" /> Your answers are private and never shared.
             </p>
           </aside>
